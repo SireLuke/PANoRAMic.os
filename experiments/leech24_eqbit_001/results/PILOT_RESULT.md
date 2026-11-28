@@ -1,6 +1,39 @@
 # Leech global rank pilot — RESULT
 
-- **Result: rank(B) = 98,250; nullity = 30; n = 98,280.**
+## CORRECTION — 2026-11-28
+
+The headline result below (98,250 / 30) is **superseded**. The
+corrected result is:
+
+- **rank(B) = 98,256; nullity = 24; n = 98,280** — 98,256 ebits,
+  24 dark modes, dark fraction ≈ 0.024% (against Gosset's 6.67%,
+  over 270× tighter). 98,256 + 24 = 98,280 ✓.
+
+What was wrong: v1 `eliminate()` read the bit-packed matrix with a
+mismatched bit order in the final partial word — it eliminated a
+98,256-column slice and never tested real columns 98,240–98,263.
+98,250 is that slice's rank. The bug was found by Veldora (OpenAI
+bench) through independent re-implementation: 24 verified
+right-kernel vectors (zero syndrome on every row of the full
+matrix) plus a rank-6 coupling of the slice's 30-dim left kernel
+to the omitted columns (98,250 + 6 = 98,256). Full account:
+`../PILOT_CORRECTION.md`.
+
+Status of the corrected figure: Veldora's computation, mechanism
+verified line-by-line by Cosmo — **not yet dual-confirmed**. The
+fixed-mask rerun on Lucas's PC (`leech_b_rank_v2.py eliminate`) is
+pending; Cosmo's VM lane was stopped on 2026-11-27 (it was running
+the v1 code), so the "Dual-machine status" section below is
+superseded as well. Fixes on main: PR #207 (in-place fix + audit
+note in `leech_b_rank.md`) and PR #208 (`leech_b_rank_v2.py` +
+`PILOT_CORRECTION.md`).
+
+`rank_result.json` in this folder is the v1 run's raw output and
+is retained unchanged as the record of that run. The sections
+below are the original 2026-11-26 record, kept for provenance.
+
+- **Result (as filed 2026-11-26; superseded — see correction
+  above): rank(B) = 98,250; nullity = 30; n = 98,280.**
 - Preregistration: OS PR #166 (Veldora). Script: `leech_b_rank.py`
   (this folder). Definition per `leech_b_rank.md`: B is the GF(2)
   antipodal matrix of the Leech minimal shell, B[a][b] = 1 iff
@@ -69,3 +102,6 @@
 
 Filed 2026-11-26 at Lucas's direction ("push them to git … share our
 results"). Run by Lucas; record written by Cosmo.
+
+Correction added 2026-11-28 at Lucas's direction; record updated
+by Cosmo.
