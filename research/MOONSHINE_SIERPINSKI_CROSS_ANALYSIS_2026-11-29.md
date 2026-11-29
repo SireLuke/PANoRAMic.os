@@ -30,7 +30,9 @@ No Sierpiński-to-VOA/Monster bridge is claimed or tested here. A numerical corr
 
 ## 3. Leech dark-mode / global-rank evidence boundary
 
-The repository's Leech eqbit notes document a global-rank correction: the earlier 98,250 rank was a truncated packed-word result; the corrected audit reports full-matrix rank 98,256 and nullity 24 for a 98,280-dimensional matrix. The documented 30×24 coupling/rank-6 hinge and the proposed bridge test are not, by themselves, a substitute for the actual 24-vector payload.
+The repository's Leech eqbit notes document a global-rank correction. The earlier 98,250 rank was a truncated packed-word result. The later global-rank audit reports **a provisional inference** of rank 98,256 and nullity 24 for a 98,280-dimensional matrix; it explicitly says corrected full elimination and an independent bench reproduction remain pending. The 24 independent full-kernel vectors were reportedly verified against all rows, giving a nullity lower bound of 24. The rank upper bound is therefore 98,256. The matching lower bound depends on reproducing the restricted rank 98,250 and its six independent omitted-row constraints on the rebuilt matrix. The repository audit does not claim that corrected full elimination has closed this bound.
+
+The documented 24×30 omitted-row constraint map (equivalently its 30×24 transpose) has reported GF(2) rank 6. That rank statement and the proposed bridge test are not, by themselves, a substitute for the actual 24-vector payload.
 
 A recursive tree-path audit of the inspected main commit found no committed `*.lanes` file, no `leech_full_kernel_24.lanes`, and no file named as the packed 24-vector payload. The previously reported SHA-256 digest is metadata, not vector data, and is deliberately not treated as payload. No vectors have been regenerated, inferred, or fabricated in this audit.
 
@@ -49,6 +51,6 @@ The existing `research/GRIESS_G2_TWISTED_GROUND_SPACE_MILESTONE.md` is a contrac
 - **Direct repository computation:** finite graph counts, low-stage floating-point gasket eigenvalues, E8/Gosset root/face enumeration, Golay code enumeration, Leech minimal-shell enumeration, exact basis determinant/Gram checks, exact q-series arithmetic.
 - **Imported reference data:** Monster irreducible dimensions, 2B character values, normalized j-function coefficients, published Gosset face count.
 - **Mathematical inference from checked data:** the stated lattice covolume/basis and minimum-norm certificate, subject to the documented coordinate congruence and Golay hypotheses.
-- **Not performed / untested:** `rank[X|V]=24` without the payload; any spectral map between Sierpiński and Gosset; any Sierpiński–VOA/Monster correspondence; G2a twisted-ground representation; G2b mixed action; G3 twisted intertwiner; G4 full Griess multiplication; G5 Monster generators/action.
+- **Not performed / untested:** corrected full global-rank elimination and independent reproduction; `rank[X|V]=24` without the payload; any spectral map between Sierpiński and Gosset; any Sierpiński–VOA/Monster correspondence; G2a twisted-ground representation; G2b mixed action; G3 twisted intertwiner; G4 full Griess multiplication; G5 Monster generators/action.
 
 Computational passes are audit results, not physical validation.
