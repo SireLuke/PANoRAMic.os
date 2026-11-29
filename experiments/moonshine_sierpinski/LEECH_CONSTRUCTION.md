@@ -23,7 +23,16 @@ Every generated vector is checked against the defining congruences and has
 integral squared norm 32, i.e. lattice squared norm 4 after division by sqrt(8).
 The resulting 196,560-vector shell contains no norm-2 roots.
 
-**Scope limitation:** this validates the Golay code and the explicit minimal
-shell construction. It does not yet construct a 24x24 basis, independently
-compute its Gram determinant, enumerate the entire lattice, or construct the
-Leech lattice VOA / Monster action. Those remain separate milestones.
+**Scope limitation:** this module validates the Golay code and explicit
+minimal shell; it does not itself construct the full lattice basis. That
+separate milestone is now implemented by
+`leech_unimodular_basis.py` and documented in
+`research/LEECH_UNIMODULAR_BASIS_CERTIFICATE.md`: the rank-24 basis has
+coordinate determinant 2^36, and its scaled Gram matrix is integral, even,
+positive definite, and determinant one. The combined coordinate and shell
+arguments certify minimum norm four, attained by the 196,560 enumerated
+vectors.
+
+The repository still does not enumerate the entire Leech lattice or construct
+the Leech VOA, its orbifold extension, or the Monster action. Those remain
+separate milestones.
