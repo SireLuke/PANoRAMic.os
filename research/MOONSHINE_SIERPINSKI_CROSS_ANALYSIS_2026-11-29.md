@@ -32,23 +32,13 @@ No Sierpiński-to-VOA/Monster bridge is claimed or tested here. A numerical corr
 
 The repository's Leech eqbit notes document a global-rank correction: the earlier 98,250 rank was a truncated packed-word result; the corrected audit reports full-matrix rank 98,256 and nullity 24 for a 98,280-dimensional matrix. The documented 30×24 coupling/rank-6 hinge and the proposed bridge test are not, by themselves, a substitute for the actual 24-vector payload.
 
-A recursive tree-path audit of the inspected main commit found no committed `*.lanes` file, no `leech_full_kernel_24.lanes`, and no file named as the packed 24-vector payload. The previously reported SHA-256 `7a9b4967b595ceec75f58c3e... ` is not enough to reconstruct the vectors and is deliberately not treated as payload data. No vectors have been regenerated, inferred, or fabricated in this audit.
+A recursive tree-path audit of the inspected main commit found no committed `*.lanes` file, no `leech_full_kernel_24.lanes`, and no file named as the packed 24-vector payload. The previously reported SHA-256 digest is metadata, not vector data, and is deliberately not treated as payload. No vectors have been regenerated, inferred, or fabricated in this audit.
 
-Therefore the preregistered test
-
-[
-\operatorname{rank}[X\mid V]=24
-]
-
-was **not run**: the actual 24 columns of V are unavailable in the repository snapshot. It must remain pending until the original packed lane file is supplied or recovered from the originating bench workspace and its digest independently verified. The test should then record the exact X source, field/bit ordering, matrix dimensions, rank implementation, and input/output hashes. A digest-only match or a reconstructed basis from a reported nullity is not acceptable.
+Therefore the preregistered test `rank[X | V] = 24` was **not run**: the actual 24 columns of V are unavailable in the repository snapshot. It must remain pending until the original packed lane file is supplied or recovered from the originating bench workspace and its digest independently verified. The test should then record the exact X source, field/bit ordering, matrix dimensions, rank implementation, and input/output hashes. A digest-only match or a reconstructed basis from a reported nullity is not acceptable.
 
 ## 4. Next constructive gate: G2a
 
-The repository already has:
-- an exact Leech coordinate/basis foundation;
-- an explicit untwisted lattice cocycle convention;
-- a deterministic weight-two basis index certificate;
-- an untwisted Heisenberg product kernel and a G2 staged specification.
+The repository already has an exact Leech coordinate/basis foundation, an explicit untwisted lattice cocycle convention, a deterministic weight-two basis index certificate, an untwisted Heisenberg product kernel, and a G2 staged specification.
 
 The 4,096 twisted ground-space labels remain formal. The next safe milestone is source/convention work for G2a: derive the FLM-compatible finite central extension, commutator form, quadratic refinement, lift, and central character from primary literature, then construct and test the exact irreducible 4,096-dimensional representation. Do not infer twisted lifts directly from the untwisted lattice cocycle.
 
