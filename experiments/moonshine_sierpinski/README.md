@@ -31,10 +31,13 @@ mathematical reference tracks:
 ## Explicit limits
 
 - E8^3 is not the Leech lattice. E8^3 has 720 norm-2 roots; Leech has none.
-- The Leech theta identity is not a Leech coordinate construction. A later
-  phase must implement and independently validate a Construction A realization
-  from the extended binary Golay code: generator/parity conventions,
-  integrality, evenness, determinant, and minimum norm.
+- The Leech theta identity alone is not a Leech coordinate construction.
+  The repository now has a separate Golay/coordinate construction path:
+  `leech_golay_construction.py` checks the extended binary Golay code and
+  the 196,560-vector minimal shell, while
+  `leech_unimodular_basis.py` certifies an explicit rank-24 basis and its
+  scaled even-unimodular Gram matrix. See
+  `research/LEECH_UNIMODULAR_BASIS_CERTIFICATE.md`.
 - V-natural is not constructed here. Its Z2 orbifold requires the untwisted
   fixed-point algebra, twisted sector, and simple-current extension; simply
   subtracting 24 from a lattice partition function is not that construction.
@@ -57,19 +60,25 @@ All calculations use the Python standard library.
 
 ## Extended Golay / Leech construction phase
 
-The branch now includes an explicit extended binary Golay generator and
+The branch includes an explicit extended binary Golay generator and
 Wilson/Conway parity-and-coset membership test. It checks the [24,12,8]
 weight enumerator and enumerates the three minimal-vector families, totaling
 196,560 vectors of lattice squared norm 4. The root count is therefore zero
 within this constructed minimal shell.
 
-The new code does not yet construct a full lattice basis or independently
-verify its Gram determinant. It also does not construct the Moonshine VOA.
-
+The full rank-24 basis is supplied by the separate
+`leech_unimodular_basis.py` audit. It checks all 24 basis columns against the
+coordinate congruences, verifies the exact coordinate determinant
+`2^36`, and checks that the scaled Gram matrix is integral, even, positive
+definite, and has determinant one. The accompanying proof uses the Golay
+minimum-distance and Type-II weight conditions to establish the norm-four
+lower bound; the explicit shell enumeration supplies 196,560 vectors attaining
+it. This is a basis and minimum-norm certificate, not an enumeration of every
+Leech lattice vector.
 
 ## Leech lattice VOA character precursor
 
-The branch computes the Leech lattice VOA character
-Theta_Leech/eta^24 with exact integer q-series arithmetic and checks the first
-graded dimensions 1, 24, 196884, 21493760. This is V_Lambda, not V-natural:
+The Leech lattice VOA character `Theta_Leech/eta^24` is computed with exact
+integer q-series arithmetic and checks the first graded dimensions
+1, 24, 196884, 21493760. This is V_Lambda, not V-natural:
 the Z2 fixed-point and twisted-sector extension remains a distinct next task.
