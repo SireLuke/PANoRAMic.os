@@ -52,3 +52,37 @@ jobs:
         with:
           name: rgge-002-exhaustive-${{ matrix.mode }}
           path: evidence/
+  validate:
+    needs: [census, exhaustive]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rgge-002-exhaustive-*
+          path: inputs
+      - run: |
+          set -eu
+          mkdir -p validated
+          for mode in fixed golden funnel weyl random; do
+            dir="inputs/rgge-002-exhaustive-$mode"
+            test "$(cat "$dir/commit.txt")" = "$(git rev-parse HEAD)"
+            (cd "$dir" && sed 's|  evidence/|  |' SHA256SUMS | sha256sum -c -)
+            python -c 'import json,sys; assert json.load(open(sys.argv[1]))["mode"] == sys.argv[2]' "$dir/exhaustive.json" "$mode"
+          done
+          OPENBLAS_NUM_THREADS=1 python experiments/rgge_002/verify_witnesses.py inputs/*/exhaustive.json > validated/witnesses.json
+          python experiments/rgge_002/validate_invariants.py > validated/invariants.json
+          python experiments/rgge_002/visualize.py inputs/*/exhaustive.json --output validated/witnesses.svg
+          python -c 'import xml.etree.ElementTree as E; E.parse("validated/witnesses.svg")'
+          git rev-parse HEAD > validated/commit.txt
+          sha256sum validated/*.json validated/*.svg > validated/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rgge-003-validated
+          path: validated/
+          if-no-files-found: error
