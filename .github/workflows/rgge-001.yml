@@ -1,0 +1,33 @@
+name: RGGE bounded validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/rgge_001/**'
+      - '.github/workflows/rgge-001.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: |
+          mkdir -p evidence
+          python experiments/rgge_001/rgge.py > evidence/geometry.json
+          OPENBLAS_NUM_THREADS=1 python experiments/rgge_001/coupled.py --census > evidence/census.json
+          python experiments/rgge_001/seed_storage.py > evidence/storage.json
+          python -VV > evidence/environment.txt
+          python -m pip freeze >> evidence/environment.txt
+          git rev-parse HEAD >> evidence/environment.txt
+          sha256sum evidence/*.json > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rgge-001-evidence
+          path: evidence/
