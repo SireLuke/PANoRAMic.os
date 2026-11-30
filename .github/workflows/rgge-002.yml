@@ -1,0 +1,54 @@
+name: RGGE depth-three controls
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/rgge_002/**'
+      - '.github/workflows/rgge-002.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - run: |
+          mkdir -p evidence
+          OPENBLAS_NUM_THREADS=1 python experiments/rgge_002/collision_audit.py > evidence/census.json
+          python experiments/rgge_002/exact_fixed.py > evidence/exact_fixed.json
+          git rev-parse HEAD > evidence/commit.txt
+          pip freeze > evidence/environment.txt
+          sha256sum evidence/*.json > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rgge-002-evidence
+          path: evidence/
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fixed, golden, funnel, weyl, random]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - run: |
+          mkdir -p evidence
+          OPENBLAS_NUM_THREADS=1 python experiments/rgge_002/exhaustive.py --mode ${{ matrix.mode }} > evidence/exhaustive.json
+          git rev-parse HEAD > evidence/commit.txt
+          sha256sum evidence/exhaustive.json > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rgge-002-exhaustive-${{ matrix.mode }}
+          path: evidence/
