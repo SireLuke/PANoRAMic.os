@@ -1,0 +1,50 @@
+{
+  "differences": 9361,
+  "candidate_triples_level0": 240,
+  "candidate_pairs_level1": 0,
+  "cases": {
+    "level0": {
+      "min_separation": 0.05572809000077103,
+      "exact_U_V": [
+        2576,
+        1152
+      ],
+      "achieving_difference_pairs": 240
+    },
+    "level2": {
+      "min_separation": 0.1458980337503154
+    }
+  },
+  "global_min_case": "level0",
+  "global_min_separation": 0.05572809000077103,
+  "filed_baseline": 0.055728090000841134,
+  "matches_baseline": true,
+  "witness_AB_level0": [
+    [
+      6,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      -16,
+      -16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      8565,
+      0,
+      0
+    ]
+  ],
+  "witness_AB_level1": null
+}

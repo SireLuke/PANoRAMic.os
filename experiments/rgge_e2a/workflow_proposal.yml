@@ -1,0 +1,43 @@
+# Proposed CI workflow for RGGE-E2A.
+# The GitHub App used by the filing bench cannot write .github/workflows/*
+# (403, verified 2026-11-24), so this file is proposed here for the
+# maintainer to place at .github/workflows/rgge-e2a.yml via the web
+# editor, mirroring rgge-002.yml. Until then, the execution record in
+# RESULTS.md is the evidence.
+name: rgge-e2a
+
+on:
+  push:
+    paths:
+      - "experiments/rgge_e2a/**"
+      - ".github/workflows/rgge-e2a.yml"
+  pull_request:
+    paths:
+      - "experiments/rgge_e2a/**"
+      - ".github/workflows/rgge-e2a.yml"
+
+jobs:
+  e2a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install census dependencies
+        run: pip install numpy scipy
+      - name: Unit tests
+        working-directory: experiments/rgge_e2a
+        run: python -m unittest test_e2a -v
+      - name: Group checks
+        working-directory: experiments/rgge_e2a
+        run: python e2a.py checks
+      - name: Bijection verification
+        working-directory: experiments/rgge_e2a
+        run: |
+          python e2a.py verify
+          python e2a.py verify-exhaustive
+      - name: Exact census
+        working-directory: experiments/rgge_e2a
+        run: python e2a.py census

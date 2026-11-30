@@ -1,0 +1,32 @@
+{
+  "g_order_exactly_12": true,
+  "g_order_observed": 12,
+  "r_squared_is_identity": true,
+  "r_conjugates_g_to_inverse": true,
+  "exactly_24_distinct_elements": true,
+  "every_element_permutes_all_240_roots": true,
+  "generator_sign_parity_even": true,
+  "adversarial_single_quarter_turn_rejected": true,
+  "adversarial_sign_parity_odd": true,
+  "adversarial_witness_root": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "adversarial_witness_image": [
+    -1,
+    -1,
+    -1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "all_pass": true
+}
