@@ -72,8 +72,9 @@ search, every comparison decided by exact integer arithmetic):
   requires.** Squared distance is exactly **(2576 − 1152√5)/16**,
   decimal 0.0557280900008 — agreement with the filed RGGE-002 float
   value 0.055728090000841134 to 12 decimal places (the residual
-  ~7×10⁻¹⁴ is the float-rendering noise floor of the two pipelines;
-  the exact content is the surd). Achieved by exactly 240 difference
+  ~7×10⁻¹⁴ sits inside the justified rendering bound of ≲ 2×10⁻¹³;
+  the theorem's equality is at the mathematical minimum, and the
+  exact content is the surd — see RESULTS.md). Achieved by exactly 240 difference
   triples; no other triple lies within the search radius, so the
   second-smallest distance exceeds 0.0601.
 - Witness (level-0 case): A = (6,6,0,0,0,0,0,0),
@@ -84,9 +85,10 @@ search, every comparison decided by exact integer arithmetic):
   λ² = 0.1458980337503154.
 
 Full execution record: `RESULTS.md` and the `*_output.json` files
-beside this README, including the first census run's failure (a
-missing first-difference condition, since fixed, with a regression
-test that proves the guard).
+beside this README, including the first census run's failure —
+classified in the record as an **implementation defect, not a
+geometric collision** (a missing first-difference condition, since
+fixed, with a regression test that proves the guard).
 
 ## Running it
 

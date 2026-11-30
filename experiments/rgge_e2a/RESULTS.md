@@ -55,18 +55,37 @@ integer arithmetic (squared distances as (U − V√5)/16):
   the dihedral schedules' point set has the fixed frame's minimum
   separation. Runtime 489 s.
 
+Precision (Veldora's amendment): the theorem requires equality of the
+**mathematical** minimum, not bit-for-bit equality of its floating-
+point representation; any numerical discrepancy must fall within a
+justified error bound. Here the exact minimum is the surd above.
+Rendering it in float64 has a justified bound of ≲ 2×10⁻¹³: the
+subtraction 2576 − 1152√5 cancels about four significant digits, the
+operand error is ≲ 2.9×10⁻¹³ absolute (float64 ulp at magnitude
+~2576), which propagates to ≲ 1.6×10⁻¹³ on the rendered distance.
+The filed baseline's float differs from the exact rendering by
+7.0×10⁻¹⁴ — inside the bound.
+
 ## Retained failure: first census run
+
+**Classification: implementation defect, not a geometric collision.**
+(Veldora's audit classification, 2026-11-30; the run is retained in
+this record and is not discarded.)
 
 The first census execution (2026-11-30, 469 s) reported minimum
 separation **0.0**. Cause: the case split by first differing level
 omitted each case's defining non-vanishing condition (level 0 requires
 d0 ≠ 0), so the search compared an address to itself via the all-zero
 difference triple. RGGE-002's own exhaustive code carries the condition
-correctly; E2-A's first version dropped it. Fix: filters at candidate
-generation and at exact evaluation, plus a regression test proving
-that within the difference set, d1 = −3·d2 forces d2 = 0 — so a zero
-distance cannot be hidden by the filter. The corrected run above is
-the record; the failure is retained here per house practice.
+correctly; E2-A's first version dropped it.
+
+Census criterion (Veldora): the first-differing-level partition must
+be both exhaustive and mutually exclusive over **distinct** address
+pairs; self-comparisons must never enter the separation census. The
+corrected run satisfies it: filters at candidate generation and at
+exact evaluation enforce d0 ≠ 0 (level 0) and d1 ≠ 0 (level 1), plus a
+regression test proving that within the difference set, d1 = −3·d2
+forces d2 = 0 — so a zero distance cannot be hidden by the filter.
 
 ## Fences
 
