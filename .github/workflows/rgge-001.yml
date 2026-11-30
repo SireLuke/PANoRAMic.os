@@ -22,6 +22,8 @@ jobs:
           python experiments/rgge_001/rgge.py > evidence/geometry.json
           OPENBLAS_NUM_THREADS=1 python experiments/rgge_001/coupled.py --census > evidence/census.json
           python experiments/rgge_001/seed_storage.py > evidence/storage.json
+          python experiments/rgge_001/compare_storage.py > evidence/comparison.json
+          python experiments/rgge_001/geometry_metrics.py
           python -VV > evidence/environment.txt
           python -m pip freeze >> evidence/environment.txt
           git rev-parse HEAD >> evidence/environment.txt
