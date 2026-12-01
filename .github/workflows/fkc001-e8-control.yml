@@ -1,0 +1,40 @@
+name: FKC-001 public E8 control
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fkc001-e8-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact census and independent weighted enumeration
+        run: |
+          python - <<'PY'
+          import runpy
+          from collections import Counter
+          from itertools import product, combinations_with_replacement
+          m = runpy.run_path('experiments/fkc001_e8_control/census.py')
+          actual = m['census']()
+          expected = {1:240, 2:6720, 14:2160, 56:240, 240:1}
+          assert actual == dict(depth1=240, depth2_ordered=57600,
+              depth2_distinct_sums=9361, multiplicity_histogram=expected,
+              zero_multiplicity=240), actual
+          roots = [v for v in product(range(-2,3), repeat=8)
+                   if sum(x*x for x in v)==8
+                   and len({x%2 for x in v})==1 and sum(v)%4==0]
+          assert len(roots)==240 and set(roots)==set(m['roots']())
+          h = Counter()
+          for u,v in combinations_with_replacement(roots,2):
+              h[tuple(a+b for a,b in zip(u,v))] += 1 if u==v else 2
+          assert sum(h.values())==57600 and len(h)==9361
+          assert Counter(h.values())==expected
+          assert Counter((sum(x*x for x in s)//4,k) for s,k in h.items()) == {
+              (0,240):1,(2,56):240,(4,14):2160,(6,2):6720,(8,1):240}
+          print(actual)
+          PY
