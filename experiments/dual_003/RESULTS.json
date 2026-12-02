@@ -1,0 +1,594 @@
+{
+  "C2": {
+    "obstruction": "orbit contains antipode; invariant transversal impossible"
+  },
+  "C3": {
+    "orbitPairs": 64,
+    "rows": [
+      {
+        "seed": 1,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 2,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 3,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 4,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 5,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 6,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 7,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 8,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 9,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 10,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 11,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 12,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 13,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 14,
+        "rank": 116,
+        "kernel": 4,
+        "F": 2,
+        "quotient": 2,
+        "kernelFixed": 4,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 15,
+        "rank": 118,
+        "kernel": 2,
+        "F": 2,
+        "quotient": 0,
+        "kernelFixed": 2,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 16,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 17,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 18,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 19,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 20,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 21,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 22,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 23,
+        "rank": 118,
+        "kernel": 2,
+        "F": 2,
+        "quotient": 0,
+        "kernelFixed": 2,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 24,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 25,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 26,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 27,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 28,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 29,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 30,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 31,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 32,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      }
+    ]
+  },
+  "C4": {
+    "obstruction": "orbit contains antipode; invariant transversal impossible"
+  },
+  "C5": {
+    "orbitPairs": 32,
+    "rows": [
+      {
+        "seed": 1,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 2,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 3,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 4,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 5,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 6,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 7,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 8,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 9,
+        "rank": 116,
+        "kernel": 4,
+        "F": 2,
+        "quotient": 2,
+        "kernelFixed": 4,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 10,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 11,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 12,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 13,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 14,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 15,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 16,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 17,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 18,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 19,
+        "rank": 116,
+        "kernel": 4,
+        "F": 2,
+        "quotient": 2,
+        "kernelFixed": 4,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 20,
+        "rank": 118,
+        "kernel": 2,
+        "F": 2,
+        "quotient": 0,
+        "kernelFixed": 2,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 21,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 22,
+        "rank": 118,
+        "kernel": 2,
+        "F": 2,
+        "quotient": 0,
+        "kernelFixed": 2,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 23,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 24,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 25,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 26,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 27,
+        "rank": 118,
+        "kernel": 2,
+        "F": 2,
+        "quotient": 0,
+        "kernelFixed": 2,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 28,
+        "rank": 120,
+        "kernel": 0,
+        "F": 0,
+        "quotient": 0,
+        "kernelFixed": 0,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 29,
+        "rank": 118,
+        "kernel": 2,
+        "F": 2,
+        "quotient": 0,
+        "kernelFixed": 2,
+        "quotientFixed": 0
+      },
+      {
+        "seed": 30,
+        "rank": 118,
+        "kernel": 2,
+        "F": 1,
+        "quotient": 1,
+        "kernelFixed": 2,
+        "quotientFixed": 1
+      },
+      {
+        "seed": 31,
+        "rank": 116,
+        "kernel": 4,
+        "F": 2,
+        "quotient": 2,
+        "kernelFixed": 4,
+        "quotientFixed": 2
+      },
+      {
+        "seed": 32,
+        "rank": 118,
+        "kernel": 2,
+        "F": 0,
+        "quotient": 2,
+        "kernelFixed": 2,
+        "quotientFixed": 2
+      }
+    ]
+  }
+}
