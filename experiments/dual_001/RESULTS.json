@@ -1,0 +1,31 @@
+{
+  "full": {
+    "states": 131041,
+    "N": 13824000,
+    "peak": 13440,
+    "entropy": 14.65771234631369
+  },
+  "projected": {
+    "states": 85,
+    "N": 13824000,
+    "peak": 1368336,
+    "entropy": 4.674943199691597
+  },
+  "entropy_loss": 9.982769146622093,
+  "depth2": 9361,
+  "frame_checks": [
+    "g",
+    "r",
+    "Weyl reflection"
+  ],
+  "q3": {
+    "definition": "lexicographic positive root chamber",
+    "rank": 112,
+    "kernel": 8,
+    "named": 6,
+    "quotient": 2,
+    "stabilizer": "identity (Weyl chamber theorem)",
+    "representation": "two-dimensional trivial over GF(2)",
+    "antipodal_residue": "not established"
+  }
+}
