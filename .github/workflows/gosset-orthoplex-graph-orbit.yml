@@ -71,4 +71,6 @@ jobs:
           lake-package-directory: lean
       - name: Build Lean formalization
         working-directory: lean
-        run: lake build
+        # DIAGNOSTIC (issue #242): name the library target. A bare `lake build` reported success while a
+        # deliberately false theorem imported from the library root went uncompiled (canary PR #253).
+        run: lake build GossetOrthoplex
