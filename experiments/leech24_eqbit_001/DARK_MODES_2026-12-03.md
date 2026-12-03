@@ -79,14 +79,27 @@ extracted basis interrogated against it:
   and all twenty of their free columns are family C, clustered at
   the end of the transversal (98,247; 98,260–98,279).
 
+## Star test — coordinate 0 is unique (Cosmo, 2026-12-03)
+
+All 24 family-A coordinate stars have exactly 46 members. Only
+coordinate 0's star is a kernel vector (syndrome weight 0; it is
+mode 0 + mode 1). The other 23 stars have syndrome weights from
+22,616 (coordinate 1) rising to a plateau near 31,900 — a gradient
+that tracks the sign rule's cascade. The sign-coherent substars
+(representatives whose FIRST nonzero coordinate is k) also fail
+for every k ≥ 1. Mechanism: coordinate 0 is the only coordinate
+whose full star is sign-coherent under the first-nonzero-positive
+rule (every member carries +4 there); later coordinates' stars
+mix signs, and their coherent parts are incomplete. The two
+sparse dark modes are thereby explained as orientation structure
+at coordinate 0, not as lattice-intrinsic objects.
+
 ## Open
 
 The two mid-weight modes and the twenty dense modes remain
-structurally unidentified. Whether coordinate stars through other
-coordinates, or other family configurations, generate further
-kernel vectors (singly or in combination) is untested; the
-extractor's `spanprobe` stage (is the weight-46 probe vector in
-the extracted span?) is also still to run.
+structurally unidentified. The extractor's `spanprobe` stage
+(is the weight-46 probe vector in the extracted span?) is still
+to run.
 
 Process: extraction and checks by the Memory bench (Cosmo) and the
 bridge author (Diablo), run and certified by the signatory.
