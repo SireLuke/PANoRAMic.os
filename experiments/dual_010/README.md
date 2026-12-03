@@ -98,6 +98,71 @@ Both spaces and their component dimensions therefore factor through T
 separately. Subtract their dimensions from those of K component by
 component to compute the two quotient labels.
 
+## Product formula for the census
+
+The 64 form evaluations below also have an independent counting derivation.
+Run `python experiments/dual_010/count_classes.py` from the repository root.
+It checks fixed matrices, affine generators and the root functional set
+using exact binary arithmetic, then counts products of strata.
+
+The projector 1+g+...+g^6 splits each 8-dimensional coefficient block
+into a 2-dimensional fixed part and two 3-dimensional cubic parts.
+The C-H pairing A from the Schur argument respects this splitting, with
+cubic sources pairing only with their reciprocal targets. Its fixed
+block, in the bases constructed by the checker, is
+
+```text
+A_fixed = [ u  v+1 ]
+          [ v   w  ]
+det A_fixed = uw.
+```
+
+The fixed part of the form parameter ranges over all 8 triples (u,v,w).
+Two give rank 2. Six give rank 1, of which two have left kernel
+containing the fixed root functional (1,1): the condition is u=v and
+w=v+1. This gives fixed stratum sizes 2, 4, 2 for full rank, a kernel
+line without the fixed root, and a kernel line containing the fixed root.
+
+For an irreducible cubic source, an equivariant map is determined by the
+image of any nonzero vector. The checker uses such a vector in each cubic.
+The variation has rank 3 on each image and jointly, so both affine cubic
+blocks are parameterized by the same 3 binary coordinates. Each block has
+exactly one zero, and the checker solves the two affine equations and
+verifies distinct solutions. This gives cubic strata of sizes 6, 1, 1.
+The verified joint rank of the fixed and cubic variations is 6, making
+the two choices independent. The variations depend on T through A.
+
+Here S_U from the preceding argument is zero on the entire mask space.
+To see this, lift h in U to a vector with P coordinate W^-1 E^t h.
+Such lifts are orthogonal under R to the subspace h=0, and their pairing
+is S_U. The cyclic action preserves the subspace h=0 and the bilinear
+form R, so S_U is invariant. U contains at most one cubic summand,
+which has no dual inside U, and at most one fixed line. Only the pairing
+on that fixed line can be nonzero. For each of the three nonzero fixed h,
+the scalar h^t(D + E W^-1 E^t)h is affine in the mask: symmetry cancels
+the cross terms of the quadratic expression on the diagonal.
+The checker evaluates this affine function at an origin and each basis
+offset of the affine set Ah=0. All 51 checks vanish. Thus every h in U
+lifts to ker R.
+
+With full fixed rank, K has fixed dimension zero. With fixed rank one,
+it has fixed dimension two, from the two sides of A. At either cubic
+exception, K has one copy of each reciprocal cubic. The left kernel of A
+gives F_int. For F_ind the checker tests the root generators in the
+fixed and exceptional cubic subspaces. The only pure fixed root
+functional is (1,1). For either exceptional cubic left kernel, exactly
+seven root functionals with nonzero cubic projection qualify on the
+cubic side. All seven project to (1,1) on the fixed side, and their cubic
+projections span the cubic. They can enter F_ind precisely when the
+fixed root enters as well.
+
+The form multiplicities are products or sums of products of the fixed
+and cubic stratum sizes. For example, the F_ind class with
+K=(2,3,3) and F_ind=0 has 4*(1+1)=8 forms. Both exceptional cubics
+with the fixed root give 2*1=2 forms each. Every product is weighted
+by 4096 masks per form. The two reproduction scripts agree on all
+seven F_ind counts and all six F_int counts.
+
 ## Census and reproduction
 
 Run from the repository root with Python 3.10 or newer.
@@ -108,7 +173,8 @@ python experiments/dual_010/verify.py
 
 The verifier evaluates the algebraic labels for 64 forms and multiplies
 each form tally by 4096. This recovers the census by finite exact algebra.
-An evaluation-free formula for the class counts remains open. An
+The product formula above recovers the same counts without iterating over
+the form space. An
 independent check inside the verifier constructs the original 120x120
 matrix by signed dot products for every form representative and compares
 K, F_ind and F_int component dimensions. It then expands the 64 labels in
