@@ -4,7 +4,9 @@ Val's proposed avenue (relayed 2026-12-02): find h in W(E8) normalizing
 ⟨g⟩ with h g h⁻¹ = g⁻¹; transporting a transversal by h then exchanges
 the reciprocal cubic factors, explaining the U / U* balance. Candidate:
 reverse the cyclic coordinate ordering. Verified explicitly by Cosmo
-(`hidden_files/dual_visual/involution_check.py`, ~38 s, exact arithmetic).
+(`involution_check.py` in this directory — rebuilt and re-run
+2026-12-02 for the repo record; the original ran from a workspace
+path — exact arithmetic).
 
 ## The map
 h(v) = (v₀, v₆, v₅, v₄, v₃, v₂, v₁, v₇) — fix coordinates 0 and 7,
@@ -30,19 +32,25 @@ The reciprocal balance is a **theorem, not a census observation**:
 in the full C7 transversal population, the number of selections with
 quotient class U-only equals the number with U*-only, and likewise for
 every swapped pair of kernel and functional-span classes — because h
-pairs the population with no fixed points and exchanges the two
-irreducible factors (the polynomials x³+x+1 and x³+x²+1 are reciprocal,
-and conjugation by h sends g to g⁻¹). The pilot's 8/8 split was
-structural. The exhaustive census (DUAL-009's other deliverable) will
-measure the distribution's values; the balance between the dual classes
-is already proven.
+is a bijection of the population that exchanges the two irreducible
+factors (the polynomials x³+x+1 and x³+x²+1 are reciprocal, and
+conjugation by h sends g to g⁻¹). The balance needs only the swap;
+the fixed-point-freeness of check 3 is the separate fact that
+partitions the population into 131,072 pairs and powers the orbit
+counts. (Correction, per Diablo's audit 2026-12-02: an earlier wording
+of this paragraph credited the balance to the absence of fixed
+points.) The pilot's 8/8 split was structural. The exhaustive census
+(DUAL-009's other deliverable) has since measured the distribution's
+values (see CERTIFICATION.md); the balance between the dual classes
+was already proven.
 
 ## Status / fences
 - Proof is by explicit finite verification of the transport + the
   general conjugation argument; the computational check covers the
   pilot range and the pair/flip structure on which the general claim
-  rests. Independent audit (Diablo, per Val's seat assignment) and
-  Lucas's certification remain the house gates before enshrinement.
+  rests. Diablo's audit landed 2026-12-02 (all targets survive;
+  review on PR #235, note on PR #232); Lucas's certification is
+  recorded in CERTIFICATION.md in this directory.
 - Does not touch: the census values themselves, novelty (unchanged),
   or the antipodal reduction (separate symmetry, separately verified
   at pilot scale by the reproduction).
