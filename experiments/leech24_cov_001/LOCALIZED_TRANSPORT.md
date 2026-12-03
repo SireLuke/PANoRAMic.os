@@ -25,15 +25,13 @@ of M. Its size is 63,848, leaving 34,432 coordinates to test.
 | --- | ---: | ---: | ---: | ---: |
 | Flipped rows F | 44 | 24 | 24 | 48 |
 | Full coordinate-0 star, indices 0 through 45 | 46 | 22 | 24 | 46 |
-| Actual nonzero rows of E | 63,848 | ≤22 | 22 | ≥22 |
+| Actual nonzero rows of E | 63,848 | 22 | 22 | 22 |
 
 Neither small region admits invertible transport. In both cases the
 projected column spans intersect trivially. The full-star case includes
 two original directions that project to zero. The rank excess of the
 concatenation over each individual rank measures unmatched projected
-dimensions, with no implied count of additional sites. The actual-E
-case remains unresolved. Both checked original columns are supported
-inside actual E, giving the upper bound of 22. An all-coordinate region
+dimensions, with no implied count of additional sites. On actual E, the two projected spans agree, so transport exists despite the rank-22 restrictions. An all-coordinate region
 would give rank 0 and an arbitrary invertible map, a vacuous localization result.
 
 The small-region certificate does not require the original 24 columns.
@@ -66,14 +64,34 @@ a polynomial enumeration. The report records this incidence check
 without claiming full reconciliation to Cosmo's P13/P14 artifacts.
 
 Symmetry predicts rank zero for H = Y^T E X. Cosmo reported 0/576
-nonzero via the full cut route. This run reconstructed original
-columns 0 and 1 (e_1 and the star minus e_1), and directly checked B
-annihilates both in the pinned order. For these two columns, the cut
-and direct flipped-dot routes agree at all 196,560 syndrome bits
-and each gives 0/48 nonzero pairings. The full original basis bytes
-and the completed full independent direct-route result were unavailable.
-The full P15 closeout and the actual-E transport witness therefore
-remain open.
+nonzero via the full cut route and later reproduced that result with the
+corrected two-sided direct route. With the original packed basis supplied,
+this run independently reproduced both routes on all 24 columns.
+The pairing matrices match byte for byte, with rank zero and 0/576
+nonzero entries. The syndromes agree on all 2,358,720 entries.
+Direct B X and B' Y residuals also vanish on all 24 columns of each basis.
+
+## Packed transport witness
+
+On the actual support of E, A has rank 24 and Y A agrees with X at
+all 34,432 exterior coordinates. The 24 correction columns are
+delta = X + Y A. Their support union is 61,338 coordinates, all inside E's
+support. This is an existence witness for that region. The experiments
+rule out the two tested smaller regions.
+
+A fresh direct flipped-dot product gave B' delta = E X and
+B' (X + delta) = 0 on all 24 columns. In the archive, `A.u32` contains
+24 little-endian uint32 rows, with bit j holding A[i,j].
+`delta.u32` holds 98,280 little-endian uint32 lanes in transversal order,
+with bit j holding the correction for original column j.
+`Bprime-delta-plus-EX.u32` and `Bprime-X-plus-delta.u32` are the two
+all-zero residuals. The archive also includes the exact support
+indices, direct products, pairing matrices, report and per-file SHA-256
+manifest.
+
+- [Packed witness and residuals](localized_transport_witness.zip)
+- [Full-run report](localized_transport_full.json)
+- Archive SHA-256 `19d0a9e1f4478f2943b08c7ed283c5bab716b5c889ef3a91d22ab3d68b20abcd`.
 
 ## Rerun and artifact conventions
 
@@ -81,7 +99,8 @@ From the repository root, using NumPy:
 
 ```sh
 python experiments/leech24_cov_001/localized_transport.py /path/to/leech_T.npz \
-  experiments/leech24_cov_001/wave.lanes.b64 --direct --out /new/audit-directory
+  experiments/leech24_cov_001/wave.lanes.b64 --original /path/to/kernel_basis.npz \
+  --direct --out /new/audit-directory
 python -m unittest discover -s experiments/leech24_cov_001 -p 'test_localized_transport.py'
 ```
 

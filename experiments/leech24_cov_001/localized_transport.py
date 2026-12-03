@@ -259,6 +259,7 @@ def main():
                 representative = f"representative_{name}"
                 direct_lanes[key] = delta
                 direct_lanes[representative] = x ^ delta
+                np.asarray(evidence["a_rows"], dtype="<u4").tofile(args.out / f"A-{name}.u32")
                 delta.astype("<u4").tofile(args.out / f"{key}.u32")
                 entry["correction_sha256"] = sha((args.out / f"{key}.u32").read_bytes())
         else:
@@ -273,7 +274,7 @@ def main():
             if bitorder == "little" and digest != WAVE_SHA:
                 raise ValueError("wave hash mismatch: check transversal ordering")
             for name, values in products.items():
-                key = f"{name}.u32"
+                key = f"product-{name}.u32" if name.startswith("correction_") else f"{name}.u32"
                 values.astype("<u4").tofile(args.out / key)
                 result["products"][name] = summarize_product(values)
                 if name == "flipped_Y" and not values.any():
@@ -290,7 +291,9 @@ def main():
                     result["p15_direct_pairing_rank"] = rank(p15)
                     result["syndrome_disagreements"] = summarize_product(values ^ ex)
                 if name.startswith("correction_"):
-                    result["products"][name]["residual"] = summarize_product(values ^ ex)
+                    residual = values ^ ex
+                    residual.astype("<u4").tofile(args.out / f"residual-{name}.u32")
+                    result["products"][name]["residual"] = summarize_product(residual)
     (args.out / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 
