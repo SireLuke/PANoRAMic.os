@@ -1,0 +1,100 @@
+{
+  "schema_version": "strata-dual-audit-run-v0.1",
+  "protocol": "STRATA-0.1",
+  "run_id": "STRATA-DUAL-009-AUDIT-001",
+  "run_date": "2026-12-02",
+  "filed_by": "Diablo (Claude), Architect/audit bench; certification authority remains Lucas (SireLuke)",
+  "claim": "Over the 262,144 C7-invariant antipodal transversals of the E8 root system, the joint (kernel | F_ind | quotient) class distribution has exactly the seven classes recorded in experiments/dual_009/CERTIFICATION.md, and the swap/antipodal/Klein-four statements hold on every mask.",
+  "claim_class": "bounded exact finite-population census audit (within one domain); not a scale-transition or cross-domain claim",
+  "source": {
+    "repository": "SireLuke/PANoRAMic.os",
+    "ref": "main",
+    "commit": "8a641a07e3347df11eb1f2b5b7e7ee8bc97936c2",
+    "files": [
+      "experiments/dual_009/audit_diablo/eval_audit.py",
+      "experiments/dual_009/audit_diablo/struct_check.py",
+      "experiments/dual_009/audit_diablo/hidden_symmetry.py",
+      "experiments/dual_009/audit_diablo/falt.py",
+      "experiments/dual_009/audit_diablo/falt_cells.py",
+      "experiments/dual_009/audit_diablo/cells.py",
+      "experiments/dual_009/census-independent.cjs"
+    ],
+    "reviews_on_record": [
+      "PR #235 review (audit, 2026-12-02)",
+      "PR #232 comment (audit note, 2026-12-02)"
+    ]
+  },
+  "execution_environment": {
+    "python": "system python3 with numpy (no package installs)",
+    "node": "v22 (Linux) for the reproduction of census-independent.cjs",
+    "note": "scripts run from experiments/dual_009/audit_diablo/; coordinates/labels files are not committed (label stream is regenerated from census-independent.cjs, see README)"
+  },
+  "provenance": {
+    "val_label_stream_sha256": "3c200de4e1995f2fe26e84d800185d926ca294b3fddf7895b1b85f27be48fd67",
+    "val_histogram_tsv_sha256": "3d9b9d6ea8ab2b900426f675b713daf0a3376acfe1d3acd4ad303be615b0550b",
+    "hashes_reproduced_on_independent_machine": true,
+    "cosmo_census_result": "262,144 masks, 7 classes, 9461.8 s runtime (Lucas's PC); histogram equals Val's class for class"
+  },
+  "commands": [
+    "python3 struct_check.py",
+    "python3 eval_audit.py coord full LABELS.txt",
+    "python3 eval_audit.py cartan full",
+    "python3 hidden_symmetry.py LABELS.txt",
+    "python3 falt_cells.py",
+    "python3 falt.py 3000"
+  ],
+  "tests": {
+    "implementation_agreement": {
+      "status": "pass",
+      "detail": "Four implementations agree on all seven class counts: Cosmo (Python, direct dot products), Val (JavaScript, bit-parallel), Diablo coordinate model (Python, stacked-rank kernel route; 0 per-mask mismatches against Val's label stream over all 262,144 masks), Diablo Cartan model (Bourbaki Cartan matrix, Coxeter element s1 s3 s4 s5 s6 s7 of an A6 subdiagram, different orbit enumeration; same histogram)."
+    },
+    "antipodal_reduction": {
+      "status": "pass",
+      "detail": "label(m) == label(~m) on all 262,144 labels; B(-P) == B(P) as matrices by inner-product invariance."
+    },
+    "involution_swap": {
+      "status": "pass",
+      "detail": "h g h^-1 = g^-1 on all 240 roots; pair map (perm 13<->15, flips on pairs 1,3,5) recomputed from the roots; label(Hm) == swap(label(m)) and label(~Hm) == swap(label(m)) on all 262,144 masks; root-level transport h(P_m) = P_H(m) on 3,004 masks over all 18 bits."
+    },
+    "klein_four_freeness": {
+      "status": "pass",
+      "detail": "Fixed masks of A, H, AH: 0, 0, 0 over all 262,144 masks; H^2 = id; H and A commute; 65,536 orbits."
+    },
+    "cut_sign_convention": {
+      "status": "inconclusive",
+      "detail": "Convention <a,b> = +1 instead of -1 gives the same seven classes with consistent proportions on a 4,000-mask sample only; not exhaustive."
+    },
+    "F_definition_sensitivity": {
+      "status": "pass",
+      "detail": "Under F_int (full functional span intersect K), 147,456 of 262,144 masks change class and no mask retains both cubics in the quotient. Computed over 64 cells (label pair constant within every cell, up to 40 random masks per cell); sampled-verified extrapolation, not an exhaustive F_int census. Single implementation."
+    },
+    "sign_form_factorization": {
+      "status": "pass",
+      "detail": "Label is a function of T(m) in GF(2)^64 of rank 6: 64 cells of 4,096 masks, cell counts 12/4/24/12/8/2/2. Verified on all 262,144 labels; empirical, unproven here (DUAL-010 verifies the factorization separately)."
+    }
+  },
+  "dimensions": [
+    {"dimension": "three_meaningful_scales", "status": "not_tested", "detail": "Single finite population; no scale ladder."},
+    {"dimension": "two_independent_domains", "status": "not_tested", "detail": "One domain (E8 root system with a C7 action)."},
+    {"dimension": "two_representations", "status": "pass", "detail": "Coordinate (D8+) and Cartan-matrix (lattice) models of E8 give identical census."},
+    {"dimension": "observer_implementation_checks", "status": "pass", "detail": "Four implementations, three languages/methods; two with per-mask agreement."},
+    {"dimension": "randomized_controls", "status": "not_tested", "detail": "No null-model control was run."},
+    {"dimension": "structure_preserving_controls", "status": "not_tested", "detail": "No structure-preserving null was run."},
+    {"dimension": "held_out_predictive_evaluation", "status": "not_tested", "detail": "The 64-cell factorization was found on, and checked against, the same labels; no held-out prediction."},
+    {"dimension": "leakage_controls", "status": "not_tested", "detail": "Not applicable to an exact census; not assessed."},
+    {"dimension": "domain_native_baselines", "status": "not_tested", "detail": "No external baseline; literature novelty UNDETERMINED (Nebe outreach drafted, unsent; Carter 1972 lead unread)."},
+    {"dimension": "uncertainty", "status": "pass", "detail": "Certified counts are exact integers over the full population; sampled items are labelled inconclusive or sampled-verified above."},
+    {"dimension": "provenance", "status": "pass", "detail": "Source commit and SHA-256 of the label stream and histogram recorded; reproduced on an independent machine."},
+    {"dimension": "reproducibility", "status": "pass", "detail": "Val's script reproduced both hashes exactly; audit censuses run in about 9 minutes each (about 2 ms per mask)."}
+  ],
+  "evidence_level": "Reproducible domain pattern (within one domain only); not Scale-persistent, not Cross-domain",
+  "limitations": [
+    "Audit of the mathematics of a finite exact computation; says nothing about literature novelty (UNDETERMINED).",
+    "No quotient claim is graded relative to F_int; every quotient statement is relative to F_ind (the DUAL-007 definition).",
+    "B (cut = inner product -1) and F_ind define the object under study and cannot be tested away; the +1 convention was checked on a sample only.",
+    "The F_int population split and the 64-cell factorization are not proven; the F_int numbers come from one implementation.",
+    "Two of the four implementations share the filed orbit-pair enumeration order; the Cartan census removes that shared dependency for the histogram but not per mask.",
+    "Not a certification: certification is the human signatory's act (CERTIFICATION.md)."
+  ],
+  "interpretation": "The seven-class census, the swap balance, the antipodal reduction and Klein-four freeness hold on every one of the 262,144 masks under four implementations and two models of E8. The strongest sensitivity found is to the definition of F: the quotient result is a statement about F_ind specifically."
+}
