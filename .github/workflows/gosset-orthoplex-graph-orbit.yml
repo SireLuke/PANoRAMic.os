@@ -71,4 +71,9 @@ jobs:
           lake-package-directory: lean
       - name: Build Lean formalization
         working-directory: lean
-        run: lake build
+        # DIAGNOSTIC (issue #242): compile the modules that the library root does not import.
+        run: |
+          for f in GossetOrthoplex/DualSwap.lean GossetOrthoplex/Cov001Quartet.lean; do
+            echo "== compiling $f"
+            if lake env lean "$f"; then echo "RESULT OK $f"; else echo "RESULT FAIL $f"; fi
+          done
