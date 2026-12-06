@@ -1,0 +1,46 @@
+0. PR self_test(): PASS: A3 controls, empty case, malformed actions
+1. random abstract actions (m=0..6 pairs, 0-3 gens, relabelled): 9300 trials, 4409 admissible, mismatches vs brute force: 0
+   admissible counts seen: {1: 1500, 2: 1038, 4: 572, 8: 429, 16: 377, 32: 413, 64: 80}
+2. all 98 subgroups of B3 (centralizer of j on 6 points): mismatches 0
+3. A3: generator counter vs brute force vs CTRL-002 table, 98 subgroups, mismatches: 0
+   (|H|, count): #subgroups -> {(1, 64): 1, (2, 0): 16, (2, 16): 3, (3, 4): 4, (4, 0): 31, (6, 0): 12, (8, 0): 19, (12, 0): 5, (16, 0): 3, (24, 0): 3, (48, 0): 1}
+4. malformed / edge-input battery:
+   empty X, no gens (expect 1)                    -> value:1
+   empty X, empty-perm gen (expect 1)             -> value:1
+   empty X, nonempty gen (expect reject)          -> ValueError
+   odd n                                          -> ValueError
+   fixed point in j                               -> ValueError
+   j not involution                               -> ValueError
+   j out of range                                 -> ValueError
+   j negative index                               -> ValueError
+   j duplicate                                    -> ValueError
+   gen wrong length                               -> ValueError
+   gen not a permutation                          -> ValueError
+   gen out of range                               -> ValueError
+   gen negative                                   -> ValueError
+   gen not commuting with j                       -> ValueError
+   gen is flat perm not list of perms             -> TypeError
+   gens = None                                    -> TypeError
+   j = None                                       -> TypeError
+   j float entries                                -> TypeError
+   gen float entries                              -> TypeError
+   j bool entries                                 -> value:2
+   j str entries                                  -> ValueError
+   gens as iterator                               -> value:0
+   gens as tuple of tuples                        -> value:0
+   identity + repeated gens                       -> value:4
+   valid, j itself as generator (expect 0)        -> value:0
+5. D4 root system: |Aut(Phi)| computed = 1152 (expect 1152); -1 in Aut: True
+   cyclic subgroups <g> over all 1152 elements: (order, #invariant transversals) : #elements
+      ((1, 4096), 1)
+      ((2, 0), 127)
+      ((2, 512), 12)
+      ((3, 16), 48)
+      ((3, 64), 32)
+      ((4, 0), 228)
+      ((6, 0), 368)
+      ((6, 8), 96)
+      ((8, 0), 144)
+      ((12, 0), 96)
+   brute-force cross-check on 60 cyclic + 40 two-generator subgroups: mismatches 0
+ALL CHECKS PASSED
