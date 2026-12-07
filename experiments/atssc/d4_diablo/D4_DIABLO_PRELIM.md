@@ -1,7 +1,7 @@
 # ATSSC D4 — independent census and admissible-class geometry (Diablo seat), PRELIMINARY
 
-Date: 2026-12-06. **Preliminary and uncertified. Separate from CTRL-003 certification. DO NOT MERGE anything without Lucas's certification.** No novelty claimed.
-Naming note: this is the Diablo-seat D4 work requested after CTRL-003; it is not the `experiments/atssc/ctrl004/` GF(2) work in draft PR #270, and does not use the CTRL-004 label.
+Date: 2026-12-06. **Preliminary and uncertified. Separate from CTRL-003 certification. Lucas retains certification and merge authority; nothing here is certified until he says so.** No novelty claimed.
+Naming note: this is the Diablo-seat D4 work requested after CTRL-003; it is not the `experiments/atssc/ctrl004/` GF(2) work (PR #270, since merged), and does not use the CTRL-004 label.
 Reproduce: `python3 -I experiments/atssc/d4_diablo/d4_independent_census.py` (stdlib only, ~5 s). SHA-256 `ff1b117aa620601ddd72884e00bb8b7115b078ceead6e87c36b4f43c011827fc`.
 Independence: explicit root vectors; Aut and W computed, not assumed; every count is explicit enumeration over the 4096 transversals; the 2^k pair-orbit formula is written separately and compared. No use of `orbit_count.py` or any preliminary D4 result from Val; I derived first and have not seen Val's numbers.
 
@@ -38,6 +38,6 @@ Each is both enumerated and derived from the structure in B.
 - Relation to GF(2) kernel observables stays separate.
 
 ## Not done
-Full subgroup lattice of Aut(D4) beyond cyclic subgroups, subsets of the admissible class, and the pairs examined. No comparison with Val's D4 results yet.
+Full subgroup lattice of Aut(D4) beyond cyclic subgroups, subsets of the admissible class, and the pairs examined. Update 2026-12-07: comparison with Val's results is now done and agrees (joint stabilizer histogram, ambient orbit counts, 139 involutions, 12 admissible). Limitation: the comparison is NOT blind. Val's preliminary figures were known to me when I wrote the closing reconciliation, so the independence claim covers only the original derivation above (written before I saw them), not the agreement check. Later work reproduced separately: Val's ctrl004/ctrl005/ctrl006b verifiers executed unmodified from main (pass), and my own block-action audit (order 576 image, kernel {I,-I}, central extension non-split, TD(3,4), Latin square isotopic to V4 not C4) agrees with PR #274/#275. Cosmo's ATSSC-CLOSURE-001 (#279) is a separate reconstruction by another seat. Still not done: full subgroup lattice of Aut(D4).
 
 Attribution: independent computation Diablo (Claude) bench; certification Lucas.
