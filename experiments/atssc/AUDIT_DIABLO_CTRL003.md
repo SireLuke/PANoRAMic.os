@@ -1,10 +1,10 @@
 # ATSSC / DUAL-CTRL-003 — Independent audit (Diablo seat)
 
 Date: 2026-12-06. Audited: PR #268 head `45d6294` (`CTRL003_ORBIT_CRITERION.md`, `orbit_count.py`, `MAGMA_REPRODUCTION_EXPANDED.md`).
-Update 2026-12-06 (later): #268 has since been merged to main; main's `experiments/atssc/orbit_count.py` is byte-identical to the audited head, so every result below applies to main. The input-contract tightening discussed with Val (rejecting booleans, uniform ValueError) is not in main yet.
-Status: **AUDIT RESULT ONLY. NOT CERTIFIED. Lucas retains certification authority. #268 is open and NOT a draft: it should stay unmerged (DO NOT MERGE) until certified.** No novelty or external endorsement claimed. Cosmo's provenance audit is deferred.
+Update 2026-12-06 (later): #268 has since been merged to main; main's `experiments/atssc/orbit_count.py` is byte-identical to the audited head, so every result below applies to main. The input-contract tightening discussed with Val (rejecting booleans, uniform ValueError) is still not in main as of 2026-12-07 (booleans are still accepted); documented limitation, not a correctness defect.
+Status: **AUDIT RESULT ONLY. NOT CERTIFIED. Lucas retains certification authority.** #268 and #266 are both merged to main (2026-12-07 state); this PR adds only the audit report, script and output. No novelty or external endorsement claimed. Cosmo's provenance audit has since landed (ATSSC-CLOSURE-001, #279) as a separate seat's report; it does not replace this certification step.
 
-Reproduce: `python3 -I experiments/atssc/audit_ctrl003.py experiments/atssc/orbit_count.py <independent_a3_audit.py>` (the second file is the CTRL-002 audit script from draft PR #266; part 3 of the audit needs it) (stdlib only, ~5 s). The counter is imported unmodified; every reference number comes from explicit enumeration of transversals. Audit script SHA-256: `de2c8508a3270ee49de8b4d9d36ceb28e9a289d77db9a57a81267c7825202d28`.
+Reproduce: `python3 -I experiments/atssc/audit_ctrl003.py experiments/atssc/orbit_count.py <independent_a3_audit.py>` (the second file is the CTRL-002 audit script, now on main as `experiments/atssc/independent_a3_audit.py` via #266; part 3 of the audit needs it) (stdlib only, ~5 s). The counter is imported unmodified; every reference number comes from explicit enumeration of transversals. Audit script SHA-256: `de2c8508a3270ee49de8b4d9d36ceb28e9a289d77db9a57a81267c7825202d28`.
 
 ## Verdict
 
