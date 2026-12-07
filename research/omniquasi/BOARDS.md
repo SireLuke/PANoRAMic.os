@@ -29,3 +29,11 @@ Start with existing Gosset/E8 audits, Menger geometry and wave-coupling experime
 All boards in this first edition are proposed organizational homes. Their existence does not imply experiments have been run or research questions answered.
 
 Authored-by: OpenAI (ChatGPT bench)
+
+## DTC — Dual–Tri Cohabitation (proposed, 2026-12-07)
+
+Concept: Lucas; mathematical framing: Val. Scope: E8 / V8 / Gosset Geometry and Cross-Domain Methods. Parked until ATSSC closure.
+
+Search for geometric operators d,t of exact orders 2 and 3 whose composition dt has exact order 5. The established spherical triangle-group presentation <d,t | d²=t³=(dt)⁵=1> is A5, of order 60. Verify generated group order and faithfulness; compare commuting controls (order dividing 6), (2,3,3) and (2,3,4) controls, and negative cases. Start with exact root permutations and existing verified lattice automorphisms. No assumed five-state decomposition, no claim of novel group theory, no physical interpretation. Record computational witnesses and projection only after validation.
+
+ATSSC closure checkpoint: computation-driven visualizer of D4 orthogonal families, TD(3,4) triple blocks, triality cycles and induced block permutations. Use certified/reproduced source data, explicit projection conventions, and separate abstract labels from geometric lifts. E8 bridge and independent audit remain open; visualization is not a proof or a substitute for those checks. Do not modify Diablo's draft branches.
