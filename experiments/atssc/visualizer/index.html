@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATSSC | D4 observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e6edf3;font:15px system-ui}header,aside{padding:16px}h1{font-size:22px;margin:0 0 6px}p{line-height:1.5;margin:7px 0;color:#b9c8d4}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:70vh}canvas{width:100%;height:70vh;display:block;touch-action:none;background:#0a1017}aside{background:#17232d}button,select,input{accent-color:#4fd1b5}button,select{background:#263947;color:white;border:1px solid #526774;border-radius:5px;padding:8px;margin:3px}label{display:block;margin:10px 0}input[type=range]{width:100%}output{display:block;white-space:pre-wrap;font:13px monospace;line-height:1.6}small{color:#b9c8d4}@media(max-width:750px){main{display:block}canvas{height:52vh}}
+</style><header><h1>ATSSC / D₄ symmetry observatory</h1><p>Exact incidence, triality and affine block actions. Camera projections are representations, not physical spacetime.</p></header>
+<main><canvas id="view" aria-label="Interactive three-dimensional incidence and root projection"></canvas><aside>
+<label>Scene <select id="mode"><option value="incidence">Incidence geometry</option><option value="roots">D₄ root projection</option><option value="blocks">Affine blocks (4D projected)</option></select></label>
+<label>Operator <select id="op"><option value="trial">Triality</option><option value="shift">Binary translation</option><option value="linear">Label swap</option></select></label>
+<label>Selection <select id="pick"></select></label>
+<label>Offset <span id="phase"></span><input id="time" type="range" min="0" max="12" value="0"></label>
+<button id="play">Play</button><button id="reset">Reset camera</button><button id="focus">Focus selection</button>
+<label><input id="trail" type="checkbox" checked> Previous-state traces</label>
+<label><input id="follow" type="checkbox"> Follow selection</label>
+<label><input id="labels" type="checkbox" checked> Labels</label>
+<label>Fourth-coordinate projection angle<input id="four" type="range" min="0" max="360" value="25"></label>
+<label>Camera zoom<input id="zoom" type="range" min="45" max="220" value="100"></label>
+<button id="left">Pan left</button><button id="right">Pan right</button><button id="up">Pan up</button><button id="down">Pan down</button>
+<p><small>Drag to orbit; shift-drag or right-drag to pan; wheel to zoom. On touch, use drag and pan buttons.</small></p><output id="stats"></output>
+</aside></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i), neg=v=>v.map(x=>-x), key=v=>v.join(","), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), eq=(a,b)=>key(a)===key(b), assert=(x,m)=>{if(!x)throw Error(m)};
+const roots=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(const a of [-1,1])for(const b of [-1,1]){let v=[0,0,0,0];v[i]=a;v[j]=b;roots.push(v)}
+roots.sort((a,b)=>{for(let i=0;i<4;i++)if(a[i]!==b[i])return a[i]-b[i];return 0});
+const reps=roots.filter(v=>v.find(x=>x!==0)>0), S=range(4).map(i=>range(4).map(j=>i===j?2:0));
+for(const a of [-1,1])for(const b of [-1,1])for(const c of [-1,1])S.push([1,a,b,c]);
+const idx=new Map();reps.forEach((r,i)=>{idx.set(key(r),[i,0]);idx.set(key(neg(r)),[i,1])});
+const refl=(r,s)=>r.map((x,j)=>x-dot(r,s)*s[j]/2);
+const action=f=>reps.map(r=>idx.get(key(f(r))));
+const act=(x,a)=>a.reduce((y,[j,b],i)=>y|((((x>>i)&1)^b)<<j),0);
+const masks=range(4096), fixed=a=>new Set(masks.filter(x=>act(x,a)===x));
+const F=S.map(s=>fixed(action(r=>refl(r,s))));
+const families=[];let left=new Set(range(12));while(left.size){let i=Math.min(...left),c=range(12).filter(j=>j===i||dot(S[i],S[j])===0);families.push(c);c.forEach(j=>left.delete(j))}
+const family=range(12).map(i=>families.findIndex(c=>c.includes(i)));
+const blocks=[];for(const i of families[0])for(const j of families[1])for(const k of families[2]){let m=masks.filter(x=>F[i].has(x)&&F[j].has(x)&&F[k].has(x));if(m.length)blocks.push({lines:[i,j,k],masks:m})}
+const A=[[1,-1,0,0],[0,1,-1,0],[0,0,1,-1],[0,0,1,1]], perm=[2,1,3,0];
+function trial(r){let [a,b,c,d]=r,co=[a,a+b,(a+b+c-d)/2,(a+b+c+d)/2];return range(4).map(j=>co.reduce((s,x,i)=>s+x*A[perm[i]][j],0))}
+const lineMap=S.map(s=>S.findIndex(w=>eq(trial(s),w)||eq(trial(s),neg(w))));
+const blockMap=blocks.map(b=>blocks.findIndex(c=>b.lines.every(i=>c.lines.includes(lineMap[i]))));
+const id=range(16), shift=id.map(i=>i^4), linear=id.map(i=>{let h=x=>((x&1)<<1)|((x&2)>>1);return h(i>>2)*4+h(i&3)});
+const cover=masks.reduce((h,x)=>{let n=F.filter(f=>f.has(x)).length;h[n]=(h[n]||0)+1;return h},{});
+assert(roots.length===24&&reps.length===12&&families.length===3&&families.every(c=>c.length===4),"roots/families");
+assert(F.every(f=>f.size===512)&&blocks.length===16&&blocks.every(b=>b.masks.length===64),"fixed sets");
+assert(cover[1]===3072&&cover[3]===1024&&Object.keys(cover).length===2,"coverage");
+assert(blockMap.every(i=>i>=0)&&new Set(blockMap).size===16&&blockMap.every((j,i)=>blockMap[blockMap[j]]===i)&&blockMap.filter((j,i)=>j===i).length===1,"triality");
+const T=action(trial);assert(F.every((f,i)=>[...f].every(x=>F[lineMap[i]].has(act(x,T)))),"exact fixed-set transport");
+assert(fixed(T).size===64,"triality fixed masks");
+assert(blocks.every((b,i)=>{let a=i>>2,c=i&3;return families[2].indexOf(b.lines[2])===(a^c^3)}),"canonical XOR labels");
+const maps={trial:blockMap,shift,linear};for(const p of Object.values(maps))assert(new Set(p).size===16,"permutation");
+const power=(p,i,n)=>{while(n-->0)i=p[i];return i};
+const colors=["#4fd1b5","#91a7ff","#f2b66d"],cv=$("view"),ctx=cv.getContext("2d");
+let yaw=.6,pitch=.35,panX=0,panY=0,playing=false,timer,drag=null;
+const bitvec=i=>range(4).map(j=>((i>>j)&1)*2-1);
+function project4(v){let a=+$("four").value*Math.PI/180;return [v[0]*Math.cos(a)+v[3]*Math.sin(a),v[1],v[2]]}
+function linePos(i){let k=family[i],j=families[k].indexOf(i),a=j*Math.PI/2+k*.35;return [Math.cos(a)*1.35,(1-k)*1.3,Math.sin(a)*1.35]}
+function blockPos(i){return project4(bitvec(i))}
+function scenePos(v){let [x,y,z]=v,X=x*Math.cos(yaw)-z*Math.sin(yaw),Z=x*Math.sin(yaw)+z*Math.cos(yaw),Y=y*Math.cos(pitch)-Z*Math.sin(pitch),D=y*Math.sin(pitch)+Z*Math.cos(pitch);return [X,Y,D]}
+function draw(){let W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1; if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+let n=+$("time").value,p=maps[$("op").value],initial=+$("pick").value,current=power(p,initial,n),mode=$("mode").value,scale=Math.min(W,H)*.19*(+$("zoom").value/100),center=$("follow").checked&&mode!=="roots"?scenePos(mode==="blocks"?blockPos(current):centroid(blocks[current].lines.map(linePos))):[0,0,0];
+function screen(v){let [x,y,z]=scenePos(v);return [W/2+panX+(x-center[0])*scale,H/2+panY-(y-center[1])*scale,z]}
+function edge(a,b,c,w=1){let x=screen(a),y=screen(b);ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+function point(v,c,label,r=5){let [x,y]=screen(v);ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=c;ctx.fill();if($("labels").checked&&label){ctx.font="12px system-ui";ctx.fillStyle="#e6edf3";ctx.fillText(label,x+r+3,y-4)}}
+if(mode==="roots"){for(let i=0;i<24;i++)for(let j=i+1;j<24;j++)if(dot(roots[i],roots[j])===1)edge(project4(roots[i]),project4(roots[j]),"#536b7b66");roots.forEach((r,i)=>point(project4(r),"#91a7ff","r"+i,4));S.forEach((s,i)=>{let v=s.map(x=>x*.65);edge(project4(neg(v)),project4(v),colors[family[i]],blocks[current].lines.includes(i)?3:1);point(project4(v),colors[family[i]],"L"+i)})}
+else if(mode==="incidence"){blocks.forEach((b,i)=>{let v=b.lines.map(linePos);for(let j=0;j<3;j++)edge(v[j],v[(j+1)%3],i===current?"#ffe6a0":"#71869822",i===current?3:1)});S.forEach((s,i)=>point(linePos(i),colors[family[i]],"L"+i,blocks[current].lines.includes(i)?9:5));if($("trail").checked)for(let k=0;k<n;k++){let a=centroid(blocks[power(p,initial,k)].lines.map(linePos)),b=centroid(blocks[power(p,initial,k+1)].lines.map(linePos));edge(a,b,"#f2b66d88",2)}point(centroid(blocks[current].lines.map(linePos)),"#fff0c2","B"+current,7)}
+else{for(let i=0;i<16;i++)for(let j=i+1;j<16;j++)if([1,2,4,8].includes(i^j))edge(blockPos(i),blockPos(j),"#536b7b66");if($("trail").checked)for(let k=0;k<n;k++)edge(blockPos(power(p,initial,k)),blockPos(power(p,initial,k+1)),"#f2b66d",2);id.forEach(i=>point(blockPos(i),i===current?"#ffe6a0":p[i]===i?"#4fd1b5":"#91a7ff","B"+i,i===current?9:5))}
+let period=1;while(power(p,initial,period)!==initial)period++;let stay=blocks[initial].masks.filter(x=>range(n+1).every(k=>blocks[power(p,initial,k)].masks.includes(x))).length;
+$("phase").textContent=n+" steps";$("stats").textContent="Selected B"+initial+" → B"+current+"\nOrbit period: "+period+"\nReturn now: "+(current===initial?"yes":"no")+"\nPersistent masks: "+stay+"/64\nFixed blocks of operator: "+p.filter((j,i)=>j===i).length+"/16\nCurrent reflection lines: "+blocks[current].lines.join(", ")+"\nExact source checks: PASS\n"+($("op").value==="trial"?"Geometric diagram triality":"Abstract block action; lift not displayed");
+}
+function centroid(v){return range(3).map(i=>v.reduce((s,x)=>s+x[i],0)/v.length)}
+id.forEach(i=>{let o=document.createElement("option");o.value=i;o.textContent="Block "+i+" ("+(i>>2)+","+(i&3)+")";$("pick").append(o)});
+for(const s of ["mode","op","pick","time","trail","follow","labels","four","zoom"])$(s).addEventListener("input",draw);
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";clearInterval(timer);if(playing)timer=setInterval(()=>{$("time").value=(+$("time").value+1)%13;draw()},700)};
+$("reset").onclick=()=>{yaw=.6;pitch=.35;panX=panY=0;$("zoom").value=100;draw()};$("focus").onclick=()=>{$("follow").checked=true;panX=panY=0;draw()};
+for(const [s,x,y] of [["left",-30,0],["right",30,0],["up",0,-30],["down",0,30]])$(s).onclick=()=>{panX+=x;panY+=y;draw()};
+cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan){panX+=dx;panY+=dy}else{yaw+=dx*.008;pitch=Math.max(-1.55,Math.min(1.55,pitch+dy*.008))}drag.x=e.clientX;drag.y=e.clientY;draw()};cv.onpointerup=cv.onpointercancel=()=>drag=null;cv.addEventListener("wheel",e=>{e.preventDefault();$("zoom").value=Math.max(45,Math.min(220,+$("zoom").value-e.deltaY*.15));draw()},{passive:false});window.addEventListener("resize",draw);draw();
+</script></html>
