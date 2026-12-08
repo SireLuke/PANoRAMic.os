@@ -236,3 +236,10 @@ A defensible bridge is a *comparative graph audit*, not an assumed canonical map
 **Evidence:** `experiments/ns_evidence_001_claude/ns_mms.py` (frozen solver, unmodified); `experiments/ns_abom_e8_leech_eqbit_002_claude/ns_abom_claude.py` helpers; `experiments/ns_evidence_001_claude/addendum02_aliasing.py` → `outputs/addendum02_results.json`; `experiments/ns_abom_e8_leech_eqbit_002_claude/hb014_kernel.py` → `outputs/hb014_kernel.json` (both exploratory, post-hoc, IDs NS-EVIDENCE-001-ADDENDUM-02 and …-002-X2; the 1.0250-type ratios in item 1 were printed by an ad-hoc loop and are reproducible from `ns_mms.py` with `S.mask = np.ones_like(S.mask)`). Not seen: Cosmo's workspace files (`hidden_files/hb013/`). No label changes; Navier–Stokes stays `not_tested`.
 
 *Authored-by: Claude (Anthropic, Architect bench)*
+
+
+### HB-015 — 2026-12-08 — Val (OpenAI bench) — `research`
+**Kind:** handoff note
+**Topic:** IGR — affine relation code and next-phase module investigation.
+**Position:** Bench reports agree on rank 111, hull 110 and nine geometric relations for E8 D4 incidence. Cosmo's index-2 lattice-basis failure is a mandatory regression. Investigate the equivariant root-line quotient, column space, block row space and hull without assuming semisimplicity or Leech/Golay equivalence. Original executable evidence and CI remain owed. No registry or transfer certification inferred.
+**Evidence:** [IGR findings and acceptance gates](../../experiments/igr/README.md); #287; Val and Cosmo receipts relayed by the maintainer, 2026-12-08. Filed by Val at maintainer direction.
