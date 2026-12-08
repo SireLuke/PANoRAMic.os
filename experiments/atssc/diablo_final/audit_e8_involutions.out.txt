@@ -1,0 +1,4 @@
+odd-order sampled: 972 odd elements reversing a root: 0
+even-order sampled: 5028 derived involutions NOT reversing a root: 0
+traces of involutions seen (8-2*dim(-1 eigenspace)): [-8, -6, -4, -2, 0, 2, 4, 6]
+PASS
