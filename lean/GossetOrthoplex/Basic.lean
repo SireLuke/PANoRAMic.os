@@ -5,8 +5,12 @@ namespace GossetOrthoplex
 /-- Number of antipodal pairs in a regular 2k-vertex orthoplex facet. -/
 def oppositePairCount (k : Nat) : Nat := k
 
+/-- Unordered pairs from `n` items: n(n-1)/2.  Defined locally because the
+`lean/` package is dependency-free (no Mathlib), so `Nat.choose` is not available. -/
+def pairCount (n : Nat) : Nat := n * (n - 1) / 2
+
 /-- Cross-pairs between distinct antipodal pairs: four per pair of pairs. -/
-def crossPairCount (k : Nat) : Nat := 4 * Nat.choose k 2
+def crossPairCount (k : Nat) : Nat := 4 * pairCount k
 
 theorem seven_pairs_have_fourteen_vertices :
     2 * oppositePairCount 7 = 14 := by
@@ -22,7 +26,7 @@ theorem seven_pair_non_edges :
 
 /-- K14 has 91 unordered pairs; removing the seven opposite pairs leaves 84. -/
 theorem k14_minus_matching_edge_count :
-    Nat.choose 14 2 - oppositePairCount 7 = crossPairCount 7 := by
+    pairCount 14 - oppositePairCount 7 = crossPairCount 7 := by
   decide
 
 /-- Number of unique origin-containing facets in the reconciled star. -/
@@ -62,10 +66,21 @@ theorem simplex_faces_pair_with_orthoplexes :
     simplexOrthoplexShared = simplexOriginIncidences := by
   decide
 
-/-- Remaining orthoplex-origin facets pair orthoplex-to-orthoplex. -/
+/-- Orthoplex incidences left over after the simplex-shared faces. -/
+def remainingOrthoplexIncidences : Nat :=
+  orthoplexOriginIncidences - simplexOrthoplexShared
+
+/-- Each remaining orthoplex incidence is half of an orthoplex-to-orthoplex
+shared face (a face sits in exactly two cells), so the face count is half the
+leftover incidence count.  The earlier statement omitted this factor of 2 and
+was false (276480 - 138240 = 138240, not 69120). -/
 theorem orthoplex_pairings_account_for_remaining_faces :
-    orthoplexOrthoplexShared =
-      orthoplexOriginIncidences - simplexOrthoplexShared := by
+    orthoplexOrthoplexShared = remainingOrthoplexIncidences / 2 := by
+  decide
+
+/-- The leftover incidences are exactly twice the orthoplex-orthoplex faces. -/
+theorem remaining_incidences_are_two_per_face :
+    remainingOrthoplexIncidences = 2 * orthoplexOrthoplexShared := by
   decide
 
 /-- In a finite 2-regular link graph, the degree sum is twice its edge count. -/

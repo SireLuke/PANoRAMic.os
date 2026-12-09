@@ -1,0 +1,18 @@
+|Aut(Phi)| computed = 48
+|W| = 24
+sigma on simple roots: [2, 1, 0] (0-based; expect [2,1,0])
+Nebe witness = -w0 = (vertex reversal)o(negation) = diagram automorphism: CONFIRMED
+sigma not in W: True
+joint stabilizer histogram (|Stab_W|,|Stab_Aut|): {(1, 2): 48, (3, 3): 16}
+Weyl orbit sizes: [8, 8, 24, 24]
+Aut  orbit sizes: [16, 24, 24]
+Burnside #orbits under W: 4 (direct: 4)
+Burnside #orbits under Aut: 3 (direct: 3)
+Nebe-fixed transversals: 16
+stabilizer class of Nebe-fixed ones: {(1, 2): 16}
+conjugates of sigma in Aut: 3
+union of fixed sets of the conjugates: 48
+subgroups of Aut(A3) found: 98
+subgroups where brute force != criterion/formula: 0
+(|H|, #invariant transversals) : #subgroups -> {(1, 64): 1, (2, 0): 16, (2, 16): 3, (3, 4): 4, (4, 0): 31, (6, 0): 12, (8, 0): 19, (12, 0): 5, (16, 0): 3, (24, 0): 3, (48, 0): 1}
+ALL CHECKS PASSED

@@ -77,3 +77,12 @@ jobs:
             echo "== compiling $f"
             if lake env lean "$f"; then echo "RESULT OK $f"; else echo "RESULT FAIL $f"; fi
           done
+        # Issue #242: compile real modules and FAIL the job if any does not compile.
+        # Basic.lean and FermiDiskPartition.lean were rewritten dependency-free in #255 and are gated here.
+        run: |
+          status=0
+          for f in GossetOrthoplex/Basic.lean GossetOrthoplex/FermiDiskPartition.lean GossetOrthoplex/Dual009Census.lean GossetOrthoplex/DualSwap.lean GossetOrthoplex/Cov001Quartet.lean; do
+            echo "== compiling $f"
+            if lake env lean "$f"; then echo "RESULT OK $f"; else echo "RESULT FAIL $f"; status=1; fi
+          done
+          exit $status
