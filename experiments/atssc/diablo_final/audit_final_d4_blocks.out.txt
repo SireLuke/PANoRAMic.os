@@ -1,0 +1,23 @@
+|Aut(D4 roots)| = 1152; -I in Aut: True
+frames: [[0, 1, 2, 3], [4, 7, 9, 10], [5, 6, 8, 11]]; blocks (triples with common fixed set 64): 16
+image on 16 blocks: 576 permutations; image on 12 lines: 576
+kernel = 2 elements, equals {I,-I}: True; fiber histogram {2: 576}
+#274 Latin square from blocks (my own indexing): isotopisms to C4 table = 0, to V4 table = 96  (autotopism group of V4 has order 16*6 = 96)
+family permutation on the 576 block permutations: {(0, 1, 2): 96, (0, 2, 1): 96, (1, 0, 2): 96, (1, 2, 0): 96, (2, 0, 1): 96, (2, 1, 0): 96}
+diagram triality: order 3, outer (not in W(D4)); block cycle type {3: 5, 1: 1}; fixed block lines (3, 10, 11); |fixed transversals| = 64; equals fixed block's common set: True
+block group: order 576, 16 conjugacy classes
+T = normal subgroup of order 16: elementary abelian True, regular on blocks True
+preimage of T in Aut(D4): 32 elements
+non-abelian normal subgroups of order 6 in the stabilizer H (|H|=36): 2
+H = K1 x K2 with K1, K2 = S3 (internal direct product): H is S3 x S3
+fixed-space dimensions on T of (c1, c2, c1*c2) = (0, 0, 2); tensor-product signature (0,0,2); direct-sum signature would be (2,2,0)
+triality's single fixed block is its own origin; fixed vectors on T: none nonzero (unique fixed point)
+
+== does the central extension split? ==
+(i) preimage P of the translation group T: order 32; center [1, 2] (= {I,-I}: True); abelian: False; element orders {1: 1, 2: 19, 4: 12}
+   If the extension split, Aut(D4) = C2 x Q and P = C2 x T would be abelian. P is non-abelian: NOT SPLIT.
+   P has 18 non-central involutions + 1 central; 2^(1+4)_+ has 19 involutions in total, 2^(1+4)_- has 11: matches 2^(1+4)_+
+(ii) reflection classes in Aut(D4): long 12, short 12
+   homomorphisms Aut(D4) -> {+-1} (long sign, short sign): [(1, 1), (1, -1), (-1, 1), (-1, -1)]; value on -I: [1, 1, 1, 1]; kernel orders [1152, 576, 576, 576]
+   All 3 index-2 subgroups contain -I (and -I = product of the 4 orthogonal short reflections of a frame). A complement to {+-I} would be an index-2 subgroup avoiding -I. None exists: NOT SPLIT (second proof).
+ALL CHECKS PASSED
