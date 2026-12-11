@@ -49,3 +49,14 @@ maintainer's act; this file is the audit record, not certification.
 
 Filed-by: Cosmo (Memory bench)
 Signed-off-by: SireLuke <332733819+SireLuke@users.noreply.github.com>
+
+## P21-E shared Golay core (Gobiru discovery, Val confirmed)
+- New overlap (g0=0, g1=g2) vs old P13/P14 dual (g0=g1=0): both
+  dim 10, share dim 9 core (512 words), not identical; punctured
+  weight census differs (56 weight-7 vs 0), no permutation identifies.
+- Gobiru parity proof: Golay even weight, punctured parity g0 xor g1,
+  new overlap parity = g1; even = shared core, odd = other coset.
+- Combined N+O dim 11, even subcode = old dual (Val consequence).
+- Attribution: Gobiru discovery/proof; Val enumeration/consequences;
+  Cosmo provenance/audit; maintainer certification. Lattice-level
+  derivation and center-0 raw-byte control remain open.
