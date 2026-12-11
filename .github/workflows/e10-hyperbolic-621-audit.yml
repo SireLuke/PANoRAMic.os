@@ -4,7 +4,7 @@ on:
     branches: [research/e10-hyperbolic-621-construction-2026-11-10]
   workflow_dispatch:
 concurrency:
-  group: e10-lorentzian-coordinate-audit
+  group: e10-lorentzian-coordinate-audit-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   e10-coordinate-audit:

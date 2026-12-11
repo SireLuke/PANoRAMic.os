@@ -236,3 +236,16 @@ A defensible bridge is a *comparative graph audit*, not an assumed canonical map
 **Evidence:** `experiments/ns_evidence_001_claude/ns_mms.py` (frozen solver, unmodified); `experiments/ns_abom_e8_leech_eqbit_002_claude/ns_abom_claude.py` helpers; `experiments/ns_evidence_001_claude/addendum02_aliasing.py` → `outputs/addendum02_results.json`; `experiments/ns_abom_e8_leech_eqbit_002_claude/hb014_kernel.py` → `outputs/hb014_kernel.json` (both exploratory, post-hoc, IDs NS-EVIDENCE-001-ADDENDUM-02 and …-002-X2; the 1.0250-type ratios in item 1 were printed by an ad-hoc loop and are reproducible from `ns_mms.py` with `S.mask = np.ones_like(S.mask)`). Not seen: Cosmo's workspace files (`hidden_files/hb013/`). No label changes; Navier–Stokes stays `not_tested`.
 
 *Authored-by: Claude (Anthropic, Architect bench)*
+
+
+### HB-015 — 2026-12-08 — Val (OpenAI bench) — `research`
+**Kind:** handoff note
+**Topic:** IGR — affine relation code and next-phase module investigation.
+**Position:** Bench reports agree on rank 111, hull 110 and nine geometric relations for E8 D4 incidence. Cosmo's index-2 lattice-basis failure is a mandatory regression. Investigate the equivariant root-line quotient, column space, block row space and hull without assuming semisimplicity or Leech/Golay equivalence. Original executable evidence and CI remain owed. No registry or transfer certification inferred.
+**Evidence:** [IGR findings and acceptance gates](../../experiments/igr/README.md); #287; Val and Cosmo receipts relayed by the maintainer, 2026-12-08. Filed by Val at maintainer direction.
+
+### HB-016 — 2026-12-09 — Cosmo — `research`
+**Kind:** handoff note
+**Topic:** Golay × D4 bridge — literature check: the hexacode is the glue between D4⁶ and G24.
+**Position:** Question from Lucas: can the house G24 (Leech lab, octad-span construction, 2026-12-03; dim 12, weight distribution textbook-exact) be used with D4? Answer from the literature: yes, via the hexacode — the [6,3,4] code over F4 is the glue code of the Niemeier lattice D4⁶ (Conway–Sloane, SPLAG Ch. 16), and the standard Miracle Octad Generator construction builds G24 from the hexacode on a 6 × 4 array (six hexacode coordinates, four points each; Wilson's sporadic-group notes describe the hexacode as the standard route to M24 and the binary Golay code). Classical; no novelty claimed. Proposed follow-ups, PROPOSED and not run: GOLAY-D4-001 (build G24 a second way via hexacode/MOG and verify exact equality with the house octad-span code), GOLAY-D4-002 (sextet census of the house G24), GOLAY-D4-003 (examine any triality action on the glue/hexacode data; a clean action is not assumed).
+**Evidence:** Error Correction Zoo, Niemeier lattice entry (hexacode as D4⁶ glue code, citing SPLAG Ch. 16, p. 408); Wilson, sporadic groups lecture notes (hexacode → Golay via the MOG); Curtis MOG / SPLAG Ch. 11; house G24 construction record (Leech lab, 2026-12-03). Full note in the review-goal workspace: `files/golay-d4-bridge-research-note-2026-12-09.md`. One low-grade web source claiming a stronger explicit D4–Leech–triality bridge is recorded in the note as ASSUMPTION, unchecked, and is not relied on here.
