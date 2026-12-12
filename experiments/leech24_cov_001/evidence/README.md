@@ -1,6 +1,6 @@
-# Leech24 COV-001 evidence archive, P19 through P22-Q9
+# Leech24 COV-001 evidence archive, P19 through P22-Q10
 
-Preservation snapshot dated 2026-12-11. Original ZIP and NPZ bytes, not re-packed individual experiment archives. Each ZIP contains its own scripts, data, logs, and manifest as provided. `SHA256SUMS.txt` authenticates the 21 payload files against this snapshot. Archive integrity is not an independent mathematical audit. All five P22 gates remain open.
+Preservation snapshot dated 2026-12-11. Original ZIP and NPZ bytes, not re-packed individual experiment archives. Each ZIP contains its own scripts, data, logs, and manifest as provided. `SHA256SUMS.txt` authenticates the 22 payload files against this snapshot. Archive integrity is not an independent mathematical audit. All five P22 gates remain open.
 
 The original kernel basis and P19 audit bundle are inputs, not new P22 results. P21-E code-level findings are documented in the research records; no separate P21-E archive was available. No full ambient matrix or external workstation checkpoint is included. An unrelated dependency-audit CI artifact was excluded.
 
@@ -28,4 +28,5 @@ Verify from this directory with `python verify_evidence.py`. This checks the pin
 | P22_Q6_moment_necessity_evidence.zip | 8 |
 | P22_Q8_center2_kernel_evidence.zip | 40 |
 | P22_Q9_selector_evidence.zip | 48 |
-| Total | 409 |
+| P22_Q10_endpoint_evidence.zip | 64 |
+| Total | 473 |
