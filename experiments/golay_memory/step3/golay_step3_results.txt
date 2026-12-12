@@ -1,0 +1,35 @@
+
+== corruption: random ==
+flips                  A raw+indep                  B dup+indep               C golay+travel                D golay+indep
+    0         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    1         ok0.49 fl0.51 sw0.00         ok0.51 fl0.49 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    2         ok0.24 fl0.76 sw0.00         ok0.23 fl0.77 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    3         ok0.11 fl0.89 sw0.00         ok0.12 fl0.88 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    4         ok0.06 fl0.94 sw0.00         ok0.05 fl0.95 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00
+    5         ok0.02 fl0.98 sw0.00         ok0.01 fl0.98 sw0.00         ok0.00 fl0.82 sw0.18         ok0.00 fl1.00 sw0.00
+    6         ok0.00 fl1.00 sw0.00         ok0.01 fl0.99 sw0.00         ok0.00 fl0.97 sw0.03         ok0.00 fl1.00 sw0.00
+    7         ok0.01 fl0.99 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl0.85 sw0.15         ok0.00 fl1.00 sw0.00
+
+== corruption: clustered ==
+flips                  A raw+indep                  B dup+indep               C golay+travel                D golay+indep
+    0         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    1         ok0.48 fl0.52 sw0.00         ok0.52 fl0.48 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    2         ok0.44 fl0.56 sw0.00         ok0.46 fl0.54 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    3         ok0.43 fl0.57 sw0.00         ok0.41 fl0.59 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    4         ok0.39 fl0.61 sw0.00         ok0.35 fl0.65 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00
+    5         ok0.33 fl0.67 sw0.00         ok0.35 fl0.65 sw0.00         ok0.00 fl0.85 sw0.14         ok0.00 fl1.00 sw0.00
+    6         ok0.29 fl0.71 sw0.00         ok0.30 fl0.70 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00
+    7         ok0.26 fl0.74 sw0.00         ok0.27 fl0.73 sw0.00         ok0.00 fl0.80 sw0.20         ok0.00 fl1.00 sw0.00
+
+== corruption: verify-path ==
+flips                  A raw+indep                  B dup+indep               C golay+travel                D golay+indep
+    0         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00         ok1.00 fl0.00 sw0.00
+    1         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok1.00 fl0.00 sw0.00         ok0.00 fl1.00 sw0.00
+    2         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok1.00 fl0.00 sw0.00         ok0.00 fl1.00 sw0.00
+    3         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok1.00 fl0.00 sw0.00         ok0.00 fl1.00 sw0.00
+    4         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00
+    5         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl0.83 sw0.17         ok0.00 fl1.00 sw0.00
+    6         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl0.97 sw0.03         ok0.00 fl1.00 sw0.00
+    7         ok0.00 fl1.00 sw0.00         ok0.00 fl1.00 sw0.00         ok0.00 fl0.82 sw0.18         ok0.00 fl1.00 sw0.00
+
+overhead bits/chunk: {'A raw+indep': 76, 'B dup+indep': 88, 'C golay+travel': 88, 'D golay+indep': 88}
