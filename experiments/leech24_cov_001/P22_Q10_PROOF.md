@@ -1,6 +1,6 @@
 # P22-Q10 · From endpoint sums to physical lifts
 
-All arithmetic except signed dots and counts is binary. This is an answer-aware derivation for the pinned ordered geometry. It uses the user-supplied filtration and endpoint ideas. The finite geometry checks below are part of the proof. No ambient rank or extracted kernel enters it. In particular the lower right block E here denotes BC adjacency, not the perturbation.
+All arithmetic except signed dots and counts is binary. This is an answer-aware derivation for the pinned ordered geometry. The coordinating Codex session supplied the filtration and endpoint ideas to the Cloud run. The finite geometry checks below are part of the proof. No ambient rank or extracted kernel enters it. In particular the lower right block E here denotes BC adjacency, not the perturbation.
 
 ## Completeness on the entire function space
 
@@ -18,8 +18,10 @@ On the graded piece the block matrix is [I,0; H,K] with H repeated across slots.
 
 For i<j let f_ij be the flip bit of this edge and b the actual second sign bit. Use 0 for positive. Let p_i^s sum incident entries with bit s. Opposite incidence counts the orthogonal sibling at j, which must be removed. The row equation is p_i^(1+f)+p_j^(1+b)+x_sibling=0. Exchanging siblings gives
 
-    x_ij,b = r_i + f_ij t_i + r_j + b t_j,
+    x_ij,b = p_i^(1+f_ij) + p_j^b = r_i + f_ij t_i + r_j + (1+b) t_j,
     r_i = p_i^1,    t_i = p_i^0 + p_i^1.
+
+**P23 correction.** The frozen Q10 text printed b t_j in the last term. Since p_j^0 = r_j + t_j and p_j^1 = r_j, the coefficient is 1+b. This agrees with the archived start.py index 2*j+b. For a B sign match the edge has b=1+s_j, giving the s_j t_j term below. The archived ZIP retains the original text for provenance. See the [Lean sibling equation](../../lean/GossetOrthoplex/P23/Endpoint.lean).
 
 The pair sum is t_j. Summing at each vertex gives (1+i)t_i = sum_{j>i} t_j, equivalent by backward substitution to t_2k=t_(2k+1). The negative incidence equation is
 
