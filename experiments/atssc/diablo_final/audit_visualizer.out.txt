@@ -1,0 +1,31 @@
+PASS 1a page loads with no console/page errors
+PASS 1b only the file itself was requested (no network, no third-party assets) :: ['file:///tmp/claude-0/-home-claude/c12a13dd-af5b-5681-a1db-e19031f131ec/scratchpad/final/main/experiments/atssc/visualizer/index.html']
+PASS 1c stats panel populated and shows source checks PASS :: Selected B0 → B0 | Orbit period: 3 | Return now: yes | Persistent masks: 64/64 | Fixed blocks of operator: 1/16 | Current reflection lines: 0, 4, 11 | Exact sou
+PASS 2a all 12 reflection fixed sets identical to Python (6144 masks)
+PASS 2b 16 blocks and their indexing 4a+b identical to Python XOR-label convention
+PASS 2c each block's 64 masks identical to Python
+PASS 2d triality block permutation identical to Python :: [3, 7, 11, 15, 6, 2, 14, 10, 9, 13, 1, 5, 12, 8, 4, 0]
+PASS 2e line map identical to Python
+PASS 2f 64 triality-fixed masks identical to Python
+PASS 2g coverage histogram {1:3072,3:1024} :: {'1': 3072, '3': 1024}
+PASS 2h shift = i^4 and label-swap are permutations of 16 blocks (JS)
+PASS 3a triality recurs after 3 steps for all 16 blocks
+PASS 3b persistence at step 1: 64/64 for the fixed block, 0/64 for the 15 moving blocks
+   persistence values seen at step 1 per operator: [('trial', ['0/64', '64/64']), ('shift', ['0/64']), ('linear', ['0/64', '64/64'])]
+PASS 3c persistence takes only the values 64/64 or 0/64 (it is just 'is this block fixed')
+PASS 3d all three scenes render non-blank canvases :: {'incidence': 19587, 'roots': 20997, 'blocks': 10543}
+PASS 3e no errors after switching modes/operators
+PASS 3f drag orbits (yaw/pitch change) :: yaw 0.600->1.560
+PASS 3g shift-drag pans :: panX 0->50
+PASS 3h wheel zooms (slider changes)
+PASS 3i pan buttons move the view
+PASS 3j reset restores camera
+PASS 3k focus sets follow
+PASS 3l follow/focus with a selected moving block raises no errors
+PASS 3m play advances the offset; pause stops it :: time 2, after pause 2
+PASS 3n toggles, fourth-coordinate slider and zoom extremes raise no errors
+PASS 4a narrow phone viewport: no horizontal page scroll :: [390, 390]
+PASS 4b emulated one-finger drag orbits the scene (CDP touch, not a real device) :: yaw 0.600->1.272
+PASS 4c no errors on phone-sized run
+
+28/28 automated checks passed; screenshots in shots

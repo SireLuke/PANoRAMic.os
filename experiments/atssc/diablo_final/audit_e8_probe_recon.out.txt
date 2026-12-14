@@ -1,0 +1,13 @@
+roots 240 pairs 120 |G| 128 kernel {I,-I} 2 |image| 64
+homomorphism checks passed: 16384 of 16384
+nonabelian pairs / nonidentity squares in lifted group: 0
+complement (eighth coordinate fixed): order 64 meets kernel trivially: True maps onto image: True
+pair-orbit sizes: {2: 28, 64: 1}
+half-integer pairs 64, single orbit size 64 stabilizer in image trivial: True
+coordinate D4 subsystems 70 pairs each 12
+distinct pairs covered 56 memberships per covered pair {15}
+pairwise comparisons 2415 intersection sizes {0: 595, 2: 1260, 6: 560}
+sign group preserves each coordinate D4 subsystem: True
+distinct D4 subsystems generated: 3150 root counts {24}
+pairs covered by all D4 subsystems: 120 memberships per pair {315}
+RECON DONE
