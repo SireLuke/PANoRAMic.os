@@ -80,3 +80,8 @@ jobs:
             if lake env lean "$f"; then echo "RESULT OK $f"; else echo "RESULT FAIL $f"; status=1; fi
           done
           exit $status
+      - name: Check P23 proofs, axiom dependencies and Q10 replay
+        working-directory: lean
+        run: |
+          lake build
+          python3 check_p23.py
