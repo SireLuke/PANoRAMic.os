@@ -1,0 +1,153 @@
+{
+  "schema": "pan.vera.evidence-span/v1",
+  "sites": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "train": [
+    {
+      "group": [
+        "A",
+        "D",
+        "G"
+      ],
+      "weight": 6
+    },
+    {
+      "group": [
+        "B",
+        "E",
+        "H"
+      ],
+      "weight": 6
+    },
+    {
+      "group": [
+        "C",
+        "F"
+      ],
+      "weight": 5
+    },
+    {
+      "group": [
+        "D",
+        "G"
+      ],
+      "weight": 3
+    },
+    {
+      "group": [
+        "B",
+        "H"
+      ],
+      "weight": 2
+    },
+    {
+      "group": [
+        "C",
+        "D",
+        "F"
+      ],
+      "weight": 1
+    }
+  ],
+  "heldout": [
+    {
+      "group": [
+        "A",
+        "B"
+      ],
+      "weight": 5
+    },
+    {
+      "group": [
+        "D",
+        "E"
+      ],
+      "weight": 4
+    },
+    {
+      "group": [
+        "G",
+        "H"
+      ],
+      "weight": 4
+    },
+    {
+      "group": [
+        "C",
+        "F"
+      ],
+      "weight": 2
+    }
+  ],
+  "matched": [
+    {
+      "group": [
+        "A",
+        "G"
+      ],
+      "weight": 2
+    },
+    {
+      "group": [
+        "B",
+        "H"
+      ],
+      "weight": 2
+    },
+    {
+      "group": [
+        "D",
+        "G",
+        "C"
+      ],
+      "weight": 2
+    }
+  ],
+  "permutations": 40320,
+  "trainingOptima": 32,
+  "baseline": {
+    "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "train": 111,
+    "heldout": 19,
+    "matched": 32
+  },
+  "optimized": {
+    "order": [
+      "A",
+      "G",
+      "D",
+      "C",
+      "F",
+      "B",
+      "H",
+      "E"
+    ],
+    "train": 36,
+    "heldout": 67,
+    "matched": 8
+  },
+  "trainingUniformMean": 88.5,
+  "trainingWorst": 123,
+  "heldoutRangeAmongTrainingOptima": [
+    39,
+    69
+  ],
+  "trainingCutParity": 40320
+}
