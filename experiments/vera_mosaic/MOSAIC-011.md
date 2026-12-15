@@ -1,0 +1,15 @@
+# MOSAIC-011 — Bounded recursive dependency invalidation
+
+Executed standalone stdlib pilot. All 4,096 loopless labeled directed graphs on four vertices, all four roots, budgets 0–4: 81,920 graph/root/budget cases. Independent algorithmic oracle: reflexive Warshall closure, not independent bench reproduction. Two local executions produced byte-identical JSON. Source SHA-256 4522992342254ecbd0401e6740fc3f758ee542ccc50656a6dfb48b1635cf7f04; local JSON SHA-256 117dab6dc6abab9984164f85708f463bd2508ccc61e832a413471965381e962f. Run python vera_mosaic_depth.py > depth.replay.json, compare parsed JSON.
+
+## Model and invariants
+
+Fixed complete local graph, all dependencies mandatory, one authoritative root revocation. Edge u->v means v depends on u. Invalid = reflexive transitive descendants of root. No alternative proof paths, repair, missing edges, multiple roots, versioning, or asynchronous transport. BFS discovers complete layers, expands a whole frontier only when budget permits. Budget counts expanded vertices, not edges/time. Discovered invalid set is sound by induction on path length; if frontier empty, it contains root and is closed under outgoing edges, hence equals reachable set. If truncated, conservative policy suspends every undiscovered node, including potentially unaffected nodes. "Valid" means unaffected by this specific revocation, not independently proved true. Safety is conditional on model and correct authoritative root notice.
+
+## Exhaustive results
+
+For budgets 0/1/2/3/4, completed traversals 0/2048/3584/6656/16384; naive partial acceptance misses invalid nodes in 14336/9216/6144/0/0 cases. Conservative policy leaves zero affected nodes accepted in all 81,920 cases; quarantines 12288/6144/3072/0/0 unaffected node-cases across the five budgets respectively. This is a safety/availability trade-off, not a free gain. At budget 3 all affected nodes have been discovered in this finite census, but only 6656 traversals are certified complete by the algorithm. Do not generalize the finite observation to larger graphs.
+
+20 additional examples: chain, binary tree, directed cycle and overlapping dependencies at 4/8/16/32/64 vertices. For n=64 all have 64 affected nodes; maximum shortest dependency distances 63/6/63/32. Half-budget discovers 33/63/33/33; quarantines 31/1/31/31. One root identifier can describe the revocation when complete dependency graph is already shared, compared to 64 explicit identifiers; this is an identifier-count comparison, not measured bandwidth. Full traversal still expands 64 vertices. Graph distribution, indexing, certification and synchronization costs excluded.
+
+Design precedent: PAN Geometric Depth Engine complete-shell exploration and explicit budget boundary (see MOSAIC-010); no E8/logic distance equivalence or integration. Next: selective query-specific safety using reverse dependency search; test incomplete/versioned graphs and combine with temporal transport. No production, novelty, actual reasoning or biological claim. Independent Cosmo audit pending.
