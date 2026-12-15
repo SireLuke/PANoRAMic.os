@@ -14,7 +14,7 @@ function validate(ledger) {
     need(/^\d{4}-\d{2}-\d{2}$/.test(c.date) && !Number.isNaN(Date.parse(c.date)) && new Date(c.date).toISOString().slice(0,10)===c.date,"invalid date");
     need(c.cohort!=="confirmatory" || c.criterion_status==="preregistered","confirmatory claim must be preregistered");
     need(/^[a-f0-9]{40}$/.test(c.source_pin),"source_pin must be full commit SHA");
-    need(/^https:\/\/github\.com\/SireLuke\/PANoRAMic\.os\/(?:blob\/[a-f0-9]{40}\/[^ ]+|pull\/[0-9]+(?:#[a-zA-Z0-9-]+)?)$/.test(c.receipt),"receipt must be a repo commit permalink or PR");
+    need(/^https:\/\/github\.com\/SireLuke\/PANoRAMic\.os\/(?:blob\/[a-f0-9]{40}\/[A-Za-z0-9._/-]+|pull\/[0-9]+(?:#[a-zA-Z0-9-]+)?)$/.test(c.receipt),"receipt must be a repo commit permalink or PR");
     need(typeof c.reproduction_eligible==="boolean","invalid reproduction eligibility");
     need(c.reproduction==="none" || c.reproduction_eligible,"ineligible reproduction");
     const resolved=["confirmed","rejected"].includes(c.outcome);
@@ -62,7 +62,8 @@ function markdown(r){
   return a.join("\n")+"\n";
 }
 
-function selfTest(seed){
+function selfTest(){
+  const seed={"schema_version":1,"claims":[{"claim_id":"VERA-TENSOR-001-TRAIN","family":"Vera Tensor","hypothesis":"At least one of the 8! layouts has lower training span cost than alphabetical order for the fixed synthetic workload.","criterion":"Exhaustive minimum strictly below baseline; archived minimum 36 versus baseline 111. Deliberate matched and shifted controls remain in the receipt, not separate independent hypotheses.","criterion_status":"retrospective","cohort":"exploratory","outcome":"confirmed","evidence_kind":"computational","source_pin":"e74bef6802a99234c49f8fe9dd6b6cc2ffab9f37","receipt":"https://github.com/SireLuke/PANoRAMic.os/pull/308","reproduction":"none","reproduction_eligible":true,"formal_status":"not_applicable","unexpected_finding":null,"reviewer":"Val; Cosmo audit reported but durable audit receipt pending","date":"2026-12-14"}]};
   let n=0;const ok=(x)=>{if(!x)throw Error("fixture failed "+n);n++};const fails=x=>{let failed=false;try{validate(x)}catch{failed=true}ok(failed)};
   const c=seed.claims[0], f={id:"FIND-1",description:"A shared finding"};
   const fixture={schema_version:1,claims:[{...c,unexpected_finding:f,reproduction:"independent"},{...c,claim_id:"TEST-REJECT",outcome:"rejected",unexpected_finding:f,formal_status:"not_verified"},{...c,claim_id:"TEST-OPEN",outcome:"inconclusive"},{...c,claim_id:"TEST-UNTESTED",outcome:"not_tested"}]};
@@ -80,5 +81,5 @@ function selfTest(seed){
 
 const fs=require("node:fs"), path=require("node:path");
 const ledger=JSON.parse(fs.readFileSync(path.join(__dirname,"ledger.json"),"utf8"));
-if(process.argv[2]==="--test"){console.log("PASS: "+selfTest(ledger)+" fixtures");validate(ledger);}
+if(process.argv[2]==="--test"){console.log("PASS: "+selfTest()+" fixtures");validate(ledger);}
 else {const out=process.argv[2];if(!out)throw Error("Usage: node observatory.cjs <output-directory> or --test");const r=report(ledger);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(r,null,2)+"\n");fs.writeFileSync(path.join(out,"BOARD.generated.md"),markdown(r));}
