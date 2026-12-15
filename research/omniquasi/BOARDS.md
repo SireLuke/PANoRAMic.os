@@ -46,3 +46,10 @@ Val / Cosmo, E8 geometry and cross-domain methods. Initial bench receipts agree:
 ## VERA-TENSOR-001 — evidence placement span (2026-12-14)
 
 Lucas / Val; AI Systems & Governance and Cross-Domain Methods. [Pilot and evidence](../../experiments/vera_tensor_001/README.md) motivated by [OpenAI Math family 379](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/379.md). Synthetic eight-site one-dimensional weighted span census (40,320 layouts): training 111→36, matched control 32→8, shifted control 19→67. Exact cut-count parity across all training layouts; all 32 training optima lose to alphabetical on the shifted control. This is an objective-function experiment, not actual Vera latency, tensor theorem reproduction, or transcendence result. Independent audit, frozen multi-workload controls, relocation costs and dependency revocation checks pending. No runtime integration or certification.
+
+
+## GEO-LIGHT-001/002 — angular geometry and dual Leech coupling (2026-12-15)
+
+Lucas / Val; independent GEO-LIGHT-002 audit by Cosmo (relayed by maintainer). [E8 angular control](../../experiments/geo_light_001/README.md): 32/64 stabilizing quarter-turn tuples, pi^3/4 flat quotient, 91/2197 invariant Fourier modes. Literal mc*pi^3 energy law fails dimensional analysis; no physical model. [Dual Leech coupling](../../experiments/geo_light_002/README.md) and [audit record](../../experiments/geo_light_002/AUDIT.md): 196560 minimal vectors, 36/36 row checks, design-theory census 38,635,833,600 ordered pairs, degree-12 angular moment gap 345/101384192 against sphere; independent reported PASS (rerun plus independent arithmetic, no new generator). Archived audit bytes and manifest unchanged. Phase 001 independent audit and maintainer certification pending. No physical or novelty claim.
+
+Next: GEO-LIGHT-003 shared-residue theta factorization, then FOLD-SHELL-001 measurement model and VERA-DISCERN-002 held-out recognition. [Proposed next gate](../../experiments/geo_light_002/NEXT.md). No promotion or runtime integration implied.
