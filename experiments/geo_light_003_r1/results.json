@@ -1,0 +1,14 @@
+{
+  "shell_counts": [196560, 16773120, 398034000],
+  "even_counts": [98256, 8384512, 199066704],
+  "odd_counts": [98304, 8388608, 198967296],
+  "odd_categories_k5_0_k3_0_to_5": [0, 98304, 0, 8290304, 0, 174096384],
+  "odd_categories_k5_1_k3_0_to_5": [98304, 0, 24870912, 0, 0, 0],
+  "candidate_checks": 669317904,
+  "membership_rejections": 254314224,
+  "full_integer_sample_checks": 6693,
+  "unique_even_magnitude_patterns": 157276,
+  "unique_odd_magnitude_patterns": 62103,
+  "residue_counts_by_minimum_norm_0_4_6_8": [1, 98280, 8386560, 8292375],
+  "pair_coefficients_norms_4_6_8": [[393120, 0, 0], [0, 33546240, 0], [0, 0, 19105632000]]
+}
