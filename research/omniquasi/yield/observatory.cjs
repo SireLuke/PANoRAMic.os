@@ -36,7 +36,7 @@ function summarize(rows){
   const resolved=rows.filter(c=>["confirmed","rejected"].includes(c.outcome));
   const repro=resolved.filter(c=>c.reproduction_eligible), formal=resolved.filter(c=>c.formal_status!=="not_applicable");
   const ratio=(n,d)=>({numerator:n,denominator:d,fraction:d?n/d:null});
-  return {total:rows.length,counts,confirmation:ratio(counts.confirmed,resolved.length),rejection:ratio(counts.rejected,resolved.length),negative_to_pass:{rejected:counts.rejected,confirmed:counts.confirmed,quotient:counts.confirmed?counts.rejected/counts.confirmed:null},independent_reproduction:{...ratio(repro.filter(c=>c.reproduction==="independent").length,repro.length),excluded:resolved.length-repro.length},formal_verification:{...ratio(formal.filter(c=>c.formal_status==="verified").length,formal.length),excluded:resolved.length-formal.length},unexpected_findings:new Set(rows.flatMap(c=>c.unexpected_finding?[c.unexpected_finding.id]:[])).size};
+  return {total:rows.length,counts,confirmation:ratio(counts.confirmed,resolved.length),rejection:ratio(counts.rejected,resolved.length),negative_to_pass:{rejected:counts.rejected,confirmed:counts.confirmed,ratio_text:counts.rejected+":"+counts.confirmed,quotient_status:counts.confirmed?"finite":counts.rejected?"zero_confirmations":"no_resolved_claims",quotient:counts.confirmed?counts.rejected/counts.confirmed:null},independent_reproduction:{...ratio(repro.filter(c=>c.reproduction==="independent").length,repro.length),excluded:resolved.length-repro.length},formal_verification:{...ratio(formal.filter(c=>c.formal_status==="verified").length,formal.length),excluded:resolved.length-formal.length},unexpected_findings:new Set(rows.flatMap(c=>c.unexpected_finding?[c.unexpected_finding.id]:[])).size};
 }
 
 function report(ledger){
@@ -49,7 +49,7 @@ function report(ledger){
 function markdown(r){
   const safe=s=>String(s).replace(/[\\`*_{}\[\]<>()#+.!|&]/g,x=>"&#"+x.charCodeAt(0)+";");
   const pct=x=>x.fraction===null?"N/A ("+x.numerator+"/"+x.denominator+")":(100*x.fraction).toFixed(1)+"% ("+x.numerator+"/"+x.denominator+")";
-  const o=r.overall, a=["# PAN Research Observatory","",r.coverage+". Generated from reviewed ledger entries; not certification or a forecast.","","| Metric | Value |","|---|---:|",...Object.entries(o.counts).map(([k,v])=>"| "+k+" | "+v+" |"),"| Confirmation | "+pct(o.confirmation)+" |","| Rejection | "+pct(o.rejection)+" |","| Negative : pass | "+o.negative_to_pass.rejected+":"+o.negative_to_pass.confirmed+(o.confirmation.denominator?"":" (undefined)")+" |","| Independent reproduction | "+pct(o.independent_reproduction)+" |","| Formal verification | "+pct(o.formal_verification)+" |","| Unexpected findings | "+o.unexpected_findings+" |"];
+  const o=r.overall, a=["# PAN Research Observatory","",r.coverage+". Selected ledger entries, not a representative sample; not certification or a forecast.","","Resolved claims: "+o.confirmation.denominator+" of "+o.total+(o.confirmation.denominator<10?" (small cohort; percentages descriptive only).":"."),"","| Metric | Value |","|---|---:|",...Object.entries(o.counts).map(([k,v])=>"| "+k+" | "+v+" |"),"| Confirmation | "+pct(o.confirmation)+" |","| Rejection | "+pct(o.rejection)+" |","| Negative : pass | "+o.negative_to_pass.ratio_text+(o.negative_to_pass.quotient_status==="finite"?"":o.negative_to_pass.quotient_status==="zero_confirmations"?" (no confirmations; quotient undefined)":" (no resolved claims; quotient undefined)")+" |","| Independent reproduction | "+pct(o.independent_reproduction)+" |","| Formal verification | "+pct(o.formal_verification)+" |","| Unexpected findings (Bob Ross Index) | "+o.unexpected_findings+" |"];
   for(const [label,groups] of [["Family",r.by_family],["Cohort",r.by_cohort],["Date",r.by_date]]){
     a.push("","## By "+label,"","| "+label+" | Confirmed | Rejected | Inconclusive | Untested | Findings |","|---|---:|---:|---:|---:|---:|");
     for(const [k,v] of Object.entries(groups))a.push("| "+safe(k)+" | "+[v.counts.confirmed,v.counts.rejected,v.counts.inconclusive,v.counts.not_tested,v.unexpected_findings].join(" | ")+" |");
@@ -76,6 +76,16 @@ function selfTest(){
   ok(JSON.stringify(report(fixture))===JSON.stringify(report({...fixture,claims:[...fixture.claims].reverse()})));
   ok(markdown(report(fixture)).includes("TEST-OPEN") && markdown(report(fixture)).includes("TEST-UNTESTED"));
   fails({...seed,claims:[c,c]}); fails({...seed,claims:[{...c,outcome:"pass"}]});fails({...seed,claims:[{...c,cohort:"confirmatory"}]});fails({...seed,claims:[{...c,date:"2026-02-30"}]});fails({...seed,claims:[{...c,outcome:"not_tested",reproduction:"independent"}]});fails({...seed,claims:[{...c,source_pin:"main"}]});fails({...seed,claims:[{...c,receipt:"https://evil.example"}]});fails({...seed,claims:[{...c,unexpected_finding:f},{...c,claim_id:"TEST-CONFLICT",unexpected_finding:{...f,description:"Conflict"}}]});
+  const rejected=report({schema_version:1,claims:[{...c,outcome:"rejected"}]});
+  const persisted=JSON.parse(JSON.stringify(rejected)).overall.negative_to_pass;
+  ok(persisted.ratio_text==="1:0" && persisted.quotient===null && persisted.quotient_status==="zero_confirmations" && persisted.rejected===1 && persisted.confirmed===0);
+  ok(markdown(rejected).includes("1:0 (no confirmations; quotient undefined)"));
+  const empty=report({schema_version:1,claims:[]});
+  ok(empty.overall.negative_to_pass.ratio_text==="0:0" && empty.overall.negative_to_pass.quotient_status==="no_resolved_claims" && markdown(empty).includes("0:0 (no resolved claims; quotient undefined)"));
+  const positive=report(seed);
+  ok(positive.overall.negative_to_pass.ratio_text==="0:1" && positive.overall.negative_to_pass.quotient===0 && positive.overall.negative_to_pass.quotient_status==="finite");
+  ok(a.negative_to_pass.ratio_text==="1:1" && a.negative_to_pass.quotient_status==="finite");
+  ok(markdown(positive).includes("small cohort; percentages descriptive only") && markdown(positive).includes("Bob Ross Index"));
   return n;
 }
 
