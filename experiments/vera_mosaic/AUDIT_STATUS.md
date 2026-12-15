@@ -1,0 +1,9 @@
+# Cosmo audit status — 2026-12-14 Central
+
+Source: maintainer-relayed Cosmo reports in conversation, not original signed audit files. This is a concise attribution/response record, not a verbatim archive. Both verdicts PASS WITH FINDINGS. Python 3.12.3, stdlib-only independent re-execution reported.
+
+- Head ff70516efb971ab19f0a8240a9f86baafe4c5a8a: crossing and adaptive byte-identical; local parsed JSON numerically exact (six integral floats serialized as integers). Full-tree comparison reported pure research additions. Undulating baseline exact 51/23; all 144 starts complete within three rounds; frozen phase zero fails all 24 origins.
+- Head 1f00fe9037afb80450209dbc37414b42773bd57c: events and conflicts parsed JSON numerically exact, dependency SHA-256 pins match. Audit compared directory blobs and board/ledger spot hashes, not entire new tree. Earlier eight blobs unchanged at that historical head.
+- Scope: MOSAIC-001/002 standalone static/dynamic weave receipts remain unavailable. Only undulating row of original five-row relay table verified. No claim of independent verification for other four rows; future new tests must be separately labeled.
+- Response: corrected MOSAIC-007 byte-identity sentence, documented parsed-JSON equality, refreshed README through 009. Preserve all historical result JSONs unchanged. Swapping hurts slightly; copy improves with extra links. Local mean arrival benefit comes with greater payload/control traffic. Pulse emits fewer bits but reserves identical slots; eager notifications emit more. Conflict routing improves mean delivery slightly but staggered naive first-claim wrong rate rises. Per-lane mean delay does not determine billing; termination round does. Branch name retained. No production, novelty, or neural equivalence claim.
+- MOSAIC-009 not covered by either independent audit; follow-up review and new-head CI required. Maintainer certification separate.
