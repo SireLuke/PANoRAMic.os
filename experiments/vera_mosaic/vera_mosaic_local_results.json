@@ -1,0 +1,76 @@
+{
+  "seed": 20261216,
+  "layouts": 100,
+  "cases_per_arm": 14400,
+  "arms": {
+    "base": {
+      "mean_arrival": 2.217391304347826,
+      "worst": 3,
+      "mean_rounds": 3,
+      "mean_payload_sends": 84,
+      "mean_control_bits": 0
+    },
+    "random": {
+      "mean_arrival": 2.133481280193237,
+      "worst": 3,
+      "mean_rounds": 3,
+      "mean_payload_sends": 99.37541666666667,
+      "mean_control_bits": 0
+    },
+    "local": {
+      "mean_arrival": 2.027131642512077,
+      "worst": 3,
+      "mean_rounds": 2.9995833333333333,
+      "mean_payload_sends": 110.65423611111112,
+      "mean_control_bits": 125.9825
+    },
+    "stale": {
+      "mean_arrival": 2.042300724637681,
+      "worst": 3,
+      "mean_rounds": 2.999791666666667,
+      "mean_payload_sends": 109.725625,
+      "mean_control_bits": 125.99125
+    },
+    "oracle": {
+      "mean_arrival": 2.0036171497584543,
+      "worst": 3,
+      "mean_rounds": 2.9983333333333335,
+      "mean_payload_sends": 113.13743055555555,
+      "mean_control_bits": 0
+    }
+  },
+  "case_comparison_win_tie_loss": {
+    "local": [
+      10913,
+      2837,
+      650
+    ],
+    "stale": [
+      9778,
+      3245,
+      1377
+    ],
+    "oracle": [
+      12701,
+      1699,
+      0
+    ]
+  },
+  "layout_comparison_win_tie_loss": {
+    "local": [
+      100,
+      0,
+      0
+    ],
+    "stale": [
+      100,
+      0,
+      0
+    ],
+    "oracle": [
+      100,
+      0,
+      0
+    ]
+  }
+}

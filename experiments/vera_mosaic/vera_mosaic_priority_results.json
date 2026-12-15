@@ -1,0 +1,49 @@
+{
+  "seed": 20261220,
+  "layouts": 40,
+  "cases_per_arm": 5760,
+  "arms": {
+    "base": {
+      "mean_stale_lane_cycles": 51.0,
+      "mean_complete_delay": 2.8269675925925926,
+      "worst_stop": 3,
+      "worst_complete": 3,
+      "mean_payload": 252.0,
+      "mean_control": 0.0
+    },
+    "random": {
+      "mean_stale_lane_cycles": 49.08368055555555,
+      "mean_complete_delay": 2.7208984375,
+      "worst_stop": 3,
+      "worst_complete": 3,
+      "mean_payload": 297.6486111111111,
+      "mean_control": 0.0
+    },
+    "coverage": {
+      "mean_stale_lane_cycles": 47.39253472222222,
+      "mean_complete_delay": 2.613042534722222,
+      "worst_stop": 3,
+      "worst_complete": 3,
+      "mean_payload": 321.39635416666664,
+      "mean_control": 324.0
+    },
+    "priority": {
+      "mean_stale_lane_cycles": 46.640972222222224,
+      "mean_complete_delay": 2.626244212962963,
+      "worst_stop": 3,
+      "worst_complete": 3,
+      "mean_payload": 320.04010416666665,
+      "mean_control": 324.0
+    }
+  },
+  "priority_vs_coverage_stale_win_tie_loss": [
+    1895,
+    3665,
+    200
+  ],
+  "layout_win_tie_loss": [
+    40,
+    0,
+    0
+  ]
+}

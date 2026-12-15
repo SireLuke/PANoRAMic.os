@@ -1,0 +1,69 @@
+{
+  "seed": 20261215,
+  "layouts": 200,
+  "origin_phase_cases_per_arm": 28800,
+  "junction_budget_per_round": 2,
+  "baseline_source_sha256": "7945695db62d0538254243902b6a87e84aa33f2d260df0dea252eb3e7ba8ac8f",
+  "arms": {
+    "base": {
+      "mean_arrival": 2.217391304347826,
+      "worst_full_spread": 3,
+      "within_two_fraction": 0.0,
+      "mean_junction_rounds": 0.0,
+      "mean_candidate_pair_evaluations": 0.0,
+      "mean_full_spread": 3.0,
+      "layout_mean_min": 2.217391304347826,
+      "layout_mean_max": 2.217391304347826
+    },
+    "fixed": {
+      "mean_arrival": 2.135726147342995,
+      "worst_full_spread": 3,
+      "within_two_fraction": 0.0,
+      "mean_junction_rounds": 6.0,
+      "mean_candidate_pair_evaluations": 0.0,
+      "mean_full_spread": 3.0,
+      "layout_mean_min": 2.1207729468599035,
+      "layout_mean_max": 2.1557971014492754
+    },
+    "random": {
+      "mean_arrival": 2.134658816425121,
+      "worst_full_spread": 3,
+      "within_two_fraction": 0.0,
+      "mean_junction_rounds": 6.0,
+      "mean_candidate_pair_evaluations": 0.0,
+      "mean_full_spread": 3.0,
+      "layout_mean_min": 2.111714975845411,
+      "layout_mean_max": 2.1533816425120773
+    },
+    "adaptive": {
+      "mean_arrival": 2.0036503623188406,
+      "worst_full_spread": 3,
+      "within_two_fraction": 0.0017708333333333332,
+      "mean_junction_rounds": 5.996458333333333,
+      "mean_candidate_pair_evaluations": 44.9734375,
+      "mean_full_spread": 2.9982291666666665,
+      "layout_mean_min": 1.9876207729468598,
+      "layout_mean_max": 2.024154589371981
+    },
+    "all": {
+      "mean_arrival": 1.9889100241545894,
+      "worst_full_spread": 3,
+      "within_two_fraction": 0.0035416666666666665,
+      "mean_junction_rounds": 17.97875,
+      "mean_candidate_pair_evaluations": 0.0,
+      "mean_full_spread": 2.9964583333333334,
+      "layout_mean_min": 1.9667874396135265,
+      "layout_mean_max": 2.0141908212560384
+    }
+  },
+  "adaptive_vs_random_case_counts": {
+    "wins": 25487,
+    "ties": 3313,
+    "losses": 0
+  },
+  "adaptive_vs_random_layout_mean_counts": {
+    "wins": 200,
+    "ties": 0,
+    "losses": 0
+  }
+}

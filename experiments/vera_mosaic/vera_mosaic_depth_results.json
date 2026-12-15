@@ -1,0 +1,293 @@
+{
+  "graphs": 4096,
+  "roots_per_graph": 4,
+  "exhaustive": [
+    {
+      "budget": 0,
+      "cases": 16384,
+      "complete": 0,
+      "unsafe_partial_cases": 14336,
+      "missed_invalid_nodes": 36864,
+      "quarantine_valid_nodes": 12288,
+      "safe_false_valid_nodes": 0
+    },
+    {
+      "budget": 1,
+      "cases": 16384,
+      "complete": 2048,
+      "unsafe_partial_cases": 9216,
+      "missed_invalid_nodes": 12288,
+      "quarantine_valid_nodes": 6144,
+      "safe_false_valid_nodes": 0
+    },
+    {
+      "budget": 2,
+      "cases": 16384,
+      "complete": 3584,
+      "unsafe_partial_cases": 6144,
+      "missed_invalid_nodes": 6144,
+      "quarantine_valid_nodes": 3072,
+      "safe_false_valid_nodes": 0
+    },
+    {
+      "budget": 3,
+      "cases": 16384,
+      "complete": 6656,
+      "unsafe_partial_cases": 0,
+      "missed_invalid_nodes": 0,
+      "quarantine_valid_nodes": 0,
+      "safe_false_valid_nodes": 0
+    },
+    {
+      "budget": 4,
+      "cases": 16384,
+      "complete": 16384,
+      "unsafe_partial_cases": 0,
+      "missed_invalid_nodes": 0,
+      "quarantine_valid_nodes": 0,
+      "safe_false_valid_nodes": 0
+    }
+  ],
+  "examples": [
+    {
+      "family": "chain",
+      "vertices": 4,
+      "invalid": 4,
+      "depth": 3,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 4,
+      "expanded": 4,
+      "half_budget_discovered": 3,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "binary_tree",
+      "vertices": 4,
+      "invalid": 4,
+      "depth": 2,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 4,
+      "expanded": 4,
+      "half_budget_discovered": 3,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "cycle",
+      "vertices": 4,
+      "invalid": 4,
+      "depth": 3,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 4,
+      "expanded": 4,
+      "half_budget_discovered": 3,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "shared_dependency",
+      "vertices": 4,
+      "invalid": 4,
+      "depth": 2,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 4,
+      "expanded": 4,
+      "half_budget_discovered": 3,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "chain",
+      "vertices": 8,
+      "invalid": 8,
+      "depth": 7,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 8,
+      "expanded": 8,
+      "half_budget_discovered": 5,
+      "half_budget_quarantined": 3,
+      "half_budget_complete": false
+    },
+    {
+      "family": "binary_tree",
+      "vertices": 8,
+      "invalid": 8,
+      "depth": 3,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 8,
+      "expanded": 8,
+      "half_budget_discovered": 7,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "cycle",
+      "vertices": 8,
+      "invalid": 8,
+      "depth": 7,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 8,
+      "expanded": 8,
+      "half_budget_discovered": 5,
+      "half_budget_quarantined": 3,
+      "half_budget_complete": false
+    },
+    {
+      "family": "shared_dependency",
+      "vertices": 8,
+      "invalid": 8,
+      "depth": 4,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 8,
+      "expanded": 8,
+      "half_budget_discovered": 5,
+      "half_budget_quarantined": 3,
+      "half_budget_complete": false
+    },
+    {
+      "family": "chain",
+      "vertices": 16,
+      "invalid": 16,
+      "depth": 15,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 16,
+      "expanded": 16,
+      "half_budget_discovered": 9,
+      "half_budget_quarantined": 7,
+      "half_budget_complete": false
+    },
+    {
+      "family": "binary_tree",
+      "vertices": 16,
+      "invalid": 16,
+      "depth": 4,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 16,
+      "expanded": 16,
+      "half_budget_discovered": 15,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "cycle",
+      "vertices": 16,
+      "invalid": 16,
+      "depth": 15,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 16,
+      "expanded": 16,
+      "half_budget_discovered": 9,
+      "half_budget_quarantined": 7,
+      "half_budget_complete": false
+    },
+    {
+      "family": "shared_dependency",
+      "vertices": 16,
+      "invalid": 16,
+      "depth": 8,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 16,
+      "expanded": 16,
+      "half_budget_discovered": 9,
+      "half_budget_quarantined": 7,
+      "half_budget_complete": false
+    },
+    {
+      "family": "chain",
+      "vertices": 32,
+      "invalid": 32,
+      "depth": 31,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 32,
+      "expanded": 32,
+      "half_budget_discovered": 17,
+      "half_budget_quarantined": 15,
+      "half_budget_complete": false
+    },
+    {
+      "family": "binary_tree",
+      "vertices": 32,
+      "invalid": 32,
+      "depth": 5,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 32,
+      "expanded": 32,
+      "half_budget_discovered": 31,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "cycle",
+      "vertices": 32,
+      "invalid": 32,
+      "depth": 31,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 32,
+      "expanded": 32,
+      "half_budget_discovered": 17,
+      "half_budget_quarantined": 15,
+      "half_budget_complete": false
+    },
+    {
+      "family": "shared_dependency",
+      "vertices": 32,
+      "invalid": 32,
+      "depth": 16,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 32,
+      "expanded": 32,
+      "half_budget_discovered": 17,
+      "half_budget_quarantined": 15,
+      "half_budget_complete": false
+    },
+    {
+      "family": "chain",
+      "vertices": 64,
+      "invalid": 64,
+      "depth": 63,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 64,
+      "expanded": 64,
+      "half_budget_discovered": 33,
+      "half_budget_quarantined": 31,
+      "half_budget_complete": false
+    },
+    {
+      "family": "binary_tree",
+      "vertices": 64,
+      "invalid": 64,
+      "depth": 6,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 64,
+      "expanded": 64,
+      "half_budget_discovered": 63,
+      "half_budget_quarantined": 1,
+      "half_budget_complete": false
+    },
+    {
+      "family": "cycle",
+      "vertices": 64,
+      "invalid": 64,
+      "depth": 63,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 64,
+      "expanded": 64,
+      "half_budget_discovered": 33,
+      "half_budget_quarantined": 31,
+      "half_budget_complete": false
+    },
+    {
+      "family": "shared_dependency",
+      "vertices": 64,
+      "invalid": 64,
+      "depth": 32,
+      "root_notice_ids": 1,
+      "explicit_notice_ids": 64,
+      "expanded": 64,
+      "half_budget_discovered": 33,
+      "half_budget_quarantined": 31,
+      "half_budget_complete": false
+    }
+  ]
+}

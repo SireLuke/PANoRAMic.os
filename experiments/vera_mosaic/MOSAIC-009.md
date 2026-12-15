@@ -1,0 +1,9 @@
+# MOSAIC-009 — Revocation and replacement
+
+Exploratory seed 20261219, 40 layouts, 5,760 origin-phase cases per arm. All lanes initially hold certificate A; a stipulated revocation R originates at s at t=0, replacement B originates at s+13 mod 24 at t=2. A lane suspends A upon seeing R; replacement readiness requires both R and B. A comparison policy retains A until seeing B (not necessarily R). This is a synthetic state machine, not proof or signature verification, and no actual Vera reasoning is tested.
+
+Run: python vera_mosaic_revocation.py > revocation.replay.json. Val re-executed the source and obtained byte-identical original local output; independent audit pending. Parsed JSON equality is the acceptance criterion.
+
+Baseline/random/coverage/revocation-weighted routing: mean revocation delays 2.125, 2.048951, 1.944473, 1.944473; mean replacement readiness delays 2.125, 2.047266, 1.979210, 1.999566. Worst three cycles in all arms for each measure. Revocation weight four vs unit coverage ties all 5,760 paired stale-exposure sums. Earlier release isolates revocation until t=2; this schedule is not a universal test of priority. Replacement readiness slows slightly with weighting. Mean stale exposure under coverage 46.667361 lane-cycles vs baseline 51 (8.50% lower); sticky-until-B comparison 95.501042 (51.13% reduction from that policy). Sticky comparison is not a wait-until-R-and-B policy; do not conflate. Coverage sends 940.649 token incidences vs random 925.943 and adds 540 idealized control bits vs zero. Costs include duplicates, no framing or latency, centralized arbitration. Equal junction ceiling is not equal total traffic. Global termination is observed by simulator. No claim of improved reasoning, lower total cost, or biological equivalence.
+
+Next: simultaneous releases and competing traffic, dependency-aware revocation and replay/out-of-order handling. Prioritize safety of conclusions independently of transport speed.

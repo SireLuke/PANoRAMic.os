@@ -1,0 +1,52 @@
+{
+  "seed": 20261219,
+  "layouts": 40,
+  "cases_per_arm": 5760,
+  "arms": {
+    "base": {
+      "mean_stale_lane_cycles": 51.0,
+      "mean_stop_delay": 2.125,
+      "worst_stop_delay": 3,
+      "mean_replacement_delay": 2.125,
+      "worst_replacement_delay": 3,
+      "mean_payload_token_sends": 840.0,
+      "mean_control_bits": 0.0,
+      "mean_sticky_policy_stale_lane_cycles": 99.0
+    },
+    "random": {
+      "mean_stale_lane_cycles": 49.17482638888889,
+      "mean_stop_delay": 2.048951099537037,
+      "worst_stop_delay": 3,
+      "mean_replacement_delay": 2.047265625,
+      "worst_replacement_delay": 3,
+      "mean_payload_token_sends": 925.9432291666667,
+      "mean_control_bits": 0.0,
+      "mean_sticky_policy_stale_lane_cycles": 97.134375
+    },
+    "coverage": {
+      "mean_stale_lane_cycles": 46.66736111111111,
+      "mean_stop_delay": 1.9444733796296296,
+      "worst_stop_delay": 3,
+      "mean_replacement_delay": 1.9792100694444446,
+      "worst_replacement_delay": 3,
+      "mean_payload_token_sends": 940.6493055555555,
+      "mean_control_bits": 540.0,
+      "mean_sticky_policy_stale_lane_cycles": 95.50104166666667
+    },
+    "revocation": {
+      "mean_stale_lane_cycles": 46.66736111111111,
+      "mean_stop_delay": 1.9444733796296296,
+      "worst_stop_delay": 3,
+      "mean_replacement_delay": 1.9995659722222223,
+      "worst_replacement_delay": 3,
+      "mean_payload_token_sends": 938.3270833333333,
+      "mean_control_bits": 540.0,
+      "mean_sticky_policy_stale_lane_cycles": 95.98958333333333
+    }
+  },
+  "revocation_vs_coverage_win_tie_loss": [
+    0,
+    5760,
+    0
+  ]
+}
