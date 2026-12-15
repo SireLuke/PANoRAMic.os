@@ -1,0 +1,134 @@
+{
+  "seed": 20261218,
+  "layouts_per_delay": 40,
+  "source_sha256": {
+    "vera_mosaic_adaptive.py": "6b43993881a420c957f9b5fbff7905d211086fe0c37fafd05b469c3cd7005900",
+    "vera_mosaic_crossing.py": "7945695db62d0538254243902b6a87e84aa33f2d260df0dea252eb3e7ba8ac8f"
+  },
+  "conditions": {
+    "simultaneous": {
+      "releases": [
+        0,
+        0,
+        2
+      ],
+      "cases_per_arm": 5760,
+      "arms": {
+        "base": {
+          "mean_conflict_delay": 2.653935185185185,
+          "mean_certificate_delay": 2.1666666666666665,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 636,
+          "mean_control_bits": 0,
+          "mean_junction_activations": 0,
+          "first_claim_wrong_fraction": 0.37238136574074077,
+          "first_claim_single_fraction": 0.7447916666666666
+        },
+        "random": {
+          "mean_conflict_delay": 2.5408420138888888,
+          "mean_certificate_delay": 2.0791594328703704,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 713.4413194444444,
+          "mean_control_bits": 0,
+          "mean_junction_activations": 10,
+          "first_claim_wrong_fraction": 0.35619212962962965,
+          "first_claim_single_fraction": 0.7126374421296297
+        },
+        "coverage": {
+          "mean_conflict_delay": 2.4121455439814814,
+          "mean_certificate_delay": 2.0052372685185187,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 739.7555555555556,
+          "mean_control_bits": 540,
+          "mean_junction_activations": 9.5703125,
+          "first_claim_wrong_fraction": 0.33913483796296295,
+          "first_claim_single_fraction": 0.6802372685185185
+        },
+        "conflict": {
+          "mean_conflict_delay": 2.408940972222222,
+          "mean_certificate_delay": 1.9986472800925925,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 740.8513888888889,
+          "mean_control_bits": 539.98125,
+          "mean_junction_activations": 9.568055555555556,
+          "first_claim_wrong_fraction": 0.34154369212962965,
+          "first_claim_single_fraction": 0.6851417824074074
+        }
+      },
+      "certificate_vs_random_win_tie_loss": {
+        "coverage": [
+          3941,
+          1099,
+          720
+        ],
+        "conflict": [
+          4046,
+          1071,
+          643
+        ]
+      }
+    },
+    "staggered": {
+      "releases": [
+        0,
+        2,
+        4
+      ],
+      "cases_per_arm": 5760,
+      "arms": {
+        "base": {
+          "mean_conflict_delay": 2.1458333333333335,
+          "mean_certificate_delay": 2.1666666666666665,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 828,
+          "mean_control_bits": 0,
+          "mean_junction_activations": 0,
+          "first_claim_wrong_fraction": 0.44676649305555555,
+          "first_claim_single_fraction": 0.8833912037037037
+        },
+        "random": {
+          "mean_conflict_delay": 2.064576099537037,
+          "mean_certificate_delay": 2.080541087962963,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 921.1600694444444,
+          "mean_control_bits": 0,
+          "mean_junction_activations": 14,
+          "first_claim_wrong_fraction": 0.45224247685185187,
+          "first_claim_single_fraction": 0.8942057291666666
+        },
+        "coverage": {
+          "mean_conflict_delay": 1.988353587962963,
+          "mean_certificate_delay": 1.994191261574074,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 948.8663194444445,
+          "mean_control_bits": 755.98125,
+          "mean_junction_activations": 12.886111111111111,
+          "first_claim_wrong_fraction": 0.4605179398148148,
+          "first_claim_single_fraction": 0.9099609375
+        },
+        "conflict": {
+          "mean_conflict_delay": 1.958564814814815,
+          "mean_certificate_delay": 1.9897569444444445,
+          "worst_certificate_completion_delay": 3,
+          "mean_payload_token_sends": 952.5626736111111,
+          "mean_control_bits": 755.98125,
+          "mean_junction_activations": 12.8765625,
+          "first_claim_wrong_fraction": 0.4603587962962963,
+          "first_claim_single_fraction": 0.9096498842592593
+        }
+      },
+      "certificate_vs_random_win_tie_loss": {
+        "coverage": [
+          4197,
+          1031,
+          532
+        ],
+        "conflict": [
+          4288,
+          1001,
+          471
+        ]
+      }
+    }
+  }
+}
