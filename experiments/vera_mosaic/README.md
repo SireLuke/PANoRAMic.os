@@ -1,6 +1,6 @@
 # VERA-MOSAIC — temporal reasoning-network research
 
-Status: exploratory graph pilots, not production Vera or biological brain evidence. User-originated design: 24 lanes in eight three-lane chambers, static/random cross-weaves, closest-opposite undulation, crossing junctions; Val developed simulation controls. Cosmo independently reproduced MOSAIC-003–008 at the two historical heads listed in AUDIT_STATUS.md; MOSAIC-009 independent review pending. No novelty claim.
+Status: exploratory graph pilots, not production Vera or biological brain evidence. User-originated design: 24 lanes in eight three-lane chambers, static/random cross-weaves, closest-opposite undulation, crossing junctions; Val developed simulation controls. Cosmo independently reproduced MOSAIC-003–008 at the two historical heads listed in AUDIT_STATUS.md; MOSAIC-009/010 independent review pending. No novelty claim.
 
 ## Archived receipts
 
@@ -14,6 +14,8 @@ Status: exploratory graph pilots, not production Vera or biological brain eviden
 - MOSAIC-008: conflicting claims and delayed stipulated witness; small conflict-aware gain over coverage, but staggered first-claim wrong rate increases vs random. Witness is not a proof verifier.
 - MOSAIC-009: revocation and replacement; weighted revocation ties coverage on stale exposure in all 5,760 cases, slows replacement on average. Synthetic tokens only; see scope and accounting in MOSAIC-009.md.
 
+- MOSAIC-010: simultaneous competing evidence; revocation weight four reduces stale exposure 1.59% against coverage, increases mean complete delay 0.51%; same control budget, losses retained. Recursive dependency-depth follow-up proposed in MOSAIC-010.md.
+
 Run Python 3.10+ with standard library only:
 
 ```sh
@@ -23,10 +25,11 @@ python vera_mosaic_local.py > local.replay.json
 python vera_mosaic_events.py > events.replay.json
 python vera_mosaic_conflicts.py > conflicts.replay.json
 python vera_mosaic_revocation.py > revocation.replay.json
+python vera_mosaic_priority.py > priority.replay.json
 ````
 
-Compare parsed JSON to the archived receipts; integer/float formatting may differ. Adaptive records SHA-256 of crossing source. Independent reproduction of 003–008 is recorded separately; no actual reasoning benchmark claimed. One token in 003–007, multiple synthetic tokens in 008–009; synchronous hop rounds, no congestion, crossing is a circular chord predicate rather than physical collision. Copy is additional communication, not free acceleration. No statistical independence of origins/phases assumed.
+Compare parsed JSON to the archived receipts; integer/float formatting may differ. Adaptive records SHA-256 of crossing source. Independent reproduction of 003–008 is recorded separately; no actual reasoning benchmark claimed. One token in 003–007, multiple synthetic tokens in 008–010; synchronous hop rounds, no congestion, crossing is a circular chord predicate rather than physical collision. Copy is additional communication, not free acceleration. No statistical independence of origins/phases assumed.
 
 ## Next investigations
 
-MOSAIC-010 simultaneous competing priorities, dependency-aware invalidation, explicit control latency, and matched total traffic budgets. Later: conflicting evidence, multi-token queues, faults, equal compute budgets, real Vera tasks, and replayable visualization. COMMONS-ATLAS-001 remains a proposed read-only federation (Mathlib, arXiv, OEIS, LMFDB, OpenAlex, PAN plus Kiwix/ZIM and optional DLMF). No production integration in this PR.
+MOSAIC-011 recursive dependency depth, explicit control latency, and matched total traffic budgets. Later: conflicting evidence, multi-token queues, faults, equal compute budgets, real Vera tasks, and replayable visualization. COMMONS-ATLAS-001 remains a proposed read-only federation (Mathlib, arXiv, OEIS, LMFDB, OpenAlex, PAN plus Kiwix/ZIM and optional DLMF). No production integration in this PR.
