@@ -1,0 +1,318 @@
+{
+  "beta": 1,
+  "claim": "minimal-shell restriction, not full discrete theta sum",
+  "kernel_multiplicities": [
+    1,
+    24,
+    299,
+    2576,
+    17250,
+    95680,
+    80730
+  ],
+  "moments": [
+    {
+      "degree": 0,
+      "difference": "0",
+      "shell": "1",
+      "sphere": "1"
+    },
+    {
+      "degree": 1,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 2,
+      "difference": "0",
+      "shell": "1/24",
+      "sphere": "1/24"
+    },
+    {
+      "degree": 3,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 4,
+      "difference": "0",
+      "shell": "1/208",
+      "sphere": "1/208"
+    },
+    {
+      "degree": 5,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 6,
+      "difference": "0",
+      "shell": "5/5824",
+      "sphere": "5/5824"
+    },
+    {
+      "degree": 7,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 8,
+      "difference": "0",
+      "shell": "1/4992",
+      "sphere": "1/4992"
+    },
+    {
+      "degree": 9,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 10,
+      "difference": "0",
+      "shell": "3/53248",
+      "sphere": "3/53248"
+    },
+    {
+      "degree": 11,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 12,
+      "difference": "345/101384192",
+      "shell": "129/5963776",
+      "sphere": "33/1810432"
+    },
+    {
+      "degree": 13,
+      "difference": "0",
+      "shell": "0",
+      "sphere": "0"
+    },
+    {
+      "degree": 14,
+      "difference": "115/17825792",
+      "shell": "41/3145728",
+      "sphere": "11/1671168"
+    }
+  ],
+  "ordered_pairs": {
+    "-1": 9258762240,
+    "-2": 904176000,
+    "-4": 196560,
+    "0": 18309564000,
+    "1": 9258762240,
+    "2": 904176000,
+    "4": 196560
+  },
+  "representatives": [
+    0,
+    100,
+    200,
+    300,
+    401,
+    501,
+    601,
+    701,
+    802,
+    902,
+    1002,
+    1103,
+    1104,
+    9935,
+    18767,
+    27599,
+    36431,
+    45263,
+    54095,
+    62927,
+    71759,
+    80591,
+    89423,
+    98255,
+    98256,
+    107192,
+    116129,
+    125065,
+    134002,
+    142939,
+    151875,
+    160812,
+    169749,
+    178685,
+    187622,
+    196559
+  ],
+  "row_histogram": {
+    "-4": 1,
+    "-2": 4600,
+    "-1": 47104,
+    "0": 93150,
+    "1": 47104,
+    "2": 4600,
+    "4": 1
+  },
+  "rows": [
+    {
+      "continuous_partition_ratio": 1.0,
+      "mean_cosine": 0.0,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "opposite_vector_probability": 5.087505087505088e-06,
+      "rho": 0,
+      "same_vector_probability": 5.087505087505088e-06,
+      "shell_partition_ratio": 1.0,
+      "shell_to_sphere_partition_ratio": 1.0,
+      "sphere_mean_cosine": 0.0
+    },
+    {
+      "continuous_partition_ratio": 1.12817809950197,
+      "mean_cosine": 0.033299210272635424,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.03329921027263543,
+        0.0010236918212599316,
+        2.922608649886879e-05,
+        7.788612476251879e-07,
+        1.9666610633673542e-08,
+        2.6091675091831483e-09
+      ],
+      "opposite_vector_probability": 2.2557015796779853e-06,
+      "rho": 0.1,
+      "same_vector_probability": 1.1172563063904342e-05,
+      "shell_partition_ratio": 1.0134156980269042,
+      "shell_to_sphere_partition_ratio": 1.0000000000000004,
+      "sphere_mean_cosine": 0.033299210272628166
+    },
+    {
+      "continuous_partition_ratio": 2.169425212971613,
+      "mean_cosine": 0.08280541650113019,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.08280541650113019,
+        0.00633500495809059,
+        0.00045036988653083013,
+        2.9927300913218788e-05,
+        1.9886518958126466e-06,
+        6.427856508905521e-07
+      ],
+      "opposite_vector_probability": 6.33635895892409e-07,
+      "rho": 0.25,
+      "same_vector_probability": 3.4595347710319504e-05,
+      "shell_partition_ratio": 1.0866160620769492,
+      "shell_to_sphere_partition_ratio": 1.0000000000279192,
+      "sphere_mean_cosine": 0.08280541633476259
+    },
+    {
+      "continuous_partition_ratio": 31.569291793444616,
+      "mean_cosine": 0.16258613380693493,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.16258613380693496,
+        0.0244858951557226,
+        0.0034360991248754474,
+        0.0004571902802673169,
+        7.192523340169832e-05,
+        4.261895353233185e-05
+      ],
+      "opposite_vector_probability": 6.704424052371187e-08,
+      "rho": 0.5,
+      "same_vector_probability": 0.00019985606427430562,
+      "shell_partition_ratio": 1.3898420699446272,
+      "shell_to_sphere_partition_ratio": 1.0000001013483755,
+      "sphere_mean_cosine": 0.16258583775495422
+    },
+    {
+      "continuous_partition_ratio": 20335.895977241198,
+      "mean_cosine": 0.23697008641450756,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.23697008641450756,
+        0.05224846107105371,
+        0.010833749196608643,
+        0.0022417662793724957,
+        0.0006650594924339094,
+        0.0005194642493037019
+      ],
+      "opposite_vector_probability": 6.078475885056721e-09,
+      "rho": 0.75,
+      "same_vector_probability": 0.000989301074817852,
+      "shell_partition_ratio": 2.0746424840569606,
+      "shell_to_sphere_partition_ratio": 1.0000108664439178,
+      "sphere_mean_cosine": 0.23694955643964674
+    },
+    {
+      "continuous_partition_ratio": 1216745.830505244,
+      "mean_cosine": 0.25939905691894594,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.25939905691894594,
+        0.06274312840507502,
+        0.014361346802898434,
+        0.0033727473550031173,
+        0.001192357026100145,
+        0.0009830989369086706
+      ],
+      "opposite_vector_probability": 2.734310008214532e-09,
+      "rho": 0.83,
+      "same_vector_probability": 0.0016005840019899325,
+      "shell_partition_ratio": 2.4318777799695854,
+      "shell_to_sphere_partition_ratio": 1.000034065060707,
+      "sphere_mean_cosine": 0.2593415595877003
+    },
+    {
+      "continuous_partition_ratio": 451810987.84709865,
+      "mean_cosine": 0.27846356821173435,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.27846356821173435,
+        0.07248145979968172,
+        0.017988811539469785,
+        0.00471498371569569,
+        0.0019216124972331492,
+        0.0016459435946242485
+      ],
+      "opposite_vector_probability": 1.3434668679425026e-09,
+      "rho": 0.9,
+      "same_vector_probability": 0.0024102800156079293,
+      "shell_partition_ratio": 2.8272071228614855,
+      "shell_to_sphere_partition_ratio": 1.000084026796858,
+      "sphere_mean_cosine": 0.2783341370633275
+    },
+    {
+      "continuous_partition_ratio": 2.592764567799982e+20,
+      "mean_cosine": 0.30224353776387103,
+      "normalized_kernel_eigenvalues": [
+        1.0,
+        0.3022435377638711,
+        0.0857512892465193,
+        0.023510128001781316,
+        0.007101326492008213,
+        0.003417814845732746,
+        0.00304341689447455
+      ],
+      "opposite_vector_probability": 5.305461470145468e-10,
+      "rho": 0.99,
+      "same_vector_probability": 0.004017424819095504,
+      "shell_partition_ratio": 3.4847320921247764,
+      "shell_to_sphere_partition_ratio": 1.000240109971625,
+      "sphere_mean_cosine": 0.3019120103294434
+    }
+  ],
+  "shell_sha256_int8": "254ae48d04726971e225861a471f54f8ebe5daf159c954392a918ab361fb33b9",
+  "total_pairs": 38635833600,
+  "vertices": 196560
+}
