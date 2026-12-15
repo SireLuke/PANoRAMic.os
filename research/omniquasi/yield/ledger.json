@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "claim_id": "VERA-TENSOR-001-TRAIN",
+      "family": "Vera Tensor",
+      "hypothesis": "At least one of the 8! layouts has lower training span cost than alphabetical order for the fixed synthetic workload.",
+      "criterion": "Exhaustive minimum strictly below baseline; archived minimum 36 versus baseline 111. Deliberate matched and shifted controls remain in the receipt, not separate independent hypotheses.",
+      "criterion_status": "retrospective",
+      "cohort": "exploratory",
+      "outcome": "confirmed",
+      "evidence_kind": "computational",
+      "source_pin": "e74bef6802a99234c49f8fe9dd6b6cc2ffab9f37",
+      "receipt": "https://github.com/SireLuke/PANoRAMic.os/pull/308",
+      "reproduction": "none",
+      "reproduction_eligible": true,
+      "formal_status": "not_applicable",
+      "unexpected_finding": null,
+      "reviewer": "Val; Cosmo audit reported but durable audit receipt pending",
+      "date": "2026-12-14"
+    }
+  ]
+}
