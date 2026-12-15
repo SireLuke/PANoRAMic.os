@@ -1,0 +1,85 @@
+{
+  "seed": 20261214,
+  "trials": 200,
+  "pairs_per_phase": 6,
+  "baseline": {
+    "mean": 2.217391304347826,
+    "worst": 3,
+    "within3": 1.0,
+    "failures": 0
+  },
+  "frozen_phase0": {
+    "mean": null,
+    "worst": null,
+    "within3": 0.0,
+    "failures": 24
+  },
+  "arms": {
+    "crossing_swap": {
+      "mean": 2.218834541062802,
+      "mean_min": 2.1893115942028984,
+      "mean_max": 2.2572463768115942,
+      "worst": 4,
+      "within3": 0.7905208333333333,
+      "all_origins_within3_trials": 0,
+      "failed_origins": 0,
+      "mean_crossings_per_phase": 6,
+      "mean_extra_effective_edges": 0
+    },
+    "crossing_copy": {
+      "mean": 1.9900769927536233,
+      "mean_min": 1.9722222222222223,
+      "mean_max": 2.0120772946859904,
+      "worst": 3,
+      "within3": 1.0,
+      "all_origins_within3_trials": 200,
+      "failed_origins": 0,
+      "mean_crossings_per_phase": 6,
+      "mean_extra_effective_edges": 12
+    },
+    "random_swap": {
+      "mean": 2.227729468599034,
+      "mean_min": 2.185084541062802,
+      "mean_max": 2.2901570048309177,
+      "worst": 4,
+      "within3": 0.7485069444444444,
+      "all_origins_within3_trials": 0,
+      "failed_origins": 0,
+      "mean_crossings_per_phase": 5.111666666666666,
+      "mean_extra_effective_edges": 0
+    },
+    "random_copy": {
+      "mean": 1.9933786231884059,
+      "mean_min": 1.9755434782608696,
+      "mean_max": 2.0166062801932365,
+      "worst": 3,
+      "within3": 1.0,
+      "all_origins_within3_trials": 200,
+      "failed_origins": 0,
+      "mean_crossings_per_phase": 5.111666666666666,
+      "mean_extra_effective_edges": 12
+    },
+    "noncrossing_swap": {
+      "mean": 2.3714689009661836,
+      "mean_min": 2.279589371980676,
+      "mean_max": 2.520229468599034,
+      "worst": 6,
+      "within3": 0.22392361111111111,
+      "all_origins_within3_trials": 0,
+      "failed_origins": 0,
+      "mean_crossings_per_phase": 0,
+      "mean_extra_effective_edges": 0
+    },
+    "noncrossing_copy": {
+      "mean": 2.0226947463768115,
+      "mean_min": 1.9921497584541064,
+      "mean_max": 2.0495169082125604,
+      "worst": 3,
+      "within3": 1.0,
+      "all_origins_within3_trials": 200,
+      "failed_origins": 0,
+      "mean_crossings_per_phase": 0,
+      "mean_extra_effective_edges": 12
+    }
+  }
+}
