@@ -1,0 +1,20 @@
+{
+  "name": "lemma-vera",
+  "version": "0.1.0",
+  "description": "Review supplied evidence and research receipts with explicit provenance, abstention, and dependency-preservation checks. Skills-only preview; no live Vera connection.",
+  "author": {
+    "name": "PAN Commons"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Lemma Vera",
+    "shortDescription": "Evidence and provenance review",
+    "longDescription": "Review supplied evidence and research receipts with explicit provenance, abstention, and dependency-preservation checks. Skills-only preview; no live Vera connection.",
+    "developerName": "PAN Commons",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Review these supplied passages for evidence sufficiency.",
+      "Audit this supplied model benchmark receipt."
+    ]
+  }
+}

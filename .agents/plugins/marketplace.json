@@ -1,0 +1,20 @@
+{
+  "name": "pan-commons",
+  "interface": {
+    "displayName": "PAN Commons"
+  },
+  "plugins": [
+    {
+      "name": "lemma-vera",
+      "source": {
+        "source": "local",
+        "path": "./plugins/lemma-vera"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
