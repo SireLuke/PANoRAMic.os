@@ -1,0 +1,8 @@
+Original local repair archive manifest (historical, paths relative to original ZIP, NOT the current directory). The original README and historical ZIP are not uploaded here. Their digests preserve provenance.
+b076c15a6322318fdd44dae4ab3b4a43627aadc8f11971ff4e17e368da0ffe18  census_fixed.cpp
+f6552c2a5780c097ee74f956957a9de177d1b8a527843722819902eb878631a0  basis.h
+be86b88dc06674260928d501c1c8595bf5b0948690a25dd7a0f6054eb5bef70a  results.json
+06ab716afffb9a199d688f4c8f2f6257e32527c4e0f9e6514fee74f766c74a90  crosscheck.py
+cff810d9d98e69a445a4bd999f887b31f94cee50156eb765fa60b0768358d737  crosscheck.json
+e4247b339b11a70f0c79b2f85041946f334d27baeaefefd73a8fef2ad60eeb70  README.md
+30e466497d0d53c44a69a95454c6a843808196ff07e0991478d4bf7c05c16b03  historical_extended_audit.zip
