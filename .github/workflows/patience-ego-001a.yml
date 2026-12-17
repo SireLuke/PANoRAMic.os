@@ -1,0 +1,24 @@
+name: PATIENCE EGO 001A
+on:
+  pull_request:
+    paths:
+      - 'experiments/patience_ego_001a/**'
+      - '.github/workflows/patience-ego-001a.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/patience_ego_001a/**'
+      - '.github/workflows/patience-ego-001a.yml'
+permissions:
+  contents: read
+jobs:
+  exact-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node experiments/patience_ego_001a/verify.cjs > /tmp/patience-ego.json
+          node -e 'const a=require("./experiments/patience_ego_001a/results.json"), b=require("/tmp/patience-ego.json"); for (const k of ["status","vectors","power_steps","total","binary64_first_collision_step","scope"]) if(a[k]!==b[k]) throw Error(k); if(JSON.stringify(a.checks)!==JSON.stringify(b.checks))throw Error("checks"); for(const k of ["operator_2_norm","alternating_linear_2_norm"])if(!Number.isFinite(b[k])||Math.abs(a[k]-b[k])>1e-14)throw Error(k); console.log("Recorded evidence reproduced:",b.total,"checks")'
