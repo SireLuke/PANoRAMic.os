@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lemma-vera",
+  "version": "0.1.0",
+  "description": "Review supplied evidence and research receipts with explicit provenance, abstention, and dependency-preservation checks. Skills-only preview; no live Vera connection.",
+  "author": {
+    "name": "PAN Commons"
+  },
+  "repository": "https://github.com/SireLuke/PANoRAMic.os"
+}
