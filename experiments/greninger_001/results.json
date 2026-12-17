@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checks": {
+    "angular_roundtrip": 6020,
+    "independent_reflection": 6020,
+    "distance_scaling": 6020,
+    "centrosymmetry": 6020,
+    "film_roundtrip": 1764,
+    "center": 1,
+    "gamma_axis": 1,
+    "delta_axis": 1,
+    "reject_invalid_or_grazing": 5
+  },
+  "total": 25852,
+  "angleFixtures": 6020,
+  "maxAngleErrorDeg": 1.0658141036401503e-14,
+  "maxFilmErrorMm": 6.029155041345697e-14,
+  "maxReflectionErrorMm": 1.2587961951491169e-11,
+  "example": {
+    "D": 30,
+    "x": 15,
+    "y": 20,
+    "gamma": 16.153128079475078,
+    "delta": 11.785900203095693
+  },
+  "scope": "synthetic reconstruction only; no historical scan calibration or real diffraction validation"
+}
