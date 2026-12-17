@@ -1,0 +1,27 @@
+name: ARITH-GEO BEAL-004 replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/arith_geo_beal_004/**'
+      - '.github/workflows/arith-geo-beal-004.yml'
+  push:
+    paths:
+      - 'experiments/arith_geo_beal_004/**'
+      - '.github/workflows/arith-geo-beal-004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Replay exact arithmetic evidence
+        working-directory: experiments/arith_geo_beal_004
+        run: |
+          node verify.js > "$RUNNER_TEMP/beal-004.json"
+          cmp results.json "$RUNNER_TEMP/beal-004.json"
