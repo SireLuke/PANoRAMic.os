@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": {
+    "root_count": 1,
+    "root_unique": 1,
+    "root_norm": 240,
+    "hadamard_orthogonality": 64,
+    "static_reconstruction": 240,
+    "known_dynamics_reconstruction": 240,
+    "one_view_collisions": 1,
+    "four_views_unique": 1
+  },
+  "total": 788,
+  "roots": 240,
+  "oneViewUnique": 13,
+  "fourViewUnique": 240,
+  "staticMax": 1.5700924586837752e-16,
+  "dynamicMax": 6.722810661540614e-15,
+  "naiveAsyncRms": 1.1430170494286127,
+  "filmQuantizedRms": 0.006511236121464855,
+  "angularQuantizedRms": 0.005695109911803275,
+  "scope": "synthetic E8 roots and known affine dynamics; no canonical V8 encoding or physical tomography"
+}

@@ -1,0 +1,3 @@
+# Reactive research board
+
+Companion to existing yield observatory, not a replacement. Registry is a bounded seven-milestone pilot, not an exhaustive portfolio. `node board.cjs --test` runs fixtures; `node board.cjs --out=./output` generates offline view; `--live` requires read-only GitHub token via environment. Actions workflow generates snapshots on PR events, every six hours and manual dispatch. See Actions summary and artifact, not a persistent dashboard or write-back bot. API failures display unknown; no automatic promotion or merging. Audit fields require explicit curated evidence, separate from delivery. Author-side board pure-function fixtures passed; full Node and live Actions workflow not yet replayed.

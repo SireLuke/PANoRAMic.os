@@ -68,3 +68,8 @@ Lucas / Val; motivated by OpenAI Math Family 385 and classical Eisenstein arithm
 ## ARITH-GEO — BEAL-004 (2026-12-16 Central)
 
 Lucas / Val. [Proofs, executable witnesses and ledger](../../experiments/arith_geo_beal_004/README.md); [BEAL-005 gate](../../experiments/arith_geo_beal_004/NEXT.md). Canonical exponent set {4} union odd primes preserves value and prime support; infinite existence equivalence proved, not bijective normalization. 4064 power witnesses, 65024 gcd checks, 15 controls. Eisenstein split-prime law p|Q, p!=3 => p=1 mod 3 for coprime bases: 39895 ordered pairs, 78762 pair-prime factors (68804 split, 9958 ramified), 52642 independent modular-root comparisons for factors <=512. 36 residue cells /288 mask comparisons across 357612 direct trials; local primitive witness persists, no global signature exclusion. Synthetic fixed-DAG revocation: 256 leaf assignments /2560 verdict checks; finite certificate survives height-bound revocation while dependent written-global claim is blocked. No full Beal proof, novel theorem, production integration, or independent audit claimed. Dedicated replay workflow added; CI and maintainer certification separate. Next: pinned analytic height obligation and RE-ARITH-001 matched fault-detection controls.
+
+
+## GRENINGER-MST-001 and reactive board pilot (2026-12-17)
+
+Maintainer concept / Val implementation. [Synthetic state tomography baseline](../../experiments/greninger_mst_001/README.md); [reactive delivery board](reactive/README.md) accompanies the evidence-yield observatory without replacing it. Author-side computational checks only; independent audit and historical calibration remain open. No automatic certification or governance authority.

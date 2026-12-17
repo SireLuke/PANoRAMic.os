@@ -1,0 +1,35 @@
+name: PAN Reactive Research Board
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed, ready_for_review, converted_to_draft]
+  push:
+    branches: [main]
+    paths:
+      - 'research/omniquasi/reactive/**'
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/omniquasi/reactive/board.cjs --test
+      - run: node research/omniquasi/reactive/board.cjs --live --out="$RUNNER_TEMP/reactive"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: cat "$RUNNER_TEMP/reactive/BOARD.generated.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reactive-research-board
+          path: ${{ runner.temp }}/reactive/
+          retention-days: 30
