@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "checks": {
+    "phase_edges": 6,
+    "degree_four": 144,
+    "paired_nonexpansion": 5184,
+    "four_view_reconstruction": 124416,
+    "mean_conservation_mixing": 3,
+    "isolated_single_lane": 1,
+    "undulating_all_lanes": 1,
+    "frozen_not_all": 1
+  },
+  "total": 129756,
+  "maxRecon": 2.779994906620712e-15,
+  "runs": {
+    "isolated": {
+      "cases": 144,
+      "meanReached": 1,
+      "allReachedWithin3": 0,
+      "meanFinalDifference": 0.0009499070062722078,
+      "trace": [
+        {
+          "t": 1,
+          "reached": 1,
+          "norm": 0.7569855756750434
+        },
+        {
+          "t": 2,
+          "reached": 1,
+          "norm": 0.3027942302700175
+        },
+        {
+          "t": 3,
+          "reached": 1,
+          "norm": 0.23711034969868405
+        },
+        {
+          "t": 4,
+          "reached": 1,
+          "norm": 0.0948441398794737
+        },
+        {
+          "t": 5,
+          "reached": 1,
+          "norm": 0.07529031068868411
+        },
+        {
+          "t": 6,
+          "reached": 1,
+          "norm": 0.03011612427547348
+        },
+        {
+          "t": 7,
+          "reached": 1,
+          "norm": 0.02393104897674438
+        },
+        {
+          "t": 8,
+          "reached": 1,
+          "norm": 0.00957241959069766
+        },
+        {
+          "t": 9,
+          "reached": 1,
+          "norm": 0.007567209339306232
+        },
+        {
+          "t": 10,
+          "reached": 1,
+          "norm": 0.003026883735722374
+        },
+        {
+          "t": 11,
+          "reached": 1,
+          "norm": 0.002374767515680457
+        },
+        {
+          "t": 12,
+          "reached": 1,
+          "norm": 0.0009499070062722108
+        }
+      ],
+      "maxMixMeanResidual": 0
+    },
+    "frozen": {
+      "cases": 144,
+      "meanReached": 12,
+      "allReachedWithin3": 0,
+      "meanFinalDifference": 0.0002744930052411773,
+      "trace": [
+        {
+          "t": 1,
+          "reached": 5,
+          "norm": 0.4231678012990522
+        },
+        {
+          "t": 2,
+          "reached": 10,
+          "norm": 0.1260656582499543
+        },
+        {
+          "t": 3,
+          "reached": 12,
+          "norm": 0.08388487568510987
+        },
+        {
+          "t": 4,
+          "reached": 12,
+          "norm": 0.030638505912163386
+        },
+        {
+          "t": 5,
+          "reached": 12,
+          "norm": 0.023124601751679935
+        },
+        {
+          "t": 6,
+          "reached": 12,
+          "norm": 0.008995992677935521
+        },
+        {
+          "t": 7,
+          "reached": 12,
+          "norm": 0.0070399491143172295
+        },
+        {
+          "t": 8,
+          "reached": 12,
+          "norm": 0.002792382243259677
+        },
+        {
+          "t": 9,
+          "reached": 12,
+          "norm": 0.00219721021510444
+        },
+        {
+          "t": 10,
+          "reached": 12,
+          "norm": 0.0008766251182333003
+        },
+        {
+          "t": 11,
+          "reached": 12,
+          "norm": 0.000686780301065256
+        },
+        {
+          "t": 12,
+          "reached": 12,
+          "norm": 0.0002744930052410002
+        }
+      ],
+      "maxMixMeanResidual": 5.773159728050814e-15
+    },
+    "undulating": {
+      "cases": 144,
+      "meanReached": 24,
+      "allReachedWithin3": 144,
+      "meanFinalDifference": 0.00020008777104625885,
+      "trace": [
+        {
+          "t": 1,
+          "reached": 5,
+          "norm": 0.4231678012990522
+        },
+        {
+          "t": 2,
+          "reached": 15,
+          "norm": 0.11569596517254367
+        },
+        {
+          "t": 3,
+          "reached": 24,
+          "norm": 0.07503748862276664
+        },
+        {
+          "t": 4,
+          "reached": 24,
+          "norm": 0.026534790354357116
+        },
+        {
+          "t": 5,
+          "reached": 24,
+          "norm": 0.019557806809271813
+        },
+        {
+          "t": 6,
+          "reached": 24,
+          "norm": 0.007326448771163204
+        },
+        {
+          "t": 7,
+          "reached": 24,
+          "norm": 0.005595788907926492
+        },
+        {
+          "t": 8,
+          "reached": 24,
+          "norm": 0.0021566900230267157
+        },
+        {
+          "t": 9,
+          "reached": 24,
+          "norm": 0.0016679966360661376
+        },
+        {
+          "t": 10,
+          "reached": 24,
+          "norm": 0.0006532370738851016
+        },
+        {
+          "t": 11,
+          "reached": 24,
+          "norm": 0.0005062706997428734
+        },
+        {
+          "t": 12,
+          "reached": 24,
+          "norm": 0.00020008777104993971
+        }
+      ],
+      "maxMixMeanResidual": 1.3766765505351941e-14
+    }
+  },
+  "scope": "synthetic continuous lane states on direct port of MOSAIC phase topology; no adaptive junctions, ecology feedback, neural or consciousness claim"
+}
