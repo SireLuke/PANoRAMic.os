@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "id": "ARCHIVE-002",
+      "pr": 322,
+      "depends": [],
+      "evidence": "archive recovery",
+      "audit": "not recorded",
+      "next": "Preserve historical negatives"
+    },
+    {
+      "id": "EGO-001",
+      "pr": 323,
+      "depends": [
+        "ARCHIVE-002"
+      ],
+      "evidence": "proposal / analytic baseline",
+      "audit": "pending",
+      "next": "Verify exact maps"
+    },
+    {
+      "id": "EGO-001A",
+      "pr": 324,
+      "depends": [
+        "EGO-001"
+      ],
+      "evidence": "author-side exact checks; strict contraction",
+      "audit": "pending",
+      "next": "Independent operator reproduction"
+    },
+    {
+      "id": "EGO-001B",
+      "pr": 325,
+      "depends": [
+        "EGO-001"
+      ],
+      "evidence": "author-side seeded Conway and Wa-Tor",
+      "audit": "pending",
+      "next": "Correct extinction-at-initialization reporting; independent replay"
+    },
+    {
+      "id": "GRENINGER-001",
+      "pr": 326,
+      "depends": [],
+      "evidence": "author-side synthetic projection",
+      "audit": "pending",
+      "next": "Historical chart registration"
+    },
+    {
+      "id": "GRENINGER-MST-001",
+      "branch": "research/greninger-mst-001",
+      "depends": [
+        "GRENINGER-001",
+        "EGO-001A"
+      ],
+      "evidence": "author-side synthetic state reconstruction",
+      "audit": "pending",
+      "next": "Independent inverse and known-dynamics observability audit"
+    },
+    {
+      "id": "EGO-001C",
+      "depends": [
+        "EGO-001A",
+        "EGO-001B",
+        "GRENINGER-MST-001"
+      ],
+      "evidence": "proposed",
+      "audit": "not started",
+      "next": "Preregister coupled controls and perturbation measures"
+    }
+  ]
+}

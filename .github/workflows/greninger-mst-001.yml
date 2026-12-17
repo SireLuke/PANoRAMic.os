@@ -1,0 +1,24 @@
+name: Greninger MST 001
+on:
+  pull_request:
+    paths:
+      - 'experiments/greninger_mst_001/**'
+      - '.github/workflows/greninger-mst-001.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/greninger_mst_001/**'
+      - '.github/workflows/greninger-mst-001.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node experiments/greninger_mst_001/verify.cjs > /tmp/mst.json
+          node -e 'const a=require("./experiments/greninger_mst_001/results.json"),b=require("/tmp/mst.json"); for(const k of Object.keys(a)){if(typeof a[k]==="number"){if(!Number.isFinite(b[k])||Math.abs(a[k]-b[k])>1e-10)throw Error(k)}else if(JSON.stringify(a[k])!==JSON.stringify(b[k]))throw Error(k)}'
