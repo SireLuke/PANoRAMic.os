@@ -1,0 +1,29 @@
+name: PATIENCE DUAL NAHT 001
+on:
+  pull_request:
+    paths:
+      - 'experiments/patience_dual_naht_001/**'
+      - 'modules/naht/**'
+      - '.github/workflows/patience-dual-naht-001.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/patience_dual_naht_001/**'
+      - 'modules/naht/**'
+      - '.github/workflows/patience-dual-naht-001.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node experiments/patience_dual_naht_001/verify.cjs > /tmp/dual-naht.json
+          node -e 'const a=require("./experiments/patience_dual_naht_001/results.json"),b=require("/tmp/dual-naht.json");function cmp(a,b){if(typeof a==="number"){if(!Number.isFinite(b)||Math.abs(a-b)>1e-12)throw Error("number")}else if(a&&typeof a==="object"){if(Object.keys(a).join()!==Object.keys(b).join())throw Error("keys");for(const k of Object.keys(a))cmp(a[k],b[k])}else if(a!==b)throw Error("value")}cmp(a,b)'
+          node --experimental-strip-types experiments/patience_dual_naht_001/bridge.mjs
