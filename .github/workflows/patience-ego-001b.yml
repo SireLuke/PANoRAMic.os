@@ -1,0 +1,22 @@
+name: PATIENCE EGO 001B
+on:
+  pull_request:
+    paths:
+      - 'experiments/patience_ego_001b/**'
+      - '.github/workflows/patience-ego-001b.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/patience_ego_001b/**'
+      - '.github/workflows/patience-ego-001b.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/patience_ego_001b/verify.cjs > /tmp/ego-b.json && diff -u experiments/patience_ego_001b/results.json /tmp/ego-b.json
