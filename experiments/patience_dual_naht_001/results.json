@@ -1,0 +1,1571 @@
+{
+  "status": "PASS",
+  "checks": {
+    "exchange_involution": 600,
+    "label_exchange_covariance": 600,
+    "equal_map_diagonal": 600,
+    "paired_contraction": 7200,
+    "genuine_asymmetry": 1,
+    "full_average_channel_collapse": 1,
+    "exact_norm_preserved": 560,
+    "word_count": 1,
+    "noncommuting": 1,
+    "commuting_control": 1,
+    "endpoint_collision": 1,
+    "history_ids_unique": 1
+  },
+  "total": 9567,
+  "arms": [
+    {
+      "mu": 0,
+      "cases": 100,
+      "maxSwapResidual": 0,
+      "maxFixedLabelDefect": 3.9603529821773384,
+      "maxSymmetricDiagonalResidual": 0,
+      "maxObservedRatio": 0.813470841038844,
+      "meanFinalDifference": 0.0013785191678177566
+    },
+    {
+      "mu": 0.125,
+      "cases": 100,
+      "maxSwapResidual": 0,
+      "maxFixedLabelDefect": 2.9702647366330037,
+      "maxSymmetricDiagonalResidual": 0,
+      "maxObservedRatio": 0.7251321405636754,
+      "meanFinalDifference": 0.0013892689055280938
+    },
+    {
+      "mu": 0.25,
+      "cases": 100,
+      "maxSwapResidual": 0,
+      "maxFixedLabelDefect": 1.9842872387188584,
+      "maxSymmetricDiagonalResidual": 0,
+      "maxObservedRatio": 0.67226944705497,
+      "meanFinalDifference": 0.0015601853279688478
+    },
+    {
+      "mu": 0.5,
+      "cases": 100,
+      "maxSwapResidual": 0,
+      "maxFixedLabelDefect": 0.9995427155584425,
+      "maxSymmetricDiagonalResidual": 0,
+      "maxObservedRatio": 0.6350282229307775,
+      "meanFinalDifference": 0.0022769987057553293
+    },
+    {
+      "mu": 0.75,
+      "cases": 100,
+      "maxSwapResidual": 0,
+      "maxFixedLabelDefect": 1.9842872387188584,
+      "maxSymmetricDiagonalResidual": 0,
+      "maxObservedRatio": 0.6940540623699596,
+      "meanFinalDifference": 0.005354496731739643
+    },
+    {
+      "mu": 1,
+      "cases": 100,
+      "maxSwapResidual": 0,
+      "maxFixedLabelDefect": 3.9603529821773384,
+      "maxSymmetricDiagonalResidual": 0,
+      "maxObservedRatio": 0.8134708410388011,
+      "meanFinalDifference": 0.04121401494274918
+    }
+  ],
+  "path": {
+    "words": 70,
+    "distinctEndpointOperators": 12,
+    "distinctSingleProbeEndpoints": 6,
+    "distinctCommutingEndpointOperators": 1,
+    "distinctRecordedStepIdHistories": 70,
+    "distinctSingleProbeStateHistories": 70,
+    "operatorClassSizes": [
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      6,
+      6,
+      6,
+      9,
+      9,
+      12
+    ],
+    "wordsList": [
+      "AAAABBBB",
+      "AAABABBB",
+      "AAABBABB",
+      "AAABBBAB",
+      "AAABBBBA",
+      "AABAABBB",
+      "AABABABB",
+      "AABABBAB",
+      "AABABBBA",
+      "AABBAABB",
+      "AABBABAB",
+      "AABBABBA",
+      "AABBBAAB",
+      "AABBBABA",
+      "AABBBBAA",
+      "ABAAABBB",
+      "ABAABABB",
+      "ABAABBAB",
+      "ABAABBBA",
+      "ABABAABB",
+      "ABABABAB",
+      "ABABABBA",
+      "ABABBAAB",
+      "ABABBABA",
+      "ABABBBAA",
+      "ABBAAABB",
+      "ABBAABAB",
+      "ABBAABBA",
+      "ABBABAAB",
+      "ABBABABA",
+      "ABBABBAA",
+      "ABBBAAAB",
+      "ABBBAABA",
+      "ABBBABAA",
+      "ABBBBAAA",
+      "BAAAABBB",
+      "BAAABABB",
+      "BAAABBAB",
+      "BAAABBBA",
+      "BAABAABB",
+      "BAABABAB",
+      "BAABABBA",
+      "BAABBAAB",
+      "BAABBABA",
+      "BAABBBAA",
+      "BABAAABB",
+      "BABAABAB",
+      "BABAABBA",
+      "BABABAAB",
+      "BABABABA",
+      "BABABBAA",
+      "BABBAAAB",
+      "BABBAABA",
+      "BABBABAA",
+      "BABBBAAA",
+      "BBAAAABB",
+      "BBAAABAB",
+      "BBAAABBA",
+      "BBAABAAB",
+      "BBAABABA",
+      "BBAABBAA",
+      "BBABAAAB",
+      "BBABAABA",
+      "BBABABAA",
+      "BBABBAAA",
+      "BBBAAAAB",
+      "BBBAAABA",
+      "BBBAABAA",
+      "BBBABAAA",
+      "BBBBAAAA"
+    ],
+    "exactEndpoints": [
+      {
+        "word": "AAAABBBB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "AAABABBB",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "AAABBABB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "AAABBBAB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "AAABBBBA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "AABAABBB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "AABABABB",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "AABABBAB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "AABABBBA",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "AABBAABB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "AABBABAB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "AABBABBA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "AABBBAAB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "AABBBABA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "AABBBBAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "ABAAABBB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABAABABB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "ABAABBAB",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABAABBBA",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "ABABAABB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABABABAB",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABABABBA",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABABBAAB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABABBABA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "ABABBBAA",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABBAAABB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "ABBAABAB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABBAABBA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "ABBABAAB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "ABBABABA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABBABBAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "ABBBAAAB",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABBBAABA",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "ABBBABAA",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "ABBBBAAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BAAAABBB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BAAABABB",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BAAABBAB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BAAABBBA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BAABAABB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BAABABAB",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BAABABBA",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BAABBAAB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BAABBABA",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BAABBBAA",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BABAAABB",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BABAABAB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BABAABBA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BABABAAB",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BABABABA",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BABABBAA",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BABBAAAB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BABBAABA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BABBABAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BABBBAAA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBAAAABB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BBAAABAB",
+        "images": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBAAABBA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BBAABAAB",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BBAABABA",
+        "images": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBAABBAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BBABAAAB",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBABAABA",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BBABABAA",
+        "images": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBABBAAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BBBAAAAB",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "word": "BBBAAABA",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBBAABAA",
+        "images": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "word": "BBBABAAA",
+        "images": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "word": "BBBBAAAA",
+        "images": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "scope": "paired affine states and exact 3-channel quarter-turn controls; no autonomous memory or consciousness"
+}

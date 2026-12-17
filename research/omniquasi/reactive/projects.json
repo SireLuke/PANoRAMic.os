@@ -68,6 +68,37 @@
       "evidence": "proposed",
       "audit": "not started",
       "next": "Preregister coupled controls and perturbation measures"
+    },
+    {
+      "id": "PATIENCE-MOSAIC-001",
+      "pr": 328,
+      "depends": [
+        "EGO-001A",
+        "GRENINGER-MST-001"
+      ],
+      "evidence": "author-side woven transport and tomography",
+      "audit": "pending",
+      "next": "Verify topology parity and perturbation retention"
+    },
+    {
+      "id": "PATIENCE-DUAL-001",
+      "branch": "research/patience-dual-naht-001",
+      "depends": [
+        "EGO-001A",
+        "PATIENCE-MOSAIC-001"
+      ],
+      "evidence": "author-side paired affine state / ordered path controls",
+      "audit": "pending",
+      "next": "Replay actual NAHT adapter; independent audit; then coupled weave"
+    },
+    {
+      "id": "PATIENCE-RGGE-001",
+      "depends": [
+        "PATIENCE-DUAL-001"
+      ],
+      "evidence": "proposed",
+      "audit": "not started",
+      "next": "Declare three scales and preregister STRATA controls"
     }
   ]
 }
