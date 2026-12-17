@@ -1,0 +1,24 @@
+name: PATIENCE MOSAIC 001
+on:
+  pull_request:
+    paths:
+      - 'experiments/patience_mosaic_001/**'
+      - '.github/workflows/patience-mosaic-001.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/patience_mosaic_001/**'
+      - '.github/workflows/patience-mosaic-001.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node experiments/patience_mosaic_001/verify.cjs > /tmp/mosaic.json
+          node -e 'const a=require("./experiments/patience_mosaic_001/results.json"),b=require("/tmp/mosaic.json");function compare(a,b){if(typeof a==="number"){if(!Number.isFinite(b)||Math.abs(a-b)>1e-12)throw Error("number")}else if(a&&typeof a==="object"){if(Object.keys(a).join()!==Object.keys(b).join())throw Error("keys");for(const k of Object.keys(a))compare(a[k],b[k])}else if(a!==b)throw Error("value")}compare(a,b);'
