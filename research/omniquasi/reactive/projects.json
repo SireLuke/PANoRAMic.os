@@ -99,6 +99,21 @@
       "evidence": "proposed",
       "audit": "not started",
       "next": "Declare three scales and preregister STRATA controls"
+    },
+    {
+      "id": "SAPADAL-001",
+      "branch": "research/sapadal-001-relational-witness",
+      "depends": [],
+      "evidence": "author-side exact finite relational observation and erasure controls",
+      "audit": "pending",
+      "next": "Independent replay; noisy and partial history controls; separate metaphysical claim"
+    },
+    {
+      "id": "INTELLECTUAL-DYNAMICS-001",
+      "depends": [],
+      "evidence": "proposed conceptual waveform analogy only",
+      "audit": "not started",
+      "next": "Define comparable within-domain historical proxies and preregister alternative models; no rankings"
     }
   ]
 }

@@ -1,0 +1,194 @@
+{
+  "status": "PASS",
+  "total": 12045,
+  "checks": {
+    "rank_component": 1098,
+    "record_count": 1098,
+    "uniform_fibers": 1098,
+    "repeated_no_gain": 3,
+    "collective_one_missing_bit": 3,
+    "anchor_recovers": 3,
+    "erase_one_bit": 3,
+    "retain_erased_bit": 3,
+    "global_flip_indistinguishable": 4368,
+    "anchor_separates_flip": 4368
+  },
+  "exhaustive": [
+    {
+      "n": 2,
+      "graphs": 2,
+      "componentsHistogram": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    {
+      "n": 3,
+      "graphs": 8,
+      "componentsHistogram": {
+        "1": 4,
+        "2": 3,
+        "3": 1
+      }
+    },
+    {
+      "n": 4,
+      "graphs": 64,
+      "componentsHistogram": {
+        "1": 38,
+        "2": 19,
+        "3": 6,
+        "4": 1
+      }
+    },
+    {
+      "n": 5,
+      "graphs": 1024,
+      "componentsHistogram": {
+        "1": 728,
+        "2": 230,
+        "3": 55,
+        "4": 10,
+        "5": 1
+      }
+    }
+  ],
+  "scales": [
+    {
+      "n": 4,
+      "local": {
+        "records": 4,
+        "minFiber": 4,
+        "maxFiber": 4,
+        "informationBits": 2,
+        "conditionalBits": 2
+      },
+      "repeated": {
+        "records": 4,
+        "minFiber": 4,
+        "maxFiber": 4,
+        "informationBits": 2,
+        "conditionalBits": 2
+      },
+      "collective": {
+        "records": 8,
+        "minFiber": 2,
+        "maxFiber": 2,
+        "informationBits": 3,
+        "conditionalBits": 1
+      },
+      "anchored": {
+        "records": 16,
+        "minFiber": 1,
+        "maxFiber": 1,
+        "informationBits": 4,
+        "conditionalBits": 0
+      },
+      "erased": {
+        "records": 8,
+        "minFiber": 2,
+        "maxFiber": 2,
+        "informationBits": 3,
+        "conditionalBits": 1
+      },
+      "retained": {
+        "records": 16,
+        "minFiber": 1,
+        "maxFiber": 1,
+        "informationBits": 4,
+        "conditionalBits": 0
+      }
+    },
+    {
+      "n": 8,
+      "local": {
+        "records": 16,
+        "minFiber": 16,
+        "maxFiber": 16,
+        "informationBits": 4,
+        "conditionalBits": 4
+      },
+      "repeated": {
+        "records": 16,
+        "minFiber": 16,
+        "maxFiber": 16,
+        "informationBits": 4,
+        "conditionalBits": 4
+      },
+      "collective": {
+        "records": 128,
+        "minFiber": 2,
+        "maxFiber": 2,
+        "informationBits": 7,
+        "conditionalBits": 1
+      },
+      "anchored": {
+        "records": 256,
+        "minFiber": 1,
+        "maxFiber": 1,
+        "informationBits": 8,
+        "conditionalBits": 0
+      },
+      "erased": {
+        "records": 128,
+        "minFiber": 2,
+        "maxFiber": 2,
+        "informationBits": 7,
+        "conditionalBits": 1
+      },
+      "retained": {
+        "records": 256,
+        "minFiber": 1,
+        "maxFiber": 1,
+        "informationBits": 8,
+        "conditionalBits": 0
+      }
+    },
+    {
+      "n": 12,
+      "local": {
+        "records": 64,
+        "minFiber": 64,
+        "maxFiber": 64,
+        "informationBits": 6,
+        "conditionalBits": 6
+      },
+      "repeated": {
+        "records": 64,
+        "minFiber": 64,
+        "maxFiber": 64,
+        "informationBits": 6,
+        "conditionalBits": 6
+      },
+      "collective": {
+        "records": 2048,
+        "minFiber": 2,
+        "maxFiber": 2,
+        "informationBits": 11,
+        "conditionalBits": 1
+      },
+      "anchored": {
+        "records": 4096,
+        "minFiber": 1,
+        "maxFiber": 1,
+        "informationBits": 12,
+        "conditionalBits": 0
+      },
+      "erased": {
+        "records": 2048,
+        "minFiber": 2,
+        "maxFiber": 2,
+        "informationBits": 11,
+        "conditionalBits": 1
+      },
+      "retained": {
+        "records": 4096,
+        "minFiber": 1,
+        "maxFiber": 1,
+        "informationBits": 12,
+        "conditionalBits": 0
+      }
+    }
+  ],
+  "scope": "uniform binary labels, known XOR updates, noiseless complete specified records; no consciousness or spacetime claim"
+}
