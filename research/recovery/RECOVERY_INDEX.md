@@ -11,7 +11,7 @@ Maintainer direction: recover research from prior conversations and local Codex 
 
 | Research family | What to recover | Status |
 |---|---|---|
-| Lemma Vera Phase 3A | Frozen gate, all 30 trial records, 12/30 outcome, code and version pins | Reported only; original bundle not located |
+| Lemma Vera Phase 3A | Frozen gate, all 30 trial records, 12/30 outcome, code and version pins | [G1 recount](phase3a/G1.md) · original private archive located locally. **FAIL** at 12/30 against 24/30 required. Stage B did not run. |
 | Fold F1/F2 | Original ZIPs, protocol, Python, Lean project (Fold/Gap/Nine), result tables, manifest, axiom report, Lake logs; F2 pilot separately | F1 README recovered; build of 23 theorems reported locally; actual proof bundle pending |
 | Golay | Steps 1–2, 5–11, protocols, source, data, logs and dependency pins | Steps 3–4 already filed; other steps not located in main census |
 | Vera | Phase 1, 2, 3B.1/3B.2, Seeds 0.2–0.4, Doughmaker; weights only if suitable for reviewed publication | Original bundles not located |
