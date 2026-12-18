@@ -1,0 +1,14 @@
+# SAPADAL-002 — Noisy witnesses and missing records
+
+2026-12-17. Val construction, Lucas research direction. Stacked on open SAPADAL-001 PR #330 at 70068c9035382ad7de779e6c55e24d487b3649b8; retarget to main after parent merge if needed. Standalone verifier; no change to phase 1. Philosophy remains conjectural. Binary relative labels, uniform prior, independent binary symmetric noise, no physical or consciousness claim.
+
+## Equal observation budget
+At n=4,8,12 compare n edge observations: cycle, spanning path with its first edge repeated, disjoint perfect matching repeated twice. These are equal record-count, not equal energy or hardware cost. Repeats have independent noise. Enumerate noise at p=0,1/8,1/4,1/2. A separate n+1 record anchor arm is explicitly not equal budget. Each edge reports parity of endpoint labels. Known XOR temporal updates may be subtracted; noise unaffected.
+
+Let C be the image of the binary observation matrix, rank r. Noise E has probability mass w(e)=a^wt(e)(d-a)^(m-wt(e))/d^m with p=a/d. Partition errors into cosets of C, using binary elimination. The output Y=AX+E is uniform within each coset; its coset probabilities equal those of E. Hence I(X;Y)=r+H(E+C)-m h2(p). Conditional entropy is n-I. Optimal success probability for recovering AX (the noiseless observation equivalence class) is sum over cosets of their maximum error probability. Recovering absolute X divides this by 2^(n-r). The verifier uses exact integer noise weights (all sums safe under 2^53), numerical logarithms for entropy, and separate direct enumeration of all observations and initial states at n=4. No claim that MAP is implemented as a distributed decoder.
+
+## Erasure and unknown updates
+For each arm delete each one record in turn, noiselessly. A cycle survives any one deletion at full relative rank, while the repeated-path control survives only deletion of either duplicate. Repeated matching retains its smaller rank. This is record loss, not proof that underlying state information was physically destroyed. Known updates and unknown global flips both preserve relative information; an independent uniform vertex XOR update at time 1 makes the complementary matching record uniform conditional on initial state. This follows from the equal-size fibers of the second matching and is checked by exhaustive mask enumeration. No noisy unknown-update cross-product tested.
+
+## Receipts
+4940 author-side checks. Three sizes, four noise levels, three matched-budget arms, extra anchor, direct small-channel enumeration, single-record deletion and unknown update controls. No stochastic sampling. Numerical entropy is not exact symbolic entropy. Run node experiments/sapadal_002/verify.cjs. CI replay uses numeric tolerance for cross-runtime log2. No independent audit yet. No integration into PATIENCE/MST or NAHT. Next: matched archival storage, correlated noise and decentralized communication/access constraints. Preserve negative results.

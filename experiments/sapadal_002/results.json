@@ -1,0 +1,573 @@
+{
+  "status": "PASS",
+  "total": 4940,
+  "checks": {
+    "noise_mass": 111,
+    "coset_count": 111,
+    "information_bounds": 111,
+    "map_bounds": 111,
+    "noiseless": 81,
+    "direct_MAP": 13,
+    "direct_entropy": 13,
+    "fair_noise": 9,
+    "cycle_single_erasure": 3,
+    "path_repeat_single_erasure": 3,
+    "repeat_match_single_erasure": 3,
+    "uniform_unknown_offsets": 3,
+    "unknown_global_flip_cancels": 4368
+  },
+  "scales": [
+    {
+      "n": 4,
+      "noise": [
+        {
+          "p": 0,
+          "cycle": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 3,
+            "conditionalBits": 1,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.5,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          },
+          "pathRepeat": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 3,
+            "conditionalBits": 1,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.5,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          },
+          "matchRepeat": {
+            "rank": 2,
+            "records": 4,
+            "informationBits": 2,
+            "conditionalBits": 2,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.25,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          }
+        },
+        {
+          "p": 0.125,
+          "cycle": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 1.7522700478482087,
+            "conditionalBits": 2.2477299521517913,
+            "quotientMAP": 0.669921875,
+            "absoluteMAP": 0.3349609375,
+            "exactQuotientNumerator": 2744,
+            "exactQuotientDenominator": 4096
+          },
+          "pathRepeat": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 1.5836206897400098,
+            "conditionalBits": 2.41637931025999,
+            "quotientMAP": 0.669921875,
+            "absoluteMAP": 0.3349609375,
+            "exactQuotientNumerator": 2744,
+            "exactQuotientDenominator": 4096
+          },
+          "matchRepeat": {
+            "rank": 2,
+            "records": 4,
+            "informationBits": 1.3414991522784052,
+            "conditionalBits": 2.658500847721595,
+            "quotientMAP": 0.765625,
+            "absoluteMAP": 0.19140625,
+            "exactQuotientNumerator": 3136,
+            "exactQuotientDenominator": 4096
+          }
+        },
+        {
+          "p": 0.25,
+          "cycle": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 0.7520679010577331,
+            "conditionalBits": 3.247932098942267,
+            "quotientMAP": 0.421875,
+            "absoluteMAP": 0.2109375,
+            "exactQuotientNumerator": 108,
+            "exactQuotientDenominator": 256
+          },
+          "pathRepeat": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 0.7093215050884338,
+            "conditionalBits": 3.290678494911566,
+            "quotientMAP": 0.421875,
+            "absoluteMAP": 0.2109375,
+            "exactQuotientNumerator": 108,
+            "exactQuotientDenominator": 256
+          },
+          "matchRepeat": {
+            "rank": 2,
+            "records": 4,
+            "informationBits": 0.6637555080133986,
+            "conditionalBits": 3.3362444919866014,
+            "quotientMAP": 0.5625,
+            "absoluteMAP": 0.140625,
+            "exactQuotientNumerator": 144,
+            "exactQuotientDenominator": 256
+          }
+        },
+        {
+          "p": 0.5,
+          "cycle": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 0,
+            "conditionalBits": 4,
+            "quotientMAP": 0.125,
+            "absoluteMAP": 0.0625,
+            "exactQuotientNumerator": 2,
+            "exactQuotientDenominator": 16
+          },
+          "pathRepeat": {
+            "rank": 3,
+            "records": 4,
+            "informationBits": 0,
+            "conditionalBits": 4,
+            "quotientMAP": 0.125,
+            "absoluteMAP": 0.0625,
+            "exactQuotientNumerator": 2,
+            "exactQuotientDenominator": 16
+          },
+          "matchRepeat": {
+            "rank": 2,
+            "records": 4,
+            "informationBits": 0,
+            "conditionalBits": 4,
+            "quotientMAP": 0.25,
+            "absoluteMAP": 0.0625,
+            "exactQuotientNumerator": 4,
+            "exactQuotientDenominator": 16
+          }
+        }
+      ],
+      "missing": {
+        "cycle": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "pathRepeat": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "matchRepeat": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "unknownUpdate": {
+        "knownMaskBits": 3,
+        "unknownGlobalFlipBits": 3,
+        "unknownUniformVertexMaskBits": 2
+      },
+      "anchored": {
+        "rank": 4,
+        "records": 5,
+        "informationBits": 2.208705604648612,
+        "conditionalBits": 1.7912943953513878,
+        "quotientMAP": 0.586181640625,
+        "absoluteMAP": 0.586181640625,
+        "exactQuotientNumerator": 19208,
+        "exactQuotientDenominator": 32768
+      }
+    },
+    {
+      "n": 8,
+      "noise": [
+        {
+          "p": 0,
+          "cycle": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 7,
+            "conditionalBits": 1,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.5,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          },
+          "pathRepeat": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 7,
+            "conditionalBits": 1,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.5,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          },
+          "matchRepeat": {
+            "rank": 4,
+            "records": 8,
+            "informationBits": 4,
+            "conditionalBits": 4,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.0625,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          }
+        },
+        {
+          "p": 0.125,
+          "cycle": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 3.6442425542755315,
+            "conditionalBits": 4.3557574457244685,
+            "quotientMAP": 0.39269590377807617,
+            "absoluteMAP": 0.19634795188903809,
+            "exactQuotientNumerator": 6588344,
+            "exactQuotientDenominator": 16777216
+          },
+          "pathRepeat": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 3.4093629169416237,
+            "conditionalBits": 4.590637083058376,
+            "quotientMAP": 0.39269590377807617,
+            "absoluteMAP": 0.19634795188903809,
+            "exactQuotientNumerator": 6588344,
+            "exactQuotientDenominator": 16777216
+          },
+          "matchRepeat": {
+            "rank": 4,
+            "records": 8,
+            "informationBits": 2.6829983045568104,
+            "conditionalBits": 5.31700169544319,
+            "quotientMAP": 0.586181640625,
+            "absoluteMAP": 0.0366363525390625,
+            "exactQuotientNumerator": 9834496,
+            "exactQuotientDenominator": 16777216
+          }
+        },
+        {
+          "p": 0.25,
+          "cycle": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 1.5097639974092898,
+            "conditionalBits": 6.49023600259071,
+            "quotientMAP": 0.13348388671875,
+            "absoluteMAP": 0.066741943359375,
+            "exactQuotientNumerator": 8748,
+            "exactQuotientDenominator": 65536
+          },
+          "pathRepeat": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 1.4642090072519025,
+            "conditionalBits": 6.5357909927480975,
+            "quotientMAP": 0.13348388671875,
+            "absoluteMAP": 0.066741943359375,
+            "exactQuotientNumerator": 8748,
+            "exactQuotientDenominator": 65536
+          },
+          "matchRepeat": {
+            "rank": 4,
+            "records": 8,
+            "informationBits": 1.327511016026798,
+            "conditionalBits": 6.672488983973202,
+            "quotientMAP": 0.31640625,
+            "absoluteMAP": 0.019775390625,
+            "exactQuotientNumerator": 20736,
+            "exactQuotientDenominator": 65536
+          }
+        },
+        {
+          "p": 0.5,
+          "cycle": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 0,
+            "conditionalBits": 8,
+            "quotientMAP": 0.0078125,
+            "absoluteMAP": 0.00390625,
+            "exactQuotientNumerator": 2,
+            "exactQuotientDenominator": 256
+          },
+          "pathRepeat": {
+            "rank": 7,
+            "records": 8,
+            "informationBits": 0,
+            "conditionalBits": 8,
+            "quotientMAP": 0.0078125,
+            "absoluteMAP": 0.00390625,
+            "exactQuotientNumerator": 2,
+            "exactQuotientDenominator": 256
+          },
+          "matchRepeat": {
+            "rank": 4,
+            "records": 8,
+            "informationBits": 0,
+            "conditionalBits": 8,
+            "quotientMAP": 0.0625,
+            "absoluteMAP": 0.00390625,
+            "exactQuotientNumerator": 16,
+            "exactQuotientDenominator": 256
+          }
+        }
+      ],
+      "missing": {
+        "cycle": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "pathRepeat": [
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7
+        ],
+        "matchRepeat": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "unknownUpdate": {
+        "knownMaskBits": 7,
+        "unknownGlobalFlipBits": 7,
+        "unknownUniformVertexMaskBits": 4
+      },
+      "anchored": {
+        "rank": 8,
+        "records": 9,
+        "informationBits": 4.100678111075935,
+        "conditionalBits": 3.8993218889240646,
+        "quotientMAP": 0.34360891580581665,
+        "absoluteMAP": 0.34360891580581665,
+        "exactQuotientNumerator": 46118408,
+        "exactQuotientDenominator": 134217728
+      }
+    },
+    {
+      "n": 12,
+      "noise": [
+        {
+          "p": 0,
+          "cycle": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 11,
+            "conditionalBits": 1,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.5,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          },
+          "pathRepeat": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 11,
+            "conditionalBits": 1,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.5,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          },
+          "matchRepeat": {
+            "rank": 6,
+            "records": 12,
+            "informationBits": 6,
+            "conditionalBits": 6,
+            "quotientMAP": 1,
+            "absoluteMAP": 0.015625,
+            "exactQuotientNumerator": 1,
+            "exactQuotientDenominator": 1
+          }
+        },
+        {
+          "p": 0.125,
+          "cycle": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 5.476502766704739,
+            "conditionalBits": 6.523497233295261,
+            "quotientMAP": 0.23019112914334983,
+            "absoluteMAP": 0.11509556457167491,
+            "exactQuotientNumerator": 15818613944,
+            "exactQuotientDenominator": 68719476736
+          },
+          "pathRepeat": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 5.235105144143239,
+            "conditionalBits": 6.764894855856761,
+            "quotientMAP": 0.23019112914334983,
+            "absoluteMAP": 0.11509556457167491,
+            "exactQuotientNumerator": 15818613944,
+            "exactQuotientDenominator": 68719476736
+          },
+          "matchRepeat": {
+            "rank": 6,
+            "records": 12,
+            "informationBits": 4.0244974568352205,
+            "conditionalBits": 7.9755025431647795,
+            "quotientMAP": 0.4487953186035156,
+            "absoluteMAP": 0.007012426853179932,
+            "exactQuotientNumerator": 30840979456,
+            "exactQuotientDenominator": 68719476736
+          }
+        },
+        {
+          "p": 0.25,
+          "cycle": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 2.2646624634947443,
+            "conditionalBits": 9.735337536505256,
+            "quotientMAP": 0.04223513603210449,
+            "absoluteMAP": 0.021117568016052246,
+            "exactQuotientNumerator": 708588,
+            "exactQuotientDenominator": 16777216
+          },
+          "pathRepeat": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 2.2190965094153707,
+            "conditionalBits": 9.78090349058463,
+            "quotientMAP": 0.04223513603210449,
+            "absoluteMAP": 0.021117568016052246,
+            "exactQuotientNumerator": 708588,
+            "exactQuotientDenominator": 16777216
+          },
+          "matchRepeat": {
+            "rank": 6,
+            "records": 12,
+            "informationBits": 1.9912665240401957,
+            "conditionalBits": 10.008733475959804,
+            "quotientMAP": 0.177978515625,
+            "absoluteMAP": 0.002780914306640625,
+            "exactQuotientNumerator": 2985984,
+            "exactQuotientDenominator": 16777216
+          }
+        },
+        {
+          "p": 0.5,
+          "cycle": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 0,
+            "conditionalBits": 12,
+            "quotientMAP": 0.00048828125,
+            "absoluteMAP": 0.000244140625,
+            "exactQuotientNumerator": 2,
+            "exactQuotientDenominator": 4096
+          },
+          "pathRepeat": {
+            "rank": 11,
+            "records": 12,
+            "informationBits": 0,
+            "conditionalBits": 12,
+            "quotientMAP": 0.00048828125,
+            "absoluteMAP": 0.000244140625,
+            "exactQuotientNumerator": 2,
+            "exactQuotientDenominator": 4096
+          },
+          "matchRepeat": {
+            "rank": 6,
+            "records": 12,
+            "informationBits": 0,
+            "conditionalBits": 12,
+            "quotientMAP": 0.015625,
+            "absoluteMAP": 0.000244140625,
+            "exactQuotientNumerator": 64,
+            "exactQuotientDenominator": 4096
+          }
+        }
+      ],
+      "missing": {
+        "cycle": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "pathRepeat": [
+          11,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11
+        ],
+        "matchRepeat": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "unknownUpdate": {
+        "knownMaskBits": 11,
+        "unknownGlobalFlipBits": 11,
+        "unknownUniformVertexMaskBits": 6
+      },
+      "anchored": {
+        "rank": 12,
+        "records": 13,
+        "informationBits": 5.932938323505142,
+        "conditionalBits": 6.067061676494858,
+        "quotientMAP": 0.2014172380004311,
+        "absoluteMAP": 0.2014172380004311,
+        "exactQuotientNumerator": 110730297608,
+        "exactQuotientDenominator": 549755813888
+      }
+    }
+  ]
+}
