@@ -1,0 +1,28 @@
+name: SAPADAL 003
+on:
+  pull_request:
+    paths:
+      - 'experiments/sapadal_003/**'
+      - 'experiments/sapadal_002/**'
+      - '.github/workflows/sapadal-003.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/sapadal_003/**'
+      - 'experiments/sapadal_002/**'
+      - '.github/workflows/sapadal-003.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node experiments/sapadal_003/verify.cjs > /tmp/sapadal3.json
+          node -e 'const a=require("./experiments/sapadal_003/results.json"),b=require("/tmp/sapadal3.json");function cmp(a,b){if(typeof a==="number"){if(!Number.isFinite(b)||Math.abs(a-b)>1e-10)throw Error("number")}else if(a&&typeof a==="object"){if(Object.keys(a).join()!==Object.keys(b).join())throw Error("keys");for(const k of Object.keys(a))cmp(a[k],b[k])}else if(a!==b)throw Error("value")}cmp(a,b)'

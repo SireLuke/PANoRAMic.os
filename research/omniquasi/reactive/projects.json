@@ -114,6 +114,26 @@
       "evidence": "proposed conceptual waveform analogy only",
       "audit": "not started",
       "next": "Define comparable within-domain historical proxies and preregister alternative models; no rankings"
+    },
+    {
+      "id": "SAPADAL-002",
+      "branch": "research/sapadal-002-noisy-witness",
+      "depends": [
+        "SAPADAL-001"
+      ],
+      "evidence": "author-side exact finite noisy channel and record loss controls",
+      "audit": "pending",
+      "next": "Verify main delivery via SAPADAL-003 carry-forward; independent replay"
+    },
+    {
+      "id": "SAPADAL-003",
+      "branch": "research/sapadal-003-distributed-access",
+      "depends": [
+        "SAPADAL-002"
+      ],
+      "evidence": "author-side finite archival loss, access and correlated noise controls",
+      "audit": "pending",
+      "next": "Independent replay; bounded receiving storage and packet provenance"
     }
   ]
 }
