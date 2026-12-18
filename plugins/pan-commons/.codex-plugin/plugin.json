@@ -1,0 +1,21 @@
+{
+  "name": "pan-commons",
+  "version": "0.1.0",
+  "description": "Plan and evaluate reproducible research, preserve operational state and dissent, and produce portable bench handoffs. Skills-only; no autonomous execution or live model access.",
+  "author": {
+    "name": "PAN Commons"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PAN Commons Research",
+    "shortDescription": "Research planning, evaluation and handoff",
+    "longDescription": "Plan and evaluate reproducible research, preserve operational state and dissent, and produce portable bench handoffs. Skills-only; no autonomous execution or live model access.",
+    "developerName": "PAN Commons",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Plan a bounded research gate with controls.",
+      "Design a matched-budget model benchmark.",
+      "Check a research state and prepare a bench handoff."
+    ]
+  }
+}

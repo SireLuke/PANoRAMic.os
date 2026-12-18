@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pan-commons",
+  "version": "0.1.0",
+  "description": "Plan and evaluate reproducible research, preserve operational state and dissent, and produce portable bench handoffs. Skills-only; no autonomous execution or live model access.",
+  "author": {
+    "name": "PAN Commons"
+  },
+  "repository": "https://github.com/SireLuke/PANoRAMic.os"
+}
