@@ -1,0 +1,784 @@
+{
+  "status": "PASS",
+  "total": 13347,
+  "checks": {
+    "loss_rank": 13104,
+    "global_archive": 48,
+    "rank_uniform": 48,
+    "round_formula": 48,
+    "cycle_image": 3,
+    "noise_mass": 9,
+    "same_marginal": 72,
+    "information_bound": 9,
+    "direct_MAP": 3,
+    "direct_entropy": 3
+  },
+  "scales": [
+    {
+      "n": 4,
+      "archive": {
+        "cycle": {
+          "rank": 3,
+          "byLoss": {
+            "0": {
+              "3": 1
+            },
+            "1": {
+              "3": 4
+            },
+            "2": {
+              "2": 6
+            },
+            "3": {
+              "1": 4
+            },
+            "4": {
+              "0": 1
+            }
+          }
+        },
+        "pathRepeat": {
+          "rank": 3,
+          "byLoss": {
+            "0": {
+              "3": 1
+            },
+            "1": {
+              "2": 2,
+              "3": 2
+            },
+            "2": {
+              "1": 1,
+              "2": 5
+            },
+            "3": {
+              "1": 4
+            },
+            "4": {
+              "0": 1
+            }
+          }
+        },
+        "matchRepeat": {
+          "rank": 2,
+          "byLoss": {
+            "0": {
+              "2": 1
+            },
+            "1": {
+              "2": 4
+            },
+            "2": {
+              "1": 2,
+              "2": 4
+            },
+            "3": {
+              "1": 4
+            },
+            "4": {
+              "0": 1
+            }
+          }
+        }
+      },
+      "communication": {
+        "ring": [
+          {
+            "round": 0,
+            "transmittedPayloadBits": 0,
+            "perNodeRank": 1,
+            "globalRank": 3,
+            "perNodeStoredRecords": 1
+          },
+          {
+            "round": 1,
+            "transmittedPayloadBits": 4,
+            "perNodeRank": 2,
+            "globalRank": 3,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 2,
+            "transmittedPayloadBits": 8,
+            "perNodeRank": 3,
+            "globalRank": 3,
+            "perNodeStoredRecords": 3
+          },
+          {
+            "round": 3,
+            "transmittedPayloadBits": 12,
+            "perNodeRank": 3,
+            "globalRank": 3,
+            "perNodeStoredRecords": 4
+          }
+        ],
+        "pairs": [
+          {
+            "round": 0,
+            "transmittedPayloadBits": 0,
+            "perNodeRank": 1,
+            "globalRank": 3,
+            "perNodeStoredRecords": 1
+          },
+          {
+            "round": 1,
+            "transmittedPayloadBits": 4,
+            "perNodeRank": 2,
+            "globalRank": 3,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 2,
+            "transmittedPayloadBits": 8,
+            "perNodeRank": 2,
+            "globalRank": 3,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 3,
+            "transmittedPayloadBits": 12,
+            "perNodeRank": 2,
+            "globalRank": 3,
+            "perNodeStoredRecords": 2
+          }
+        ]
+      },
+      "correlated": {
+        "independent": {
+          "informationBits": 1.7522700478482092,
+          "relativeMAP": 0.669921875,
+          "absoluteMAP": 0.3349609375,
+          "undetectableNonzeroErrorProbability": 0.072021484375,
+          "noiseEntropy": 2.174257772798385
+        },
+        "commonFlip": {
+          "informationBits": 2.4564355568004035,
+          "relativeMAP": 0.875,
+          "absoluteMAP": 0.4375,
+          "undetectableNonzeroErrorProbability": 0.125,
+          "noiseEntropy": 0.5435644431995964
+        },
+        "singleVertexBurst": {
+          "informationBits": 1.688721875540867,
+          "relativeMAP": 0.75,
+          "absoluteMAP": 0.375,
+          "undetectableNonzeroErrorProbability": 0.25,
+          "noiseEntropy": 1.311278124459133
+        }
+      }
+    },
+    {
+      "n": 8,
+      "archive": {
+        "cycle": {
+          "rank": 7,
+          "byLoss": {
+            "0": {
+              "7": 1
+            },
+            "1": {
+              "7": 8
+            },
+            "2": {
+              "6": 28
+            },
+            "3": {
+              "5": 56
+            },
+            "4": {
+              "4": 70
+            },
+            "5": {
+              "3": 56
+            },
+            "6": {
+              "2": 28
+            },
+            "7": {
+              "1": 8
+            },
+            "8": {
+              "0": 1
+            }
+          }
+        },
+        "pathRepeat": {
+          "rank": 7,
+          "byLoss": {
+            "0": {
+              "7": 1
+            },
+            "1": {
+              "6": 6,
+              "7": 2
+            },
+            "2": {
+              "5": 15,
+              "6": 13
+            },
+            "3": {
+              "4": 20,
+              "5": 36
+            },
+            "4": {
+              "3": 15,
+              "4": 55
+            },
+            "5": {
+              "2": 6,
+              "3": 50
+            },
+            "6": {
+              "1": 1,
+              "2": 27
+            },
+            "7": {
+              "1": 8
+            },
+            "8": {
+              "0": 1
+            }
+          }
+        },
+        "matchRepeat": {
+          "rank": 4,
+          "byLoss": {
+            "0": {
+              "4": 1
+            },
+            "1": {
+              "4": 8
+            },
+            "2": {
+              "3": 4,
+              "4": 24
+            },
+            "3": {
+              "3": 24,
+              "4": 32
+            },
+            "4": {
+              "2": 6,
+              "3": 48,
+              "4": 16
+            },
+            "5": {
+              "2": 24,
+              "3": 32
+            },
+            "6": {
+              "1": 4,
+              "2": 24
+            },
+            "7": {
+              "1": 8
+            },
+            "8": {
+              "0": 1
+            }
+          }
+        }
+      },
+      "communication": {
+        "ring": [
+          {
+            "round": 0,
+            "transmittedPayloadBits": 0,
+            "perNodeRank": 1,
+            "globalRank": 7,
+            "perNodeStoredRecords": 1
+          },
+          {
+            "round": 1,
+            "transmittedPayloadBits": 8,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 2,
+            "transmittedPayloadBits": 16,
+            "perNodeRank": 3,
+            "globalRank": 7,
+            "perNodeStoredRecords": 3
+          },
+          {
+            "round": 3,
+            "transmittedPayloadBits": 24,
+            "perNodeRank": 4,
+            "globalRank": 7,
+            "perNodeStoredRecords": 4
+          },
+          {
+            "round": 4,
+            "transmittedPayloadBits": 32,
+            "perNodeRank": 5,
+            "globalRank": 7,
+            "perNodeStoredRecords": 5
+          },
+          {
+            "round": 5,
+            "transmittedPayloadBits": 40,
+            "perNodeRank": 6,
+            "globalRank": 7,
+            "perNodeStoredRecords": 6
+          },
+          {
+            "round": 6,
+            "transmittedPayloadBits": 48,
+            "perNodeRank": 7,
+            "globalRank": 7,
+            "perNodeStoredRecords": 7
+          },
+          {
+            "round": 7,
+            "transmittedPayloadBits": 56,
+            "perNodeRank": 7,
+            "globalRank": 7,
+            "perNodeStoredRecords": 8
+          }
+        ],
+        "pairs": [
+          {
+            "round": 0,
+            "transmittedPayloadBits": 0,
+            "perNodeRank": 1,
+            "globalRank": 7,
+            "perNodeStoredRecords": 1
+          },
+          {
+            "round": 1,
+            "transmittedPayloadBits": 8,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 2,
+            "transmittedPayloadBits": 16,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 3,
+            "transmittedPayloadBits": 24,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 4,
+            "transmittedPayloadBits": 32,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 5,
+            "transmittedPayloadBits": 40,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 6,
+            "transmittedPayloadBits": 48,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 7,
+            "transmittedPayloadBits": 56,
+            "perNodeRank": 2,
+            "globalRank": 7,
+            "perNodeStoredRecords": 2
+          }
+        ]
+      },
+      "correlated": {
+        "independent": {
+          "informationBits": 3.6442425542755155,
+          "relativeMAP": 0.39269590377807617,
+          "absoluteMAP": 0.19634795188903809,
+          "undetectableNonzeroErrorProbability": 0.2064475417137146,
+          "noiseEntropy": 4.348515545596787
+        },
+        "commonFlip": {
+          "informationBits": 6.456435556800404,
+          "relativeMAP": 0.875,
+          "absoluteMAP": 0.4375,
+          "undetectableNonzeroErrorProbability": 0.125,
+          "noiseEntropy": 0.5435644431995964
+        },
+        "singleVertexBurst": {
+          "informationBits": 4.5,
+          "relativeMAP": 0.5,
+          "absoluteMAP": 0.25,
+          "undetectableNonzeroErrorProbability": 0.5,
+          "noiseEntropy": 2.5
+        }
+      }
+    },
+    {
+      "n": 12,
+      "archive": {
+        "cycle": {
+          "rank": 11,
+          "byLoss": {
+            "0": {
+              "11": 1
+            },
+            "1": {
+              "11": 12
+            },
+            "2": {
+              "10": 66
+            },
+            "3": {
+              "9": 220
+            },
+            "4": {
+              "8": 495
+            },
+            "5": {
+              "7": 792
+            },
+            "6": {
+              "6": 924
+            },
+            "7": {
+              "5": 792
+            },
+            "8": {
+              "4": 495
+            },
+            "9": {
+              "3": 220
+            },
+            "10": {
+              "2": 66
+            },
+            "11": {
+              "1": 12
+            },
+            "12": {
+              "0": 1
+            }
+          }
+        },
+        "pathRepeat": {
+          "rank": 11,
+          "byLoss": {
+            "0": {
+              "11": 1
+            },
+            "1": {
+              "10": 10,
+              "11": 2
+            },
+            "2": {
+              "9": 45,
+              "10": 21
+            },
+            "3": {
+              "8": 120,
+              "9": 100
+            },
+            "4": {
+              "7": 210,
+              "8": 285
+            },
+            "5": {
+              "6": 252,
+              "7": 540
+            },
+            "6": {
+              "5": 210,
+              "6": 714
+            },
+            "7": {
+              "4": 120,
+              "5": 672
+            },
+            "8": {
+              "3": 45,
+              "4": 450
+            },
+            "9": {
+              "2": 10,
+              "3": 210
+            },
+            "10": {
+              "1": 1,
+              "2": 65
+            },
+            "11": {
+              "1": 12
+            },
+            "12": {
+              "0": 1
+            }
+          }
+        },
+        "matchRepeat": {
+          "rank": 6,
+          "byLoss": {
+            "0": {
+              "6": 1
+            },
+            "1": {
+              "6": 12
+            },
+            "2": {
+              "5": 6,
+              "6": 60
+            },
+            "3": {
+              "5": 60,
+              "6": 160
+            },
+            "4": {
+              "4": 15,
+              "5": 240,
+              "6": 240
+            },
+            "5": {
+              "4": 120,
+              "5": 480,
+              "6": 192
+            },
+            "6": {
+              "3": 20,
+              "4": 360,
+              "5": 480,
+              "6": 64
+            },
+            "7": {
+              "3": 120,
+              "4": 480,
+              "5": 192
+            },
+            "8": {
+              "2": 15,
+              "3": 240,
+              "4": 240
+            },
+            "9": {
+              "2": 60,
+              "3": 160
+            },
+            "10": {
+              "1": 6,
+              "2": 60
+            },
+            "11": {
+              "1": 12
+            },
+            "12": {
+              "0": 1
+            }
+          }
+        }
+      },
+      "communication": {
+        "ring": [
+          {
+            "round": 0,
+            "transmittedPayloadBits": 0,
+            "perNodeRank": 1,
+            "globalRank": 11,
+            "perNodeStoredRecords": 1
+          },
+          {
+            "round": 1,
+            "transmittedPayloadBits": 12,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 2,
+            "transmittedPayloadBits": 24,
+            "perNodeRank": 3,
+            "globalRank": 11,
+            "perNodeStoredRecords": 3
+          },
+          {
+            "round": 3,
+            "transmittedPayloadBits": 36,
+            "perNodeRank": 4,
+            "globalRank": 11,
+            "perNodeStoredRecords": 4
+          },
+          {
+            "round": 4,
+            "transmittedPayloadBits": 48,
+            "perNodeRank": 5,
+            "globalRank": 11,
+            "perNodeStoredRecords": 5
+          },
+          {
+            "round": 5,
+            "transmittedPayloadBits": 60,
+            "perNodeRank": 6,
+            "globalRank": 11,
+            "perNodeStoredRecords": 6
+          },
+          {
+            "round": 6,
+            "transmittedPayloadBits": 72,
+            "perNodeRank": 7,
+            "globalRank": 11,
+            "perNodeStoredRecords": 7
+          },
+          {
+            "round": 7,
+            "transmittedPayloadBits": 84,
+            "perNodeRank": 8,
+            "globalRank": 11,
+            "perNodeStoredRecords": 8
+          },
+          {
+            "round": 8,
+            "transmittedPayloadBits": 96,
+            "perNodeRank": 9,
+            "globalRank": 11,
+            "perNodeStoredRecords": 9
+          },
+          {
+            "round": 9,
+            "transmittedPayloadBits": 108,
+            "perNodeRank": 10,
+            "globalRank": 11,
+            "perNodeStoredRecords": 10
+          },
+          {
+            "round": 10,
+            "transmittedPayloadBits": 120,
+            "perNodeRank": 11,
+            "globalRank": 11,
+            "perNodeStoredRecords": 11
+          },
+          {
+            "round": 11,
+            "transmittedPayloadBits": 132,
+            "perNodeRank": 11,
+            "globalRank": 11,
+            "perNodeStoredRecords": 12
+          }
+        ],
+        "pairs": [
+          {
+            "round": 0,
+            "transmittedPayloadBits": 0,
+            "perNodeRank": 1,
+            "globalRank": 11,
+            "perNodeStoredRecords": 1
+          },
+          {
+            "round": 1,
+            "transmittedPayloadBits": 12,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 2,
+            "transmittedPayloadBits": 24,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 3,
+            "transmittedPayloadBits": 36,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 4,
+            "transmittedPayloadBits": 48,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 5,
+            "transmittedPayloadBits": 60,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 6,
+            "transmittedPayloadBits": 72,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 7,
+            "transmittedPayloadBits": 84,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 8,
+            "transmittedPayloadBits": 96,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 9,
+            "transmittedPayloadBits": 108,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 10,
+            "transmittedPayloadBits": 120,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          },
+          {
+            "round": 11,
+            "transmittedPayloadBits": 132,
+            "perNodeRank": 2,
+            "globalRank": 11,
+            "perNodeStoredRecords": 2
+          }
+        ]
+      },
+      "correlated": {
+        "independent": {
+          "informationBits": 5.4765027667047965,
+          "relativeMAP": 0.23019112914334983,
+          "absoluteMAP": 0.11509556457167491,
+          "undetectableNonzeroErrorProbability": 0.3144209380116081,
+          "noiseEntropy": 6.522773318395099
+        },
+        "commonFlip": {
+          "informationBits": 10.456435556800404,
+          "relativeMAP": 0.875,
+          "absoluteMAP": 0.4375,
+          "undetectableNonzeroErrorProbability": 0.125,
+          "noiseEntropy": 0.5435644431995964
+        },
+        "singleVertexBurst": {
+          "informationBits": 7.5,
+          "relativeMAP": 0.25,
+          "absoluteMAP": 0.125,
+          "undetectableNonzeroErrorProbability": 0.75,
+          "noiseEntropy": 3.5
+        }
+      }
+    }
+  ]
+}
