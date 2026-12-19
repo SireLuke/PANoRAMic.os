@@ -1,0 +1,185 @@
+{
+  "head": "5aac3445c9c49cff6871072a7e0c693b472525c9a524579764a764cd6790a55e",
+  "micro_signature": {
+    "artifact_id": "vera-rlm-002/commons-skill-links/39c583850a3cf9367a8bfdcf924a1a316386fa886a526e401efe42035b0a8715",
+    "content_sha256": "39c583850a3cf9367a8bfdcf924a1a316386fa886a526e401efe42035b0a8715",
+    "contributors": [
+      {
+        "basis": "repository-recorded",
+        "evidence": "c6443b95f68507bfccb4ca4131b5e33c2876065a",
+        "id": "github:SireLuke",
+        "kind": "human",
+        "role": "source contributor"
+      },
+      {
+        "basis": "observed-run",
+        "evidence": "29dc892149edc71f7f448f0cf073cb9fdf7a4ac6655dd57d399cfabba3193d23",
+        "id": "phi4-mini:latest@78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+        "kind": "ai",
+        "role": "patch proposal"
+      },
+      {
+        "basis": "declared",
+        "evidence": "VERA-RLM-002",
+        "id": "Codex",
+        "kind": "ai",
+        "role": "harness construction"
+      }
+    ],
+    "dissent": [],
+    "licensing": {
+      "note": "Origin and contributor records are retained.",
+      "status": "unasserted"
+    },
+    "origin": {
+      "baseline_sha256": "5f50bd87892753f6e96734e9a3dd528450fca3128ea13b6e8af3b2fefa0b9a3d",
+      "dependencies": {
+        "ensemble-eval": "b59674111caf68ce0380142baed51dd4cfe9e02fef5d9d7979a70c5ad04fd035",
+        "evidence-visualization": "cb8c57c04d15eb3e5f5a61b211ce539e77f2697d22cc55cc8e3f21c31f014694",
+        "literature-intake": "7ce98ac28f66fb5a4127d74a4a6b146a7ecffa2c93179dafd5b8e3571cf23751",
+        "research-gate": "7c2991cc88dbe94dfebdef34855564c8c46383ed6ce414dfdb7a70180459a99e",
+        "state-handoff": "fed93d2a884a72555424620ede0df4317b8b9c8a60c7ec99c453c4a65b9d0c1e"
+      },
+      "path": "plugins/pan-commons/README.md",
+      "repository": "SireLuke/PANoRAMic.os",
+      "revision": "fa314f6334ccec600948a3d0ee4f4f6143221634"
+    },
+    "parents": [
+      "git:SireLuke/PANoRAMic.os@fa314f6334ccec600948a3d0ee4f4f6143221634:plugins/pan-commons/README.md"
+    ],
+    "revision_history": [
+      {
+        "change": "commons-five-skill-links/v1",
+        "parent": "fa314f6334ccec600948a3d0ee4f4f6143221634",
+        "revision": "proposal-1"
+      }
+    ],
+    "schema": "pan.vera/micro-signature/v1",
+    "verification": {
+      "approval": "pending_human_review",
+      "evidence": [
+        "receipt:tested",
+        "receipt:verified"
+      ],
+      "status": "checks-passed"
+    }
+  },
+  "receipts": [
+    {
+      "data": {
+        "baseline_sha256": "5f50bd87892753f6e96734e9a3dd528450fca3128ea13b6e8af3b2fefa0b9a3d",
+        "dependencies": {
+          "ensemble-eval": "b59674111caf68ce0380142baed51dd4cfe9e02fef5d9d7979a70c5ad04fd035",
+          "evidence-visualization": "cb8c57c04d15eb3e5f5a61b211ce539e77f2697d22cc55cc8e3f21c31f014694",
+          "literature-intake": "7ce98ac28f66fb5a4127d74a4a6b146a7ecffa2c93179dafd5b8e3571cf23751",
+          "research-gate": "7c2991cc88dbe94dfebdef34855564c8c46383ed6ce414dfdb7a70180459a99e",
+          "state-handoff": "fed93d2a884a72555424620ede0df4317b8b9c8a60c7ec99c453c4a65b9d0c1e"
+        },
+        "path": "plugins/pan-commons/README.md",
+        "repository": "SireLuke/PANoRAMic.os",
+        "revision": "fa314f6334ccec600948a3d0ee4f4f6143221634"
+      },
+      "event": "inspected",
+      "hash": "3129ce7191c92429c241e25123d8b3020c55975e5a1e8cc1efd506b3f8f0ff7a",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1
+    },
+    {
+      "data": {
+        "attempts": 2,
+        "checker_pin": "9d27d1d689ba11711c46082faea5f162ba7de89fff4de7e6f937286d09972a80",
+        "target": "plugins/pan-commons/README.md",
+        "task": "commons-five-skill-links/v1",
+        "test_command": [
+          "python",
+          "-I",
+          "-B",
+          "checker.py",
+          "--test"
+        ]
+      },
+      "event": "planned",
+      "hash": "8edde0256322ade26cb5c8691d05494a2b4fa8da1520e95bccb9a9bc994cca75",
+      "previous": "3129ce7191c92429c241e25123d8b3020c55975e5a1e8cc1efd506b3f8f0ff7a",
+      "seq": 2
+    },
+    {
+      "data": {
+        "attempt": 1,
+        "model": "phi4-mini:latest",
+        "model_bytes": 2491876774,
+        "model_digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+        "worker_contract_pin": "29dc892149edc71f7f448f0cf073cb9fdf7a4ac6655dd57d399cfabba3193d23"
+      },
+      "event": "worker_started",
+      "hash": "83da052def429840a4e8adea94db4c317f66f09286f180ebfb7d29a45f00437d",
+      "previous": "8edde0256322ade26cb5c8691d05494a2b4fa8da1520e95bccb9a9bc994cca75",
+      "seq": 3
+    },
+    {
+      "data": {
+        "measurements": {
+          "elapsed_ms": 13250,
+          "output_tokens": 99,
+          "prompt_tokens": 139
+        },
+        "patch": "--- a/plugins/pan-commons/README.md\n+++ b/plugins/pan-commons/README.md\n@@ -1,5 +1,5 @@\n # PAN Commons Research \u2014 PAN-PLUGIN-002\n-Version 0.1.0, skills-only opt-in. Complements Lemma Vera; does not duplicate its evidence/receipt review or connect to live Vera. Five original portable skills: research-gate, ensemble-eval, state-handoff, evidence-visualization, literature-intake. Use in Codex or relay the relevant Markdown skill to another authorized bench; other clients must support or manually load it. Not a foundation model or a runtime permission boundary.\n+Version 0.1.0, skills-only opt-in. Complements Lemma Vera; does not duplicate its evidence/receipt review or connect to live Vera. Five original portable skills: [research-gate](skills/research-gate/SKILL.md), [ensemble-eval](skills/ensemble-eval/SKILL.md), [state-handoff](skills/state-handoff/SKILL.md), [evidence-visualization](skills/evidence-visualization/SKILL.md), [literature-intake](skills/literature-intake/SKILL.md). Use in Codex or relay the relevant Markdown skill to another authorized bench; other clients must support or manually load it. Not a foundation model or a runtime permission boundary.\n \n ## Upstream acceleration (separate installs)\n The upstream official catalog is https://github.com/openai/plugins/tree/main/plugins . Install individually in Codex's Plugins directory (CLI: /plugins). Review installed version, source revision, license/NOTICE, hooks, scripts, network/MCP and auth requirements before enabling. No upstream source is vendored, version pinned, license certified, installed or executed here. Source licenses do not imply free hosted services. No automatic installation or new paid services.\n",
+        "proposal": {
+          "links": {
+            "ensemble-eval": "skills/ensemble-eval/SKILL.md",
+            "evidence-visualization": "skills/evidence-visualization/SKILL.md",
+            "literature-intake": "skills/literature-intake/SKILL.md",
+            "research-gate": "skills/research-gate/SKILL.md",
+            "state-handoff": "skills/state-handoff/SKILL.md"
+          }
+        }
+      },
+      "event": "modified",
+      "hash": "824db3fd8b7dd8dd2e538ab4514a0a38d5aa42732ad442e9898266d3e3382108",
+      "previous": "83da052def429840a4e8adea94db4c317f66f09286f180ebfb7d29a45f00437d",
+      "seq": 4
+    },
+    {
+      "data": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "checker.py",
+          "--test"
+        ],
+        "exit": 0,
+        "observed": {
+          "baseline": "pinned",
+          "edit": "single approved sentence",
+          "patch_sha256": "39c583850a3cf9367a8bfdcf924a1a316386fa886a526e401efe42035b0a8715",
+          "relative_links": 5
+        }
+      },
+      "event": "tested",
+      "hash": "69325efc82b91b95f7d118e1528311b48186633f828e5be04480572a377ff532",
+      "previous": "824db3fd8b7dd8dd2e538ab4514a0a38d5aa42732ad442e9898266d3e3382108",
+      "seq": 5
+    },
+    {
+      "data": {
+        "checker_pin": "9d27d1d689ba11711c46082faea5f162ba7de89fff4de7e6f937286d09972a80",
+        "patch_sha256": "39c583850a3cf9367a8bfdcf924a1a316386fa886a526e401efe42035b0a8715"
+      },
+      "event": "verified",
+      "hash": "54773cda7f1dfce0e469c16c2c6e1070ac8acd2d04d9be4a2b5b254be5e5fea9",
+      "previous": "69325efc82b91b95f7d118e1528311b48186633f828e5be04480572a377ff532",
+      "seq": 6
+    },
+    {
+      "data": {
+        "state": "pending_human_review"
+      },
+      "event": "approval_requested",
+      "hash": "5aac3445c9c49cff6871072a7e0c693b472525c9a524579764a764cd6790a55e",
+      "previous": "54773cda7f1dfce0e469c16c2c6e1070ac8acd2d04d9be4a2b5b254be5e5fea9",
+      "seq": 7
+    }
+  ],
+  "schema": "pan.vera/engineering-run/v1"
+}

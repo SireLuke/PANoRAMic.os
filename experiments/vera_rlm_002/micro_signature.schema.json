@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pan:vera:micro-signature:v1",
+  "title": "Proposed VERA-SCOPE-001 artifact micro-signature",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "artifact_id",
+    "origin",
+    "contributors",
+    "parents",
+    "revision_history",
+    "verification",
+    "dissent",
+    "licensing",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pan.vera/micro-signature/v1"
+    },
+    "artifact_id": {
+      "$ref": "#/$defs/reference"
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "repository",
+        "revision",
+        "path",
+        "baseline_sha256",
+        "dependencies"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/reference"
+        },
+        "revision": {
+          "$ref": "#/$defs/reference"
+        },
+        "path": {
+          "$ref": "#/$defs/reference"
+        },
+        "baseline_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "contributors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "role",
+          "basis",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/reference"
+          },
+          "kind": {
+            "enum": [
+              "human",
+              "ai",
+              "unknown"
+            ]
+          },
+          "role": {
+            "$ref": "#/$defs/reference"
+          },
+          "basis": {
+            "enum": [
+              "repository-recorded",
+              "observed-run",
+              "declared",
+              "uncertain-influence",
+              "coincidental-similarity",
+              "verified-attribution"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "revision_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "change",
+          "parent"
+        ],
+        "properties": {
+          "revision": {
+            "$ref": "#/$defs/reference"
+          },
+          "change": {
+            "$ref": "#/$defs/reference"
+          },
+          "parent": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status",
+        "approval",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified",
+            "checks-passed",
+            "checks-failed",
+            "independently-reviewed"
+          ]
+        },
+        "approval": {
+          "enum": [
+            "pending_human_review",
+            "approved",
+            "declined"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dissent": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "by",
+          "state",
+          "evidence"
+        ],
+        "properties": {
+          "by": {
+            "$ref": "#/$defs/reference"
+          },
+          "state": {
+            "enum": [
+              "open",
+              "resolved",
+              "withdrawn"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "required": [
+        "status",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unasserted",
+            "known",
+            "mixed",
+            "disputed"
+          ]
+        },
+        "note": {
+          "$ref": "#/$defs/reference"
+        },
+        "spdx": {
+          "type": "string"
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "content_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "head": "7e3f9c7eeeebfbaf21c09bc9b46d84de232a3f2c2307721982288400058163a2",
+  "receipts": [
+    {
+      "data": {
+        "baseline_sha256": "5f50bd87892753f6e96734e9a3dd528450fca3128ea13b6e8af3b2fefa0b9a3d",
+        "dependencies": {
+          "ensemble-eval": "b59674111caf68ce0380142baed51dd4cfe9e02fef5d9d7979a70c5ad04fd035",
+          "evidence-visualization": "cb8c57c04d15eb3e5f5a61b211ce539e77f2697d22cc55cc8e3f21c31f014694",
+          "literature-intake": "7ce98ac28f66fb5a4127d74a4a6b146a7ecffa2c93179dafd5b8e3571cf23751",
+          "research-gate": "7c2991cc88dbe94dfebdef34855564c8c46383ed6ce414dfdb7a70180459a99e",
+          "state-handoff": "fed93d2a884a72555424620ede0df4317b8b9c8a60c7ec99c453c4a65b9d0c1e"
+        },
+        "path": "plugins/pan-commons/README.md",
+        "repository": "SireLuke/PANoRAMic.os",
+        "revision": "fa314f6334ccec600948a3d0ee4f4f6143221634"
+      },
+      "event": "inspected",
+      "hash": "3129ce7191c92429c241e25123d8b3020c55975e5a1e8cc1efd506b3f8f0ff7a",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1
+    },
+    {
+      "data": {
+        "attempts": 2,
+        "checker_pin": "c41a97d7ab289f7c8bea46489d81cad9c6cb2c01e02516408ca125d7617e3e2d",
+        "target": "plugins/pan-commons/README.md",
+        "task": "commons-five-skill-links/v1",
+        "test_command": [
+          "python",
+          "-I",
+          "-B",
+          "checker.py",
+          "--test"
+        ]
+      },
+      "event": "planned",
+      "hash": "ae8f237b2e921d7d01c1e425845c74eaf38b257d746dfa9fbb17ec31487caa7e",
+      "previous": "3129ce7191c92429c241e25123d8b3020c55975e5a1e8cc1efd506b3f8f0ff7a",
+      "seq": 2
+    },
+    {
+      "data": {
+        "attempt": 1,
+        "model": "qwen3.5:2b-q4_K_M",
+        "model_bytes": 1945781358,
+        "model_digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+        "worker_contract_pin": "0f5b8c81bfadce227cbb1c1dd4a8379f81cf1cd828c525bf1d7266808bf0048d"
+      },
+      "event": "worker_started",
+      "hash": "e64d15f1eed0806365ea5cee5b6df0a45573d035ebf4f626b054d3ad59a6cc85",
+      "previous": "ae8f237b2e921d7d01c1e425845c74eaf38b257d746dfa9fbb17ec31487caa7e",
+      "seq": 3
+    },
+    {
+      "data": {
+        "measurements": {
+          "elapsed_ms": 10068,
+          "output_tokens": 54,
+          "prompt_tokens": 140
+        },
+        "reason": "ValueError"
+      },
+      "event": "worker_failed",
+      "hash": "7e3f9c7eeeebfbaf21c09bc9b46d84de232a3f2c2307721982288400058163a2",
+      "previous": "e64d15f1eed0806365ea5cee5b6df0a45573d035ebf4f626b054d3ad59a6cc85",
+      "seq": 4
+    }
+  ],
+  "schema": "pan.vera/engineering-run/v1"
+}
