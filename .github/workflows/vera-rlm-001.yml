@@ -6,7 +6,9 @@ on:
     paths:
       - '.github/workflows/vera-rlm-001.yml'
       - 'experiments/vera_rlm_001/**'
+      - 'experiments/vera_rlm_001b/**'
       - 'tests/test_vera_rlm_001.py'
+      - 'tests/test_vera_rlm_001b.py'
   workflow_dispatch:
 
 permissions:
@@ -21,8 +23,10 @@ jobs:
         with:
           sparse-checkout: |
             experiments/vera_rlm_001
+            experiments/vera_rlm_001b
             tests
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -B -m unittest tests.test_vera_rlm_001 -v
+      - run: python -B -m unittest tests.test_vera_rlm_001 tests.test_vera_rlm_001b -v
+      - run: python -B -m experiments.vera_rlm_001b.verify_replay experiments/vera_rlm_001b/replay_receipts.json

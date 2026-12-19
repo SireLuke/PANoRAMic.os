@@ -7,8 +7,7 @@ import sqlite3
 from typing import Protocol
 
 from .contracts import digest, encode, implementation_digest, is_digest
-from .fixture import FIXTURE_ID, RECORDS, SOURCE_PIN
-from .verifier import verifies
+from .verifier import EvidenceSource, FIXTURE, verifies
 
 FORMAT = "pan.vera-rlm-001/v2"
 VERIFIER_CONTRACT_PIN = digest({
@@ -52,7 +51,7 @@ class EvidenceError(ValueError):
 
 
 @contextmanager
-def open_run(path: Path, *, create: bool = False):
+def open_run(path: Path, *, create: bool = False, source: EvidenceSource = FIXTURE):
     path = path.resolve()
     if not create and not path.is_file():
         raise ValueError("run database does not exist")
@@ -68,7 +67,7 @@ def open_run(path: Path, *, create: bool = False):
                 with database:
                     database.execute("CREATE TABLE IF NOT EXISTS checkpoint (id INTEGER PRIMARY KEY, body TEXT)")
                     database.execute("CREATE TABLE IF NOT EXISTS receipt (seq INTEGER PRIMARY KEY, body TEXT)")
-            yield Run(database)
+            yield Run(database, source)
 
 
 def task(span):
@@ -76,8 +75,17 @@ def task(span):
 
 
 class Run:
-    def __init__(self, database):
+    def __init__(self, database, source):
         self.database = database
+        self.source = source
+
+    def _verifier_contract(self):
+        if self.source.adapter_pin is None:
+            return VERIFIER_CONTRACT_PIN
+        return digest({"harness": VERIFIER_CONTRACT_PIN, "adapter": self.source.adapter_pin})
+
+    def _verifies(self, span, result):
+        return verifies(span, result, self.source.records)
 
     def initialize(self, limits: Limits, worker: Worker):
         if self.database.execute("SELECT id FROM checkpoint").fetchone():
@@ -86,10 +94,10 @@ class Run:
         if not is_digest(worker_contract_pin):
             raise ValueError("worker must provide a SHA-256 contract pin")
         self.state = {
-            "schema": FORMAT, "source": FIXTURE_ID, "source_pin": SOURCE_PIN,
+            "schema": FORMAT, "source": self.source.key, "source_pin": self.source.pin,
             "worker_identity": worker.identity, "worker_contract_pin": worker_contract_pin,
-            "verifier_contract_pin": VERIFIER_CONTRACT_PIN, "limits": asdict(limits), "calls": 0,
-            "in_flight": None, "receipt_count": 0, "tasks": {"r": task((0, len(RECORDS)))},
+            "verifier_contract_pin": self._verifier_contract(), "limits": asdict(limits), "calls": 0,
+            "in_flight": None, "receipt_count": 0, "tasks": {"r": task((0, len(self.source.records)))},
         }
         configuration = self._configuration()
         self.state["config_pin"] = digest(configuration)
@@ -122,9 +130,9 @@ class Run:
             raise EvidenceError("v1 checkpoint lacks execution contract pins; initialize a fresh run")
         if self.state["schema"] != FORMAT:
             raise EvidenceError("unsupported checkpoint schema")
-        if (self.state["source"], self.state["source_pin"]) != (FIXTURE_ID, SOURCE_PIN):
+        if (self.state["source"], self.state["source_pin"]) != (self.source.key, self.source.pin):
             raise EvidenceError("checkpoint source or source fingerprint differs")
-        if self.state["verifier_contract_pin"] != VERIFIER_CONTRACT_PIN:
+        if self.state["verifier_contract_pin"] != self._verifier_contract():
             raise EvidenceError("verifier/harness contract differs from the saved run")
         if not is_digest(self.state["worker_contract_pin"]):
             raise EvidenceError("invalid worker behavioral contract pin")
@@ -133,7 +141,7 @@ class Run:
 
     def _check_tree(self):
         tasks = self.state["tasks"]
-        if tasks["r"]["span"] != [0, len(RECORDS)] or len(tasks) > 2 ** (self.limits.depth + 1) - 1:
+        if tasks["r"]["span"] != [0, len(self.source.records)] or len(tasks) > 2 ** (self.limits.depth + 1) - 1:
             raise EvidenceError("invalid root span or task limit")
         spent = 0
         for key, entry in tasks.items():
@@ -171,7 +179,7 @@ class Run:
         tasks = self.state["tasks"]
         entry = tasks[key]
         result = entry.get("result")
-        if entry["status"] != "passed" or not verifies(entry["span"], result):
+        if entry["status"] != "passed" or not self._verifies(entry["span"], result):
             raise EvidenceError(f"missing or invalid accepted evidence for {key}")
         if key + "0" in tasks:
             for child in (key + "0", key + "1"):
@@ -182,7 +190,7 @@ class Run:
             if (started is None or started["worker_identity"] != self.state["worker_identity"]
                     or started["context"]["records"] != self._context(key)["records"]
                     or not any(receipt["event"] == "worker_accepted" and receipt["task"] == key
-                               and receipt["call"] == call and verifies(entry["span"], receipt["proposal"])
+                               and receipt["call"] == call and self._verifies(entry["span"], receipt["proposal"])
                                for receipt in self.receipts())):
                 raise EvidenceError(f"missing or invalid worker receipt for {key}")
         return result
@@ -196,7 +204,7 @@ class Run:
         if [seq for seq, _ in rows] != list(range(1, count + 1)):
             raise EvidenceError("incomplete or inconsistent receipt journal")
         receipts = [json.loads(body) for _, body in rows]
-        if any(row["source"] != FIXTURE_ID or row["source_pin"] != SOURCE_PIN for row in receipts):
+        if any(row["source"] != self.source.key or row["source_pin"] != self.source.pin for row in receipts):
             raise EvidenceError("receipt source pin differs")
         if (receipts[0]["event"] != "initialized"
                 or receipts[0]["configuration"] != self._configuration()
@@ -205,7 +213,7 @@ class Run:
         return receipts
 
     def _commit(self, event, key, **details):
-        receipt = {"event": event, "task": key, "source": FIXTURE_ID, "source_pin": SOURCE_PIN,
+        receipt = {"event": event, "task": key, "source": self.source.key, "source_pin": self.source.pin,
                    "config_pin": self.state["config_pin"], **details}
         self.state["receipt_count"] += 1
         if self.state["receipt_count"] > MAX_RECEIPTS:
@@ -218,8 +226,8 @@ class Run:
         entry = self.state["tasks"][key]
         lo, hi = entry["span"]
         return {
-            "task": key, "fixture": FIXTURE_ID, "source_pin": SOURCE_PIN, "span": [lo, hi],
-            "records": [{"id": name, "status": status} for name, status in RECORDS[lo:hi]],
+            "task": key, "fixture": self.source.key, "source_pin": self.source.pin, "span": [lo, hi],
+            "records": [{"id": name, "status": status} for name, status in self.source.records[lo:hi]],
             "feedback": entry["feedback"],
         }
 
@@ -260,7 +268,7 @@ class Run:
                 if statuses == ["passed", "passed"]:
                     evidence = [item for child in children for item in self._audit_result(child)["evidence"]]
                     result = {"count": len(evidence), "evidence": evidence}
-                    if not verifies(entry["span"], result):
+                    if not self._verifies(entry["span"], result):
                         raise EvidenceError("child evidence failed aggregate verification")
                     entry.update(status="passed", result=result)
                     self._commit("aggregate_accepted", key, children=list(children), result=result)
@@ -304,7 +312,7 @@ class Run:
         except (TypeError, ValueError, RecursionError):
             self._finish_attempt(key, call, "invalid_proposal")
             return
-        self._finish_attempt(key, call, "worker_accepted" if verifies(entry["span"], proposal)
+        self._finish_attempt(key, call, "worker_accepted" if self._verifies(entry["span"], proposal)
                              else "verifier_rejected", proposal=proposal)
 
     def _finish_attempt(self, key, call, event, **details):
