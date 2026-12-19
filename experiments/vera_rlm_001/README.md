@@ -44,6 +44,21 @@ The run database stores the source ID and fingerprint, worker ID, limits, task s
 
 Limits are two children per node, depth 2 by default (hard maximum 3), at most 15 task records, two attempts per leaf by default (maximum 3), eight calls per run by default (maximum 12), 55 receipts, and at most 64 scheduler steps per CLI invocation. All workers run serially. Worker proposals are capped at 2,048 JSON bytes. The Ollama client restricts model size to 5 GB by its local metadata, requests 2,048 context tokens and 96 generated tokens, caps HTTP replies at 256 KiB and uses a 30-second socket timeout. The timeout is per socket operation and does not guarantee server-side cancellation. The worker gets two synthetic rows and structured control fields over the fixed IPv4 loopback endpoint. These limits suit initial trials on the Ryzen 5 5600X, RX 6600 8 GB and 48 GB RAM. GPU placement and capacity were not measured.
 
+## Replay contract pins (review finding F1)
+
+The `pan.vera-rlm-001/v2` checkpoint separates four kinds of identity.
+
+| Field | Meaning |
+| --- | --- |
+| `source`, `source_pin` | The fixture ID and SHA-256 of the ordered source records. The fingerprint is identical to v1. |
+| `worker_identity` | The worker name and, for Ollama, the model tag and daemon-reported installed digest. |
+| `worker_contract_pin` | SHA-256 of the canonical worker manifest. For Ollama this binds the exact system prompt, schema, decoding options, stream and think flags, loopback request, transport limits, explicit protocol version, and normalized `workers.py` implementation. The request and manifest share their chat settings. The fixture worker also has its own protocol and implementation pin. |
+| `verifier_contract_pin` | SHA-256 of the replay protocol and the normalized implementation digests for the CLI, contract serialization, scheduler and exact verifier. The fixture contents are outside this digest. |
+
+Pins use exact UTF-8 bytes of key-sorted compact JSON. Implementation files use UTF-8 with normalized line endings, independent of checkout location. A separate `config_pin` binds these fields, the checkpoint schema and saved limits as one configuration. The initialization receipt preserves the full configuration and each receipt carries its configuration pin. A verifier or saved-configuration mismatch blocks load. An active continuation also checks the current worker contract and identity before scheduling a step. A per-invocation step slice can still change. Depth, attempts and calls are set at initialization.
+
+A v1 checkpoint lacks the required contract pins and cannot be opened by the v2 harness. Start a fresh run for new semantics. [The original v1 live receipts](live_receipts.json) are preserved byte-for-byte as historical evidence. The [v2 live receipts](live_receipts_v2.json) come from a separate run using the same source and installed model, with the new pins recorded at initialization.
+
 ## Reproduce
 
 From the repository root with Python 3.11 or later. Use fresh local database filenames. The `.lease` sidecar belongs beside the run database. These files contain only the synthetic fixture for this pilot.
@@ -66,12 +81,12 @@ python -B -m experiments.vera_rlm_001 run live.sqlite --model qwen3.5:2b-q4_K_M
 python -B -m experiments.vera_rlm_001 receipts live.sqlite
 ```
 
-A custom worker implements `identity: str` and `propose(context)` in `harness.Worker`. It returns a proposal and does not change checkpoint or verifier state. Use a new identity for changed prompts, decoding parameters or model versions.
+A custom worker implements `identity: str` and `propose(context)` in `harness.Worker`. It returns a proposal and does not change checkpoint or verifier state. Supply a stable `contract_pin` that changes with prompt, decoding or implementation semantics. Keep the worker identity tied to the model artifact.
 
 ## Observations and next gate
 
-Windows/Python 3.14.7 passed all 14 deterministic tests. These cover recursion, compact scope, rejected and failed workers, retry exhaustion, wrong or oversized evidence, checkpoint/receipt corruption, graceful and abrupt interruption with resume, depth and call limits, the single-run lease, and mocked Ollama bounds. The first run exposed two Windows file-handle cleanup errors in the fault fixtures. Explicitly closing their mutation connections resolved both.
+Windows/Python 3.14.7 passed all 18 deterministic tests. These cover recursion, compact scope, rejected and failed workers, retry exhaustion, wrong or oversized evidence, checkpoint/receipt corruption, graceful and abrupt interruption with resume, depth and call limits, the single-run lease, and mocked Ollama bounds. The first run exposed two Windows file-handle cleanup errors in the fault fixtures. Explicitly closing their mutation connections resolved both. The four F1 tests reopen a real checkpoint under changed contracts or configuration. They cover changed prompt, schema, decoding settings and protocol with the same Ollama identity, verifier drift before worker invocation, changed limits with a recalculated checkpoint fingerprint, and fail-closed handling of v1.
 
-Ollama 0.40.17 completed a real local run with the installed `qwen3.5:2b-q4_K_M`, digest `1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7`. The first CLI process stopped after one accepted leaf. A fresh process reopened the database and reached the expected root result after four total calls. All four leaf proposals passed on their first attempt. [Observed synthetic receipts](live_receipts.json).
+Ollama 0.40.17 completed a real local run with the installed `qwen3.5:2b-q4_K_M`, digest `1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7`. The first CLI process stopped after one accepted leaf. A fresh process reopened the database and reached the expected root result after four total calls. All four leaf proposals passed on their first attempt. [Historical v1 synthetic receipts](live_receipts.json). A fresh v2 run on the same model again resumed after one call and passed after four total calls. Its 15 receipts carry the new configuration pin. [Observed v2 synthetic receipts](live_receipts_v2.json).
 
 The fixture demonstrates orchestration and local inference on a small exact task. It does not measure open-ended research quality, prove model determinism, provide tamper-resistant signatures, or implement live Vera revocation. A trusted local operator owns the SQLite files. The next narrowly scoped gate is to project one sanitized existing Vera evidence receipt into this worker envelope using a read-only adapter, then independently test a stale or revoked dependency through interruption and replay before proposing any live connection.

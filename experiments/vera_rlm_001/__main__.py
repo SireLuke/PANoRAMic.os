@@ -15,16 +15,20 @@ def main(argv=None):
     parser.add_argument("action", choices=("init", "run", "status", "receipts"))
     parser.add_argument("database", type=Path)
     parser.add_argument("--model", help="installed local Ollama tag, default is the deterministic fixture")
-    parser.add_argument("--depth", type=int, default=2, help="initial depth limit")
-    parser.add_argument("--attempts", type=int, default=2, help="initial attempts per leaf")
-    parser.add_argument("--calls", type=int, default=8, help="initial total worker-call limit")
+    parser.add_argument("--depth", type=int, help="initial depth limit, default 2")
+    parser.add_argument("--attempts", type=int, help="initial attempts per leaf, default 2")
+    parser.add_argument("--calls", type=int, help="initial total worker-call limit, default 8")
     parser.add_argument("--steps", type=int, default=MAX_STEP_SLICE, help="maximum steps in this run slice")
     args = parser.parse_args(argv)
+    limits = {name: getattr(args, name) for name in ("depth", "attempts", "calls")
+              if getattr(args, name) is not None}
+    if args.action != "init" and limits:
+        parser.error("depth, attempts and calls are fixed at initialization")
     try:
         with open_run(args.database, create=args.action == "init") as run:
             if args.action == "init":
                 worker = OllamaWorker(args.model) if args.model else FixtureWorker()
-                run.initialize(Limits(args.depth, args.attempts, args.calls), worker)
+                run.initialize(Limits(**limits), worker)
             else:
                 run.load()
             if args.action == "run" and run.state["tasks"]["r"]["status"] not in {"passed", "failed"}:

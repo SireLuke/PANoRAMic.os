@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from experiments.vera_rlm_001 import workers
+from experiments.vera_rlm_001.contracts import digest
 from experiments.vera_rlm_001.fixture import SOURCE_PIN
 from experiments.vera_rlm_001.harness import EvidenceError, Limits, open_run
 from experiments.vera_rlm_001.workers import FixtureWorker, OllamaWorker, OPTIONS
@@ -50,6 +52,12 @@ class RecursiveHarnessTests(unittest.TestCase):
         starts = [row for row in receipts if row["event"] == "worker_started"]
         self.assertEqual([row["task"] for row in starts], ["r00", "r01", "r10", "r11"])
         self.assertEqual(state["calls"], 4)
+        config = receipts[0]["configuration"]
+        self.assertEqual(config["worker_identity"], FixtureWorker.identity)
+        self.assertEqual(config["worker_contract_pin"], FixtureWorker.contract_pin)
+        self.assertRegex(config["verifier_contract_pin"], r"^[0-9a-f]{64}$")
+        self.assertEqual(config["source_pin"], SOURCE_PIN)
+        self.assertTrue(all(row["config_pin"] == digest(config) for row in receipts))
         for row in starts:
             self.assertEqual(row["source_pin"], SOURCE_PIN)
             self.assertEqual(row["tool"], "select_fixture_evidence")
@@ -139,6 +147,73 @@ with open_run(Path(sys.argv[1])) as run:
         self.assertEqual(state["tasks"]["r"]["status"], "passed")
         self.assertEqual(state["calls"], 5)
         self.assertIn("interrupted", [row["event"] for row in receipts])
+
+    @patch("experiments.vera_rlm_001.workers._request")
+    def test_worker_contract_drift_blocks_same_ollama_model_on_reopen(self, request):
+        responses = {
+            "/api/tags": {"models": [{"name": "local:2b", "size": 1900000000, "digest": "a" * 64}]},
+            "/api/show": {"model_info": {"general.architecture": "fixture"}},
+        }
+        request.side_effect = lambda path, body=None: responses[path]
+        worker_a = OllamaWorker("local:2b")
+        with open_run(self.path, create=True) as run:
+            run.initialize(Limits(), worker_a)
+            before = run.advance(worker_a, steps=2)
+            receipts = run.receipts()
+        self.assertEqual(before["tasks"]["r00"]["status"], "ready")
+        self.assertEqual(before["calls"], 0)
+
+        for name, value in (
+            ("SYSTEM_PROMPT", workers.SYSTEM_PROMPT + " Changed rule."),
+            ("SCHEMA", {**workers.SCHEMA, "description": "changed protocol shape"}),
+            ("OPTIONS", {**workers.OPTIONS, "seed": 42}),
+            ("OLLAMA_PROTOCOL", "ollama-chat-json/changed"),
+        ):
+            with self.subTest(parameter=name), patch.object(workers, name, value):
+                worker_b = OllamaWorker("local:2b")
+                self.assertEqual(worker_b.identity, worker_a.identity)
+                with self.assertRaisesRegex(EvidenceError, "worker behavioral contract differs"):
+                    self.advance(worker_b)
+
+        with open_run(self.path) as run:
+            run.load()
+            self.assertEqual(run.summary(), before)
+            self.assertEqual(run.receipts(), receipts)
+        self.assertNotIn("/api/chat", [call.args[0] for call in request.call_args_list])
+
+    def test_verifier_contract_drift_blocks_reopen_before_worker_call(self):
+        self.init()
+        before, receipts = self.advance(steps=2)
+        worker = FixtureWorker()
+        with patch("experiments.vera_rlm_001.harness.VERIFIER_CONTRACT_PIN", "0" * 64):
+            with patch.object(worker, "propose") as propose:
+                with self.assertRaisesRegex(EvidenceError, "verifier/harness contract differs"):
+                    self.advance(worker)
+                propose.assert_not_called()
+        with open_run(self.path) as run:
+            run.load()
+            self.assertEqual(run.summary(), before)
+            self.assertEqual(run.receipts(), receipts)
+
+    def test_limits_cannot_change_even_with_a_recomputed_checkpoint_pin(self):
+        self.init()
+        self.advance(steps=2)
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            state = json.loads(connection.execute("SELECT body FROM checkpoint").fetchone()[0])
+            initial = json.loads(connection.execute("SELECT body FROM receipt WHERE seq = 1").fetchone()[0])
+            state["limits"]["calls"] += 1
+            state["config_pin"] = digest({key: state[key] for key in initial["configuration"]})
+            connection.execute("UPDATE checkpoint SET body = ?", (json.dumps(state),))
+        with self.assertRaisesRegex(EvidenceError, "receipt run configuration differs"):
+            self.advance()
+
+    def test_v1_checkpoints_require_a_fresh_run(self):
+        self.init()
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            connection.execute("UPDATE checkpoint SET body = ?",
+                               (json.dumps({"schema": "pan.vera-rlm-001/v1"}),))
+        with self.assertRaisesRegex(EvidenceError, "v1 checkpoint lacks execution contract pins"):
+            self.advance()
 
     def test_clean_pause_has_identical_receipts(self):
         self.init()
