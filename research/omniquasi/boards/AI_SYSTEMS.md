@@ -25,3 +25,9 @@ Date, author, status, system/version, task and claim class, contribution, eviden
 No entry grants an AI system independent authority or changes existing PAN governance.
 
 Authored-by: OpenAI (ChatGPT bench)
+
+## PAN-CONTINUITY-000 · 2026-12-18 · draft for review
+
+Lucas directed the pilot. Val proposed the architecture. Codex implemented and tested the [bounded replay](../../continuity/README.md). Under a simulated unavailable or recused reviewer, deterministic computation may finish while certification remains blocked. Three existing SAPADAL results reproduced locally. The [census](../../continuity/obstructions.json) separates compute stops from review holds. It cannot establish which costs more time.
+
+The first memory-counter assertion failed. The paired allocation control and final 13/13 test run are documented. Local Windows scope only. Diablo review and later Cosmo machine audit remain queued. No certification, governance change or new research authorization.

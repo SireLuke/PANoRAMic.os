@@ -1,0 +1,93 @@
+{
+  "as_of": "2026-12-18",
+  "scope": "Snapshot. Multiple causes may coexist. No durations inferred.",
+  "observations": [
+    {
+      "scope": "SAPADAL-001..003",
+      "execution": "complete",
+      "certification": "blocked",
+      "causes": [
+        "independent judgment",
+        "verification/certification"
+      ],
+      "evidence": "reactive/projects.json · author results, audits pending"
+    },
+    {
+      "scope": "HIVE-001A/F",
+      "execution": "blocked",
+      "certification": "blocked",
+      "causes": [
+        "compute",
+        "maintainer authorization"
+      ],
+      "evidence": "Wayfinder IV · total dedicated GPU stop at warmup, no retry"
+    },
+    {
+      "scope": "CONTINUITY/review",
+      "execution": "permitted",
+      "certification": "blocked",
+      "causes": [
+        "cloud quota",
+        "independent judgment"
+      ],
+      "evidence": "Lucas relay · later machine review unavailable, independent review pending"
+    },
+    {
+      "scope": "PAN-PLUGIN-003/upstream",
+      "execution": "blocked",
+      "certification": "blocked",
+      "causes": [
+        "dependency",
+        "maintainer authorization"
+      ],
+      "evidence": "Wayfinder III · held-out inputs and activation approval outstanding"
+    },
+    {
+      "scope": "RECOVERY-001/historical-patch",
+      "execution": "blocked",
+      "certification": "blocked",
+      "causes": [
+        "dependency"
+      ],
+      "evidence": "Wayfinder III · no single historical aggregate patch located, #335 remains closed"
+    },
+    {
+      "scope": "HIVE-001A/initial-endpoint",
+      "execution": "resolved",
+      "certification": "blocked",
+      "causes": [
+        "infrastructure"
+      ],
+      "evidence": "Wayfinder III endpoint unavailable, superseded by temporary loopback runs. Historical only."
+    }
+  ],
+  "review_queue": [
+    {
+      "bench": "Diablo",
+      "state": "pending",
+      "question": "Check recovery failures and resource enforcement independently."
+    },
+    {
+      "bench": "Cosmo",
+      "state": "unavailable",
+      "question": "Later machine-side audit of evidence and replay lineage."
+    },
+    {
+      "bench": "Val",
+      "state": "pending",
+      "question": "Review the proposed scope of invalidation and authority."
+    }
+  ],
+  "objections": [],
+  "controls": [
+    {
+      "scope": "synthetic/recusal",
+      "execution": "permitted",
+      "certification": "blocked",
+      "causes": [
+        "recusal"
+      ],
+      "evidence": "Test fixture only. No actual bench recusal inferred."
+    }
+  ]
+}
