@@ -1,0 +1,85 @@
+name: PAN View Ladder geometry assurance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pan-view-ladder-geometry.yml'
+      - 'core/geometry/**'
+      - 'core/abom_v8/**'
+      - 'experiments/e8_*.py'
+      - 'experiments/e10_affine_e8*.py'
+      - 'experiments/gosset*.py'
+      - 'experiments/rgge_001/**'
+      - 'experiments/strata/**'
+      - 'fractal-kernel/**'
+      - 'integrations/pan/view-ladder/**'
+      - 'tests/**'
+      - 'tools/validation/pan_vl_003_benchmark.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  geometry-invariants:
+    name: Exact geometry and RGGE
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            core
+            experiments
+            tests
+            tools/validation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numeric dependency for the existing spherical-shell regression
+        run: python -m pip install numpy==2.2.6
+      - name: Verify exact geometry, snapshots, and bounded addressing
+        run: >-
+          python -B -m unittest -v
+          tests.test_shared_e8_root_system
+          tests.test_e8_association
+          tests.test_e8_weyl_orbits
+          tests.test_abom_v8_e8_symmetry
+          tests.test_e10_affine_e8_cusp_link_audit
+          tests.test_e8_spherical_shell_audit
+          tests.test_root_geometry
+          tests.test_rgge_address
+          experiments.rgge_001.rgge
+      - name: Report construction times, allocation footprint, and serialized sizes
+        run: python -B -m tools.validation.pan_vl_003_benchmark
+
+  browser-runtime:
+    name: Chromium and View Ladder runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            core/geometry
+            fractal-kernel
+            integrations/pan/view-ladder
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: '2.9.7'
+      - name: Check existing Sierpinski, Gosset, and View Ladder runtime adapters
+        run: |
+          deno run tests/fractalKernel/sierpinskiChecks.ts
+          deno run tests/fractalKernel/gossetSierpinskiExperimentChecks.ts
+          deno run tests/fractalKernel/viewLadderFractalLayerChecks.ts
+      - name: Install the pinned headless Chromium runtime
+        run: |
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Verify exported snapshots render in headless Chromium
+        run: python -B -m tests.geometry_runtime_smoke

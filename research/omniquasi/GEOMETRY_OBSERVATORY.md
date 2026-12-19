@@ -13,3 +13,7 @@ Leech tiers from Cosmo's supplied Live Module Portraits brief: seven-orbit quoti
 - Recursive Embankment: ../../drafts/recursive-embankment-fault-tolerance-map.md — Analogy, B-1 proposed.
 - Existing module context: ../../drafts/module-lattice-geometry.md and ../../drafts/README.md.
 Filing this index does not authorize the separate experimental runs or certify archived claims.
+
+## PAN-VL-003 runtime assurance (2026-12-18)
+
+The versioned exact root snapshot is available from the E₈, A₃, D₄ and F₄ registry. The View Ladder smoke fixture loads these exported snapshots and renders them in Chromium with fixed projection axes and measured bounds. Exact geometry and browser runtime have separate CI jobs. The evidence file records the projection, test outputs, allocation footprint, and serialization sizes. [Geometry contract and runtime evidence](../../docs/PAN_VL_003_GEOMETRY.md).

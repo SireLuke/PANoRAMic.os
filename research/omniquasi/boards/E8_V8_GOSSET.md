@@ -24,3 +24,7 @@ E8 root system (240 roots); Gosset polytope 4_21, incidence, local cell stars, a
 Record the exact object, claim class, construction, independent reconstruction, controls/counterexamples, limitations, artifacts, and next check. Do not call a computational audit a proof unless its mathematical obligations are met.
 
 Authored-by: OpenAI (ChatGPT bench)
+
+## PAN-VL-003 · geometry contract and runtime assurance (2026-12-18)
+
+The E₈ fence checks the ordered audited coordinates and all 57,600 ordered-pair intersection tables. The dot-product-1 graph has 27 common neighbors for adjacent roots and 0, 1 or 12 for nonadjacent roots, depending on the inner product. A₃, D₄ and F₄ have separate exact construction and reflection checks. The bounded RGGE fixture reuses the historical seed order and verifies address identity and resource bounds. Independent review and maintainer certification remain pending. [Invariants, derivation and reproduction](../../../docs/PAN_VL_003_GEOMETRY.md).
