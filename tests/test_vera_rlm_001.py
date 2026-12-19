@@ -1,0 +1,209 @@
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from experiments.vera_rlm_001.fixture import SOURCE_PIN
+from experiments.vera_rlm_001.harness import EvidenceError, Limits, open_run
+from experiments.vera_rlm_001.workers import FixtureWorker, OllamaWorker, OPTIONS
+
+
+class ScriptedWorker(FixtureWorker):
+    def __init__(self, *responses):
+        self.responses = iter(responses)
+
+    def propose(self, context):
+        reply = next(self.responses, None)
+        if isinstance(reply, BaseException):
+            raise reply
+        return super().propose(context) if reply is None else reply
+
+
+class RecursiveHarnessTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "run.sqlite"
+
+    def init(self, limits=None):
+        with open_run(self.path, create=True) as run:
+            run.initialize(limits or Limits(), FixtureWorker())
+
+    def advance(self, worker=None, steps=64):
+        with open_run(self.path) as run:
+            run.load()
+            state = run.advance(worker or FixtureWorker(), steps)
+            return state, run.receipts()
+
+    def test_success_and_compact_context(self):
+        self.init()
+        state, receipts = self.advance()
+        self.assertEqual(state["tasks"]["r"]["result"],
+                         {"count": 4, "evidence": ["item-01", "item-04", "item-06", "item-07"]})
+        delegated = [row["task"] for row in receipts if row["event"] == "delegated"]
+        self.assertEqual(delegated, ["r", "r0", "r1"])
+        starts = [row for row in receipts if row["event"] == "worker_started"]
+        self.assertEqual([row["task"] for row in starts], ["r00", "r01", "r10", "r11"])
+        self.assertEqual(state["calls"], 4)
+        for row in starts:
+            self.assertEqual(row["source_pin"], SOURCE_PIN)
+            self.assertEqual(row["tool"], "select_fixture_evidence")
+            self.assertEqual(len(row["context"]["records"]), 2)
+        self.assertEqual(self.advance(), (state, receipts))
+
+    def test_failure_and_verifier_rejection_retry(self):
+        self.init(Limits(attempts=3))
+        worker = ScriptedWorker(RuntimeError("private provider configuration"), {"count": 1, "evidence": []})
+        state, receipts = self.advance(worker)
+        self.assertEqual(state["tasks"]["r"]["status"], "passed")
+        self.assertEqual(state["calls"], 6)
+        starts = [row for row in receipts if row["event"] == "worker_started" and row["task"] == "r00"]
+        self.assertEqual([row["context"]["feedback"] for row in starts],
+                         [None, "worker_failed", "verifier_rejected"])
+        self.assertNotIn("private provider configuration", json.dumps(receipts))
+
+    def test_retry_limit_and_revoked_reference_fail_closed(self):
+        self.init()
+        reject = {"count": 1, "evidence": ["item-03"]}
+        state, receipts = self.advance(ScriptedWorker(reject, reject))
+        self.assertEqual(state["tasks"]["r"]["status"], "failed")
+        self.assertEqual(state["calls"], 2)
+        rejected = [row for row in receipts if row["event"] == "verifier_rejected"]
+        self.assertEqual([row["exhausted"] for row in rejected], [False, True])
+        self.assertNotIn("result", state["tasks"]["r"])
+
+    def test_missing_and_oversized_evidence_are_not_accepted(self):
+        self.init()
+        state, receipts = self.advance(ScriptedWorker({"count": 1}, {"raw": "x" * 2048}))
+        self.assertEqual(state["tasks"]["r"]["status"], "failed")
+        self.assertEqual([row["event"] for row in receipts if "exhausted" in row],
+                         ["verifier_rejected", "invalid_proposal"])
+
+    def test_corrupted_checkpoint_evidence_blocks_resume(self):
+        self.init()
+        self.advance(steps=3)
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            state = json.loads(connection.execute("SELECT body FROM checkpoint").fetchone()[0])
+            state["tasks"]["r00"]["result"]["evidence"] = []
+            connection.execute("UPDATE checkpoint SET body = ?", (json.dumps(state),))
+        with self.assertRaisesRegex(EvidenceError, "invalid accepted evidence"):
+            self.advance()
+
+    def test_missing_receipt_blocks_resume(self):
+        self.init()
+        self.advance(steps=3)
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            connection.execute("DELETE FROM receipt WHERE seq = (SELECT MAX(seq) FROM receipt)")
+        with self.assertRaisesRegex(EvidenceError, "incomplete or inconsistent receipt journal"):
+            self.advance()
+
+    def test_interrupted_call_reopens_and_stays_charged(self):
+        self.init()
+        with self.assertRaises(KeyboardInterrupt):
+            self.advance(ScriptedWorker(KeyboardInterrupt()))
+        with open_run(self.path) as run:
+            run.load()
+            self.assertEqual(run.state["in_flight"], {"task": "r00", "call": 1})
+        state, receipts = self.advance()
+        self.assertEqual(state["tasks"]["r"]["status"], "passed")
+        self.assertEqual(state["calls"], 5)
+        interrupted = next(row for row in receipts if row["event"] == "interrupted")
+        self.assertEqual(interrupted["call"], 1)
+
+    def test_process_exit_releases_lease_and_preserves_in_flight_call(self):
+        self.init()
+        script = """
+import os
+from pathlib import Path
+import sys
+from experiments.vera_rlm_001.harness import open_run
+from experiments.vera_rlm_001.workers import FixtureWorker
+
+class ExitWorker(FixtureWorker):
+    def propose(self, context):
+        os._exit(17)
+
+with open_run(Path(sys.argv[1])) as run:
+    run.load()
+    run.advance(ExitWorker())
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", script, str(self.path)],
+                                capture_output=True, timeout=10, check=False)
+        self.assertEqual(result.returncode, 17, result.stderr.decode())
+        state, receipts = self.advance()
+        self.assertEqual(state["tasks"]["r"]["status"], "passed")
+        self.assertEqual(state["calls"], 5)
+        self.assertIn("interrupted", [row["event"] for row in receipts])
+
+    def test_clean_pause_has_identical_receipts(self):
+        self.init()
+        self.advance(steps=4)
+        resumed = self.advance()
+        self.path = self.path.with_name("control.sqlite")
+        self.init()
+        self.assertEqual(resumed, self.advance())
+
+    def test_global_call_budget_stops_remaining_work(self):
+        self.init(Limits(calls=1))
+        state, receipts = self.advance()
+        self.assertEqual(state["tasks"]["r"]["status"], "failed")
+        self.assertEqual(state["calls"], 1)
+        self.assertIn("budget_exhausted", [row["event"] for row in receipts])
+
+    def test_depth_limit_before_any_worker_call(self):
+        self.init(Limits(depth=1))
+        state, receipts = self.advance()
+        self.assertEqual(state["tasks"]["r"]["status"], "failed")
+        self.assertEqual(state["calls"], 0)
+        self.assertIn("depth_limit", [row["event"] for row in receipts])
+
+    def test_lease_and_model_identity_are_enforced(self):
+        self.init()
+        with open_run(self.path), self.assertRaisesRegex(ValueError, "lease unavailable"):
+            self.advance()
+        other_worker = FixtureWorker()
+        other_worker.identity = "other-worker/v1"
+        with self.assertRaisesRegex(ValueError, "identity differs"):
+            self.advance(other_worker)
+        with self.assertRaises(ValueError):
+            Limits(calls=13)
+
+
+class OllamaAdapterTests(unittest.TestCase):
+    @patch("experiments.vera_rlm_001.workers._request")
+    def test_local_preflight_and_bounded_proposal(self, request):
+        request.side_effect = [
+            {"models": [{"name": "local:2b", "size": 1900000000, "digest": "a" * 64}]},
+            {"model_info": {"general.architecture": "fixture"}},
+            {"done": True, "message": {"content": '{"count":1,"evidence":["item-01"]}'}},
+        ]
+        worker = OllamaWorker("local:2b")
+        context = {"records": [{"id": "item-01", "status": "eligible"}]}
+        self.assertEqual(worker.propose(context), {"count": 1, "evidence": ["item-01"]})
+        self.assertTrue(worker.identity.endswith("a" * 64))
+        self.assertEqual([call.args[0] for call in request.call_args_list],
+                         ["/api/tags", "/api/show", "/api/chat"])
+        body = request.call_args.args[1]
+        self.assertEqual(body["options"], OPTIONS)
+        self.assertFalse(body["stream"])
+        self.assertNotIn("tools", body)
+
+    @patch("experiments.vera_rlm_001.workers._request")
+    def test_remote_and_uninstalled_models_are_rejected(self, request):
+        with self.assertRaises(ValueError):
+            OllamaWorker("service:cloud")
+        request.assert_not_called()
+        request.return_value = {"models": []}
+        with self.assertRaises(ValueError):
+            OllamaWorker("local:2b")
+        request.side_effect = [
+            {"models": [{"name": "local:2b", "size": 200, "digest": "a" * 64}]},
+            {"model_info": {"general.architecture": "fixture"}, "remote_host": "remote"},
+        ]
+        with self.assertRaises(ValueError):
+            OllamaWorker("local:2b")
