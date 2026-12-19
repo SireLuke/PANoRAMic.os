@@ -1,0 +1,281 @@
+[
+  {
+    "event": "initialized",
+    "limits": {
+      "attempts": 2,
+      "calls": 8,
+      "depth": 2
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r",
+    "worker": "ollama-worker/v1:qwen3.5:2b-q4_K_M:1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  {
+    "children": [
+      "r0",
+      "r1"
+    ],
+    "event": "delegated",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "span": [
+      0,
+      8
+    ],
+    "task": "r"
+  },
+  {
+    "children": [
+      "r00",
+      "r01"
+    ],
+    "event": "delegated",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "span": [
+      0,
+      4
+    ],
+    "task": "r0"
+  },
+  {
+    "call": 1,
+    "context": {
+      "feedback": null,
+      "fixture": "vera-rlm-001/eligible-records/v1",
+      "records": [
+        {
+          "id": "item-01",
+          "status": "eligible"
+        },
+        {
+          "id": "item-02",
+          "status": "ineligible"
+        }
+      ],
+      "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+      "span": [
+        0,
+        2
+      ],
+      "task": "r00"
+    },
+    "event": "worker_started",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r00",
+    "tool": "select_fixture_evidence",
+    "worker": "ollama-worker/v1:qwen3.5:2b-q4_K_M:1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  {
+    "call": 1,
+    "event": "worker_accepted",
+    "exhausted": false,
+    "proposal": {
+      "count": 1,
+      "evidence": [
+        "item-01"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r00"
+  },
+  {
+    "call": 2,
+    "context": {
+      "feedback": null,
+      "fixture": "vera-rlm-001/eligible-records/v1",
+      "records": [
+        {
+          "id": "item-03",
+          "status": "revoked"
+        },
+        {
+          "id": "item-04",
+          "status": "eligible"
+        }
+      ],
+      "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+      "span": [
+        2,
+        4
+      ],
+      "task": "r01"
+    },
+    "event": "worker_started",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r01",
+    "tool": "select_fixture_evidence",
+    "worker": "ollama-worker/v1:qwen3.5:2b-q4_K_M:1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  {
+    "call": 2,
+    "event": "worker_accepted",
+    "exhausted": false,
+    "proposal": {
+      "count": 1,
+      "evidence": [
+        "item-04"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r01"
+  },
+  {
+    "children": [
+      "r00",
+      "r01"
+    ],
+    "event": "aggregate_accepted",
+    "result": {
+      "count": 2,
+      "evidence": [
+        "item-01",
+        "item-04"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r0"
+  },
+  {
+    "children": [
+      "r10",
+      "r11"
+    ],
+    "event": "delegated",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "span": [
+      4,
+      8
+    ],
+    "task": "r1"
+  },
+  {
+    "call": 3,
+    "context": {
+      "feedback": null,
+      "fixture": "vera-rlm-001/eligible-records/v1",
+      "records": [
+        {
+          "id": "item-05",
+          "status": "ineligible"
+        },
+        {
+          "id": "item-06",
+          "status": "eligible"
+        }
+      ],
+      "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+      "span": [
+        4,
+        6
+      ],
+      "task": "r10"
+    },
+    "event": "worker_started",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r10",
+    "tool": "select_fixture_evidence",
+    "worker": "ollama-worker/v1:qwen3.5:2b-q4_K_M:1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  {
+    "call": 3,
+    "event": "worker_accepted",
+    "exhausted": false,
+    "proposal": {
+      "count": 1,
+      "evidence": [
+        "item-06"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r10"
+  },
+  {
+    "call": 4,
+    "context": {
+      "feedback": null,
+      "fixture": "vera-rlm-001/eligible-records/v1",
+      "records": [
+        {
+          "id": "item-07",
+          "status": "eligible"
+        },
+        {
+          "id": "item-08",
+          "status": "ineligible"
+        }
+      ],
+      "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+      "span": [
+        6,
+        8
+      ],
+      "task": "r11"
+    },
+    "event": "worker_started",
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r11",
+    "tool": "select_fixture_evidence",
+    "worker": "ollama-worker/v1:qwen3.5:2b-q4_K_M:1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  {
+    "call": 4,
+    "event": "worker_accepted",
+    "exhausted": false,
+    "proposal": {
+      "count": 1,
+      "evidence": [
+        "item-07"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r11"
+  },
+  {
+    "children": [
+      "r10",
+      "r11"
+    ],
+    "event": "aggregate_accepted",
+    "result": {
+      "count": 2,
+      "evidence": [
+        "item-06",
+        "item-07"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r1"
+  },
+  {
+    "children": [
+      "r0",
+      "r1"
+    ],
+    "event": "aggregate_accepted",
+    "result": {
+      "count": 4,
+      "evidence": [
+        "item-01",
+        "item-04",
+        "item-06",
+        "item-07"
+      ]
+    },
+    "source": "vera-rlm-001/eligible-records/v1",
+    "source_pin": "adb56c6f87d2093b34a3c737b0e3adc80a564ed5435e43a18ee57f046ff61677",
+    "task": "r"
+  }
+]
