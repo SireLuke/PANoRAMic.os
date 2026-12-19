@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from experiments.vera_rlm_001 import workers
 from experiments.vera_rlm_001.contracts import digest
-from experiments.vera_rlm_001.fixture import SOURCE_PIN
+from experiments.vera_rlm_001.verifier import FIXTURE
 from experiments.vera_rlm_001.harness import EvidenceError, Limits, open_run
 from experiments.vera_rlm_001.workers import FixtureWorker, OllamaWorker, OPTIONS
 
@@ -56,10 +56,10 @@ class RecursiveHarnessTests(unittest.TestCase):
         self.assertEqual(config["worker_identity"], FixtureWorker.identity)
         self.assertEqual(config["worker_contract_pin"], FixtureWorker.contract_pin)
         self.assertRegex(config["verifier_contract_pin"], r"^[0-9a-f]{64}$")
-        self.assertEqual(config["source_pin"], SOURCE_PIN)
+        self.assertEqual(config["source_pin"], FIXTURE.pin)
         self.assertTrue(all(row["config_pin"] == digest(config) for row in receipts))
         for row in starts:
-            self.assertEqual(row["source_pin"], SOURCE_PIN)
+            self.assertEqual(row["source_pin"], FIXTURE.pin)
             self.assertEqual(row["tool"], "select_fixture_evidence")
             self.assertEqual(len(row["context"]["records"]), 2)
         self.assertEqual(self.advance(), (state, receipts))
@@ -100,6 +100,75 @@ class RecursiveHarnessTests(unittest.TestCase):
             state["tasks"]["r00"]["result"]["evidence"] = []
             connection.execute("UPDATE checkpoint SET body = ?", (json.dumps(state),))
         with self.assertRaisesRegex(EvidenceError, "invalid accepted evidence"):
+            self.advance()
+
+    def edit_checkpoint(self, edit):
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            state = json.loads(connection.execute("SELECT body FROM checkpoint").fetchone()[0])
+            edit(state)
+            connection.execute("UPDATE checkpoint SET body = ?", (json.dumps(state),))
+
+    def test_nonpassed_tasks_reject_planted_results(self):
+        self.init()
+        self.advance(steps=1)
+        for key in ("r", "r0"):
+            with self.subTest(task=key):
+                self.edit_checkpoint(lambda state: state["tasks"][key].update(result={"count": 0, "evidence": []}))
+                with self.assertRaisesRegex(EvidenceError, f"non-passed task carries an accepted result: {key}"):
+                    self.advance()
+                self.edit_checkpoint(lambda state: state["tasks"][key].pop("result"))
+
+    def test_failed_task_rejects_result_on_terminal_reopen(self):
+        self.init(Limits(calls=1))
+        state, _ = self.advance(ScriptedWorker({"count": 0, "evidence": []}))
+        self.assertEqual(state["tasks"]["r00"]["status"], "failed")
+        self.edit_checkpoint(lambda state: state["tasks"]["r00"].update(
+            result={"count": 1, "evidence": ["item-01"]}, accepted_call=1))
+        with self.assertRaisesRegex(EvidenceError, "non-passed task carries an accepted result: r00"):
+            self.advance()
+
+    def test_in_flight_checkpoint_rejects_completed_fields(self):
+        self.init()
+        with self.assertRaises(KeyboardInterrupt):
+            self.advance(ScriptedWorker(KeyboardInterrupt()))
+        for field in ("proposal", "result"):
+            with self.subTest(field=field):
+                self.edit_checkpoint(lambda state: state["in_flight"].update({field: {}}))
+                with self.assertRaisesRegex(EvidenceError, "in-flight call carries completed data"):
+                    self.advance()
+                self.edit_checkpoint(lambda state: state["in_flight"].pop(field))
+
+    def test_interrupted_receipt_rejects_planted_proposal(self):
+        self.init()
+        with self.assertRaises(KeyboardInterrupt):
+            self.advance(ScriptedWorker(KeyboardInterrupt()))
+        self.advance(steps=1)
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            seq, body = connection.execute("SELECT seq, body FROM receipt ORDER BY seq DESC LIMIT 1").fetchone()
+            receipt = json.loads(body)
+            self.assertEqual(receipt["event"], "interrupted")
+            receipt["proposal"] = {"count": 1, "evidence": ["item-01"]}
+            connection.execute("UPDATE receipt SET body = ? WHERE seq = ?", (json.dumps(receipt), seq))
+        with self.assertRaisesRegex(EvidenceError, "interrupted receipt carries completed data"):
+            self.advance()
+
+    def test_terminal_state_requires_matching_journal_disposition(self):
+        self.init()
+        self.edit_checkpoint(lambda state: state["tasks"]["r"].update(status="failed"))
+        with self.assertRaisesRegex(EvidenceError, "terminal task status disagrees with the journal"):
+            self.advance()
+
+    def test_terminal_checkpoint_rejects_an_open_call(self):
+        self.init(Limits(calls=1))
+        self.advance(ScriptedWorker({"count": 0, "evidence": []}))
+        self.edit_checkpoint(lambda state: state.update(in_flight={"task": "r00", "call": 1}))
+        with self.assertRaisesRegex(EvidenceError, "terminal checkpoint contains an in-flight call"):
+            self.advance()
+
+    def test_v2_checkpoint_requires_a_fresh_run(self):
+        self.init()
+        self.edit_checkpoint(lambda state: state.update(schema="pan.vera-rlm-001/v2"))
+        with self.assertRaisesRegex(EvidenceError, "v2 checkpoint predates record commitments"):
             self.advance()
 
     def test_missing_receipt_blocks_resume(self):

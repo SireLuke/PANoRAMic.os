@@ -9,9 +9,9 @@ from typing import Protocol
 from .contracts import digest, encode, implementation_digest, is_digest
 from .verifier import EvidenceSource, FIXTURE, verifies
 
-FORMAT = "pan.vera-rlm-001/v2"
+FORMAT = "pan.vera-rlm-001/v3"
 VERIFIER_CONTRACT_PIN = digest({
-    "protocol": "pan.vera-rlm-replay/v1",
+    "protocol": "pan.vera-rlm-replay/v2",
     "implementation": {name: implementation_digest(name)
                        for name in ("__main__.py", "contracts.py", "harness.py", "verifier.py")},
 })
@@ -21,6 +21,9 @@ MAX_RECEIPTS = 55
 MAX_PROPOSAL_BYTES = 2_048
 LEAF_WIDTH = 2
 TERMINAL = {"passed", "failed"}
+WORKER_OUTCOMES = {"worker_accepted", "worker_failed", "verifier_rejected", "invalid_proposal", "interrupted"}
+TASK_OUTCOMES = {"aggregate_accepted": "passed", "child_failed": "failed",
+                 "depth_limit": "failed", "budget_exhausted": "failed"}
 
 
 @dataclass(frozen=True)
@@ -52,6 +55,8 @@ class EvidenceError(ValueError):
 
 @contextmanager
 def open_run(path: Path, *, create: bool = False, source: EvidenceSource = FIXTURE):
+    if type(source) is not EvidenceSource:
+        raise ValueError("run requires a bounded EvidenceSource")
     path = path.resolve()
     if not create and not path.is_file():
         raise ValueError("run database does not exist")
@@ -112,8 +117,9 @@ class Run:
             self.limits = Limits(**self.state["limits"])
             if type(self.state["calls"]) is not int or not 0 <= self.state["calls"] <= self.limits.calls:
                 raise EvidenceError("invalid worker-call accounting")
-            self.receipts()
+            receipts = self.receipts()
             self._check_tree()
+            self._check_journal_state(receipts)
             for key, entry in self.state["tasks"].items():
                 if entry["status"] == "passed":
                     self._audit_result(key)
@@ -128,6 +134,8 @@ class Run:
     def _check_pins(self):
         if self.state["schema"] == "pan.vera-rlm-001/v1":
             raise EvidenceError("v1 checkpoint lacks execution contract pins; initialize a fresh run")
+        if self.state["schema"] == "pan.vera-rlm-001/v2":
+            raise EvidenceError("v2 checkpoint predates record commitments; initialize a fresh run")
         if self.state["schema"] != FORMAT:
             raise EvidenceError("unsupported checkpoint schema")
         if (self.state["source"], self.state["source_pin"]) != (self.source.key, self.source.pin):
@@ -151,6 +159,9 @@ class Run:
                     or type(entry["attempts"]) is not int
                     or not 0 <= entry["attempts"] <= self.limits.attempts):
                 raise EvidenceError("invalid task")
+            status = entry["status"]
+            if status != "passed" and ("result" in entry or "accepted_call" in entry):
+                raise EvidenceError(f"non-passed task carries an accepted result: {key}")
             spent += entry["attempts"]
             children = [key + bit for bit in "01"]
             lo, hi = entry["span"]
@@ -161,14 +172,77 @@ class Run:
                 if (hi - lo <= LEAF_WIDTH or tasks[children[0]]["span"] != [lo, middle]
                         or tasks[children[1]]["span"] != [middle, hi]):
                     raise EvidenceError("invalid child coverage")
+                child_states = [tasks[child]["status"] for child in children]
+                if ((status == "passed" and (child_states != ["passed", "passed"]
+                                             or "accepted_call" in entry))
+                        or (status == "failed" and "failed" not in child_states)
+                        or status == "ready"):
+                    raise EvidenceError(f"parent disposition disagrees with child tasks: {key}")
         if spent != self.state["calls"]:
             raise EvidenceError("worker-call accounting disagrees with task attempts")
         pending = self.state["in_flight"]
         if pending is not None:
-            key = pending["task"]
-            if (pending["call"] != spent or not spent or tasks[key]["status"] != "ready"
-                    or self._started_call(key, spent) is None):
-                raise EvidenceError("missing in-flight call provenance")
+            if type(pending) is not dict or set(pending) != {"task", "call"}:
+                raise EvidenceError("in-flight call carries completed data or invalid fields")
+            if tasks["r"]["status"] in TERMINAL:
+                raise EvidenceError("terminal checkpoint contains an in-flight call")
+            if (type(pending["call"]) is not int or pending["call"] != spent
+                    or not spent or tasks[pending["task"]]["status"] != "ready"):
+                raise EvidenceError("invalid in-flight call provenance")
+
+    def _check_journal_state(self, receipts):
+        tasks = self.state["tasks"]
+        attempts = dict.fromkeys(tasks, 0)
+        outcomes = {}
+        active = None
+        calls = 0
+        for row in receipts[1:]:
+            event, key = row["event"], row["task"]
+            if key not in tasks or key in outcomes or "r" in outcomes:
+                raise EvidenceError("receipt follows a terminal task or names an unknown task")
+            if active is not None and event not in WORKER_OUTCOMES:
+                raise EvidenceError("in-flight call is missing its completion receipt")
+            if event in {"worker_started", "interrupted"} and (
+                    {"proposal", "result", "accepted_call"} & row.keys()):
+                raise EvidenceError("in-flight or interrupted receipt carries completed data")
+            if event == "worker_started":
+                lo, hi = tasks[key]["span"]
+                if hi - lo > LEAF_WIDTH:
+                    raise EvidenceError("worker call was started for a nonleaf task")
+                calls += 1
+                attempts[key] += 1
+                if type(row["call"]) is not int or row["call"] != calls:
+                    raise EvidenceError("worker starts are out of order")
+                active = {"task": key, "call": calls}
+            elif event in WORKER_OUTCOMES:
+                if type(row["call"]) is not int or active != {"task": key, "call": row["call"]}:
+                    raise EvidenceError("worker completion lacks its matching start")
+                active = None
+                exhausted = event != "worker_accepted" and (
+                    attempts[key] >= self.limits.attempts or calls >= self.limits.calls)
+                if row["exhausted"] is not exhausted:
+                    raise EvidenceError("worker disposition disagrees with saved limits")
+                if event == "worker_accepted":
+                    if tasks[key].get("accepted_call") != row["call"]:
+                        raise EvidenceError("accepted worker call disagrees with checkpoint")
+                    outcomes[key] = "passed"
+                elif exhausted:
+                    outcomes[key] = "failed"
+            elif event in TASK_OUTCOMES:
+                outcomes[key] = TASK_OUTCOMES[event]
+                if event == "aggregate_accepted" and row["result"] != tasks[key].get("result"):
+                    raise EvidenceError("aggregate result disagrees with checkpoint")
+            elif event != "delegated":
+                raise EvidenceError("unknown persisted receipt event")
+
+        if active != self.state["in_flight"]:
+            raise EvidenceError("in-flight call disagrees with journal completion")
+        if calls != self.state["calls"] or any(
+                entry["attempts"] != attempts[key] for key, entry in tasks.items()):
+            raise EvidenceError("worker attempts disagree with the journal")
+        if outcomes != {key: entry["status"] for key, entry in tasks.items()
+                        if entry["status"] in TERMINAL}:
+            raise EvidenceError("terminal task status disagrees with the journal")
 
     def _started_call(self, key, call):
         return next((receipt for receipt in self.receipts()

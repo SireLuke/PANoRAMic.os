@@ -30,3 +30,4 @@ jobs:
           python-version: '3.12'
       - run: python -B -m unittest tests.test_vera_rlm_001 tests.test_vera_rlm_001b -v
       - run: python -B -m experiments.vera_rlm_001b.verify_replay experiments/vera_rlm_001b/replay_receipts.json
+      - run: python -B -m experiments.vera_rlm_001b.verify_replay experiments/vera_rlm_001b/replay_receipts_v2.json

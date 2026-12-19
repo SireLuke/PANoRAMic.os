@@ -44,7 +44,9 @@ The run database stores the source ID and fingerprint, worker ID, limits, task s
 
 Limits are two children per node, depth 2 by default (hard maximum 3), at most 15 task records, two attempts per leaf by default (maximum 3), eight calls per run by default (maximum 12), 55 receipts, and at most 64 scheduler steps per CLI invocation. All workers run serially. Worker proposals are capped at 2,048 JSON bytes. The Ollama client restricts model size to 5 GB by its local metadata, requests 2,048 context tokens and 96 generated tokens, caps HTTP replies at 256 KiB and uses a 30-second socket timeout. The timeout is per socket operation and does not guarantee server-side cancellation. The worker gets two synthetic rows and structured control fields over the fixed IPv4 loopback endpoint. These limits suit initial trials on the Ryzen 5 5600X, RX 6600 8 GB and 48 GB RAM. GPU placement and capacity were not measured.
 
-## Replay contract pins (review finding F1)
+## Replay contract pins (review finding F1, historical v2)
+
+The current harness uses v3 checkpoints after the [001B hardening](../vera_rlm_001b/README.md#hardening-after-diablos-audit). The v1 and v2 live receipts below retain their original provenance.
 
 The `pan.vera-rlm-001/v2` checkpoint separates four kinds of identity.
 

@@ -14,7 +14,7 @@ from .receipt import STALE_ID, load_source
 
 MODULE = "experiments.vera_rlm_001b.replay"
 CRASH_CODE = 17
-ARTIFACT_SCHEMA = "pan.vera/withdrawal-replay/v1"
+ARTIFACT_SCHEMA = "pan.vera/withdrawal-replay/v2"
 
 
 class StaleReviewWorker:

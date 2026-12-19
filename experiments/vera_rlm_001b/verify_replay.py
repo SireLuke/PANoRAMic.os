@@ -6,7 +6,6 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
 
 HERE = Path(__file__).parent
 SOURCE_ID = "vera-rlm-001b/archived-stale-review/v1"
@@ -14,6 +13,21 @@ ARCHIVE_PIN = "37c514f097e9b574c4d4c2efbcc796e800da942b15deac4766146dad69ca29a6"
 RECEIPT_PIN = "3ba397c0d4d2d91f75cd4ac062377cc70a3b2668b05e9a473bc20aaebf3d7078"
 SANITIZED_PIN = "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2"
 STALE = "exclusion-review-r1"
+LEGACY = "pan.vera/withdrawal-replay/v1"
+HARDENED = "pan.vera/withdrawal-replay/v2"
+# Derived from the audited and hardened source files, not taken from a supplied journal.
+EXPECTED_CONTRACTS = {
+    LEGACY: (
+        "pan.vera-rlm-001/v2",
+        "7baa5dcab0b7a83b9048eb8bdc89b44f9b7fd36f19acd2acc7b176e465cb0852",
+        "743ce78af724178f6bdce117df7cd62a6a85fc96572a4e3990682060163f276e",
+    ),
+    HARDENED: (
+        "pan.vera-rlm-001/v3",
+        "dfd5a7f2c2aed886549446f1a3f08e62cd6fd47547b19e2d923b6a68528ab7dd",
+        "441e53b4ef53314c0724a8955e31483f685db4d34c3e5288fc68d23ec0abf8b8",
+    ),
+}
 
 
 def require(condition, message):
@@ -74,7 +88,9 @@ def verify_replay(source, artifact):
             and source["receipt_state"] == "withdrawn" and source["reason"] == "no_verified_change"
             and source["current_revision"] == source["review_revision"] == 1,
             "receipt does not establish that the review predates the required next revision")
-    require(artifact["schema"] == "pan.vera/withdrawal-replay/v1", "unexpected replay artifact")
+    version = artifact["schema"]
+    require(version in EXPECTED_CONTRACTS, "unexpected replay artifact")
+    checkpoint_schema, worker_pin, verifier_pin = EXPECTED_CONTRACTS[version]
     rows = artifact["receipts"]
     # This case has one delegated leaf, one real interrupted attempt and two stale proposals.
     sequence = [(row["event"], row["task"], row.get("call")) for row in rows]
@@ -87,13 +103,26 @@ def verify_replay(source, artifact):
     ], "unexpected event order, retry count or acceptance")
     config = rows[0]["configuration"]
     source_pin = fingerprint(source)
+    if version == HARDENED:
+        source_pin = fingerprint({
+            "schema": "pan.vera/source-commitment/v1",
+            "source": SOURCE_ID,
+            "provenance_pin": source_pin,
+            "records": [[STALE, "stale"], ["current-exclusion", source["dependency_state"]],
+                        ["participation", source["receipt_state"]]],
+        })
+    require(config.get("worker_contract_pin") == worker_pin, "unexpected canonical worker contract pin")
+    require(config.get("verifier_contract_pin") == verifier_pin, "unexpected canonical verifier contract pin")
+    require(config == {
+        "schema": checkpoint_schema,
+        "source": SOURCE_ID,
+        "source_pin": source_pin,
+        "limits": {"depth": 2, "attempts": 3, "calls": 3},
+        "worker_identity": "vera-rlm-001b/stale-review-control/v1",
+        "worker_contract_pin": worker_pin,
+        "verifier_contract_pin": verifier_pin,
+    }, "unexpected replay configuration")
     config_pin = fingerprint(config)
-    require(config["schema"] == "pan.vera-rlm-001/v2"
-            and config["source"] == SOURCE_ID and config["source_pin"] == source_pin
-            and config["limits"] == {"depth": 2, "attempts": 3, "calls": 3}
-            and config["worker_identity"] == "vera-rlm-001b/stale-review-control/v1"
-            and all(re.fullmatch(r"[0-9a-f]{64}", config[key]) for key in
-                    ("worker_contract_pin", "verifier_contract_pin")), "unexpected replay configuration")
     require(rows[1]["span"] == [0, 3] and rows[1]["children"] == ["r0", "r1"]
             and rows[-1]["children"] == ["r0", "r1"], "delegation shape differs")
 
