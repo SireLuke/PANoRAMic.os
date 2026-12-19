@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Root geometry runtime smoke test</title>
+<main></main>
+<script type="module">
+  import { projectRootSnapshot } from "/rootGeometryProjection.mjs";
+
+  const fixtures = { a3: [12, -1, -3], d4: [24, -3, -5], e8: [240, -3, -5], f4: [48, -3, -5] };
+  const container = document.querySelector("main");
+
+  function assert(condition, description) {
+    if (!condition) throw new Error(description);
+  }
+
+  for (const [key, [count, firstX, firstY]] of Object.entries(fixtures)) {
+    const response = await fetch("/snapshots/" + key);
+    assert(response.ok, key + " snapshot loaded");
+    const snapshot = await response.json();
+    const before = JSON.stringify(snapshot);
+    const axis = Array.from({ length: snapshot.dimension }, (_, i) => i + 1);
+    const axes = [axis, axis.map(value => value ** 2)];
+    const points = projectRootSnapshot(snapshot, axes);
+    assert(points.length === count, key + " root count");
+    assert(points[0].id === key + ":0" && points[0].x === firstX && points[0].y === firstY,
+      key + " first projected root");
+    assert(new Set(points.map(point => point.id)).size === count, key + " stable root identities");
+    assert(new Set(points.map(({ x, y }) => JSON.stringify([x, y]))).size > 1, key + " varied points");
+    assert(JSON.stringify(points) === JSON.stringify(projectRootSnapshot(snapshot, axes)),
+      key + " deterministic projection");
+    assert(JSON.stringify(snapshot) === before, key + " source snapshot preserved");
+
+    const malformed = structuredClone(snapshot);
+    malformed.roots[0].coordinates[0] = "1/0";
+    let rejected = false;
+    try {
+      projectRootSnapshot(malformed, axes);
+    } catch (error) {
+      rejected = error instanceof TypeError;
+    }
+    assert(rejected, key + " invalid coordinate rejected");
+
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 96;
+    canvas.id = key;
+    container.append(canvas);
+    const context = canvas.getContext("2d");
+    const extent = Math.max(1, ...points.flatMap(({ x, y }) => [Math.abs(x), Math.abs(y)]));
+    for (const { x, y } of points) {
+      context.fillRect(Math.round(48 + 40 * x / extent), Math.round(48 + 40 * y / extent), 1, 1);
+    }
+    const pixels = context.getImageData(0, 0, 96, 96).data;
+    assert(pixels.some((value, index) => index % 4 === 3 && value > 0), key + " rendered pixels");
+  }
+  container.dataset.smoke = "passed";
+</script>
