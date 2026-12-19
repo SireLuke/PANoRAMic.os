@@ -1,0 +1,33 @@
+{
+  "task": "PAN-CONTINUITY-000/sapadal",
+  "idempotency_key": "sapadal-001-003/replay/v1",
+  "authority": "Lucas / Janitor · PAN-CONTINUITY-000 · bounded local replay only",
+  "repository": "SireLuke/PANoRAMic.os",
+  "source_commit": "2d0d19bf0c4f8a0c58a934e7ee0acb6309ea2c39",
+  "seed": null,
+  "model": null,
+  "limits": {
+    "steps": 3,
+    "attempts_per_step": 2,
+    "seconds_per_attempt": 15,
+    "job_bytes": 268435456,
+    "quarantine_bytes": 1048576
+  },
+  "steps": [
+    {
+      "id": "sapadal_001",
+      "code": "f75f8b5a77ec057d9abccc211ce000d388fec9b1d42b78dc60ba94829c0e9f98",
+      "reference": "ef54517f8e3e1201a20f55cd4d97a3e4fd7b965676603f922d57d85ba87f50b6"
+    },
+    {
+      "id": "sapadal_002",
+      "code": "df5994c197b9adc39a1198bb40b3be8a0dc6feb0d53ca2d572b56a798e8841a7",
+      "reference": "dd6f605b8cfde0ae3219f7e4837793a21f62adb47a8b2b3f35faa85d705d0900"
+    },
+    {
+      "id": "sapadal_003",
+      "code": "cc28dee4bc12f9cbccdcc546d14d016a61e53392f7efb4bea2282068e709e58f",
+      "reference": "987ccd79a6c959117a8a5c06bbff2805867dd0da780f279b6e5a28a4002acab5"
+    }
+  ]
+}
