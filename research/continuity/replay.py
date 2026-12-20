@@ -11,10 +11,11 @@ import sys
 import uuid
 
 import worker
+from assurance import (OUTPUT_LIMIT, PIN, compare, read_journal, strict_json,
+                       task_identity, validate_journal)
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1] / "experiments"
-PIN = "020b9791c6792651a5ae8bc1a88f182ac227b17d0d0f5d9612984051d79dbcba"
 
 
 def sha(data):
@@ -39,7 +40,8 @@ def snapshot(task):
     with open(node, "rb") as f:
         node_hash = hashlib.file_digest(f, "sha256").hexdigest()
     environment = dict(node_sha256=node_hash, python=sys.version, platform=platform.platform(),
-                       runner=sha(lf(Path(__file__))), worker=sha(lf(HERE / "worker.py")))
+                       runner=sha(lf(Path(__file__))), worker=sha(lf(HERE / "worker.py")),
+                       assurance=sha(lf(HERE / "assurance.py")))
     inputs = []
     for step in task["steps"]:
         folder = SOURCE / step["id"]
@@ -49,18 +51,6 @@ def snapshot(task):
         inputs.append((code, reference))
     return node, environment, inputs
 
-
-def compare(actual, expected):
-    # SAPADAL 002/003 compare ordered object keys and numerical values at 1e-10.
-    if type(expected) in (float, int):
-        return type(actual) in (float, int) and abs(expected - actual) <= 1e-10
-    if type(actual) is not type(expected):
-        return False
-    if isinstance(expected, dict):
-        return list(actual) == list(expected) and all(compare(actual[k], v) for k, v in expected.items())
-    if isinstance(expected, list):
-        return len(actual) == len(expected) and all(map(compare, actual, expected))
-    return actual == expected
 
 
 @contextmanager
@@ -78,18 +68,7 @@ class Journal:
     """One immutable file per committed event, including the quarantined payload."""
     def __init__(self, folder, limit):
         self.folder, self.limit = folder, limit
-        self.events = []
-        self.head = None
-        self.used = sum(p.stat().st_size for p in folder.iterdir())
-        if self.used > limit:
-            raise ValueError("quarantine budget exceeded")
-        for i, path in enumerate(sorted(folder.glob("*.event"))):
-            data = path.read_bytes()
-            row = json.loads(data)
-            if path.name != f"{i:04}-{sha(data)}.event" or row["parent"] != self.head:
-                raise ValueError("broken journal")
-            self.events.append(row)
-            self.head = sha(data)
+        self.events, self.head, self.used = read_journal(folder, limit)
 
     def append(self, kind, **details):
         row = dict(event=kind, utc=datetime.now(timezone.utc).isoformat(),
@@ -114,6 +93,7 @@ def run(folder, dispatch=False):
     with writer(folder):
         log = Journal(folder, limits["quarantine_bytes"])
         rows = log.events
+        validate_journal(rows, task)
         ledger = json.loads((HERE / "obstructions.json").read_bytes())
         review = {k: ledger[k] for k in ("review_queue", "objections")}
         if any(x["state"] not in ("pending", "unavailable", "recused") for x in review["review_queue"]):
@@ -121,6 +101,7 @@ def run(folder, dispatch=False):
 
         def report(state, reason=None):
             return dict(execution=state, certification="blocked", reason=reason, head=log.head,
+                        task_identity=task_identity(task),
                         checkpoints=sum(r["event"] == "checkpoint" for r in rows), **review)
 
         if rows and rows[-1]["event"] == "stale":
@@ -130,6 +111,7 @@ def run(folder, dispatch=False):
             node, environment, inputs = snapshot(task)
             if rows and (rows[0]["environment"] != environment or rows[0]["request"] != task):
                 raise ValueError("implementation, environment or request changed")
+            validate_journal(rows, task, [ref for _, ref in inputs])
             return node, environment, inputs
 
         try:
@@ -141,7 +123,8 @@ def run(folder, dispatch=False):
         if not rows:
             if not dispatch:
                 return report("ready")
-            log.append("accepted", request=task, environment=environment, review=review)
+            log.append("accepted", request=task, environment=environment, review=review,
+                       task_identity=task_identity(task))
         # An unmatched start under a newly acquired kernel lock has lost its owner.
         if rows[-1]["event"] == "start":
             log.append("interrupted", step=rows[-1]["step"], reason="abandoned lease")
@@ -171,15 +154,15 @@ def run(folder, dispatch=False):
             failure = metrics["failure"]
             if not failure:
                 try:
-                    match = raw == reference if i == 0 else compare(json.loads(raw), json.loads(reference))
+                    match = raw == reference if i == 0 else compare(strict_json(raw.decode("utf-8")), strict_json(reference))
                     if not match:
                         failure = "reference mismatch"
                 except ValueError:
                     failure = "invalid result"
-            if len(raw) > 65536:
+            if len(raw) > OUTPUT_LIMIT:
                 failure = "output limit"
             receipt = dict(step=step, metrics=metrics, reason=failure, length=len(raw),
-                           sha256=sha(raw), output=raw[:65536].decode(errors="replace"))
+                           sha256=sha(raw), output=raw[:OUTPUT_LIMIT].decode(errors="replace"))
             try:
                 validate()
             except (ValueError, OSError) as error:
