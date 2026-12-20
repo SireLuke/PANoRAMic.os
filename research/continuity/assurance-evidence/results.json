@@ -1,0 +1,165 @@
+{
+  "baseline": {
+    "active_step": null,
+    "certification": "blocked",
+    "charges": {
+      "sapadal_001": 1,
+      "sapadal_002": 1,
+      "sapadal_003": 1
+    },
+    "checkpoints": 3,
+    "environment": {
+      "node_sha256": "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "runner": "8e0d276cfe80ae4fb5f9fb3a157c1aa6602ff81fe7656f0c4235aab9e7add749",
+      "worker": "3095a66924987f25a177e03b668d06afca1249a93613ef61dacf7d86d3a52b82"
+    },
+    "event_count": 7,
+    "execution": "complete",
+    "journal_head": "97eaa3d16af0acf63676784e91fbec07e4f3828cd1db91ed5beb22cc9eb6a1e4",
+    "manifest_sha256": "020b9791c6792651a5ae8bc1a88f182ac227b17d0d0f5d9612984051d79dbcba",
+    "quarantine_bytes": 46790,
+    "schema": "pan.continuity.assurance/v1",
+    "source_commit": "2d0d19bf0c4f8a0c58a934e7ee0acb6309ea2c39",
+    "source_steps": [
+      {
+        "code": "f75f8b5a77ec057d9abccc211ce000d388fec9b1d42b78dc60ba94829c0e9f98",
+        "id": "sapadal_001",
+        "reference": "ef54517f8e3e1201a20f55cd4d97a3e4fd7b965676603f922d57d85ba87f50b6"
+      },
+      {
+        "code": "df5994c197b9adc39a1198bb40b3be8a0dc6feb0d53ca2d572b56a798e8841a7",
+        "id": "sapadal_002",
+        "reference": "dd6f605b8cfde0ae3219f7e4837793a21f62adb47a8b2b3f35faa85d705d0900"
+      },
+      {
+        "code": "cc28dee4bc12f9cbccdcc546d14d016a61e53392f7efb4bea2282068e709e58f",
+        "id": "sapadal_003",
+        "reference": "987ccd79a6c959117a8a5c06bbff2805867dd0da780f279b6e5a28a4002acab5"
+      }
+    ],
+    "task_identity": "028a75f91b0d4f32debbd3e650bcf0d01a2083535281e7fece9581d2670a472c"
+  },
+  "baseline_commit": "e0565c925ad0ac3166b3e81488c02d55b93a0597",
+  "branch": "research/pan-continuity-001",
+  "candidate": {
+    "active_step": null,
+    "certification": "blocked",
+    "charges": {
+      "sapadal_001": 1,
+      "sapadal_002": 2,
+      "sapadal_003": 1
+    },
+    "checkpoints": 3,
+    "environment": {
+      "assurance": "1fedb545b1dc5343a17acf20f112096bd7109fa4a9583a5562bf8ce5b1222dbe",
+      "node_sha256": "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "runner": "28912b91fbe7a157c3448eac165ffabc5df4f8252e26269af3ee1f73eb58096b",
+      "worker": "a368358aaada3c92672a1146db14dedd511e924bd57bb0b8237637baffca7acc"
+    },
+    "event_count": 9,
+    "execution": "complete",
+    "journal_head": "afa9f78dc18fdcc59c5cfd274e04cd68d803dcfd3e760e5566122404fb11d17e",
+    "manifest_sha256": "020b9791c6792651a5ae8bc1a88f182ac227b17d0d0f5d9612984051d79dbcba",
+    "quarantine_bytes": 47593,
+    "schema": "pan.continuity.assurance/v1",
+    "source_commit": "2d0d19bf0c4f8a0c58a934e7ee0acb6309ea2c39",
+    "source_steps": [
+      {
+        "code": "f75f8b5a77ec057d9abccc211ce000d388fec9b1d42b78dc60ba94829c0e9f98",
+        "id": "sapadal_001",
+        "reference": "ef54517f8e3e1201a20f55cd4d97a3e4fd7b965676603f922d57d85ba87f50b6"
+      },
+      {
+        "code": "df5994c197b9adc39a1198bb40b3be8a0dc6feb0d53ca2d572b56a798e8841a7",
+        "id": "sapadal_002",
+        "reference": "dd6f605b8cfde0ae3219f7e4837793a21f62adb47a8b2b3f35faa85d705d0900"
+      },
+      {
+        "code": "cc28dee4bc12f9cbccdcc546d14d016a61e53392f7efb4bea2282068e709e58f",
+        "id": "sapadal_003",
+        "reference": "987ccd79a6c959117a8a5c06bbff2805867dd0da780f279b6e5a28a4002acab5"
+      }
+    ],
+    "task_identity": "028a75f91b0d4f32debbd3e650bcf0d01a2083535281e7fece9581d2670a472c"
+  },
+  "code_commit": "0baa6998e1a1c1fa92beaa8571c1f268306fa73c",
+  "commands": {
+    "assurance_tests": "python -B -m unittest test_replay test_assurance -v",
+    "baseline_tests": "python -B test_replay.py -v",
+    "capture": "test_assurance.CHILD, crash / status / status / run / run in fresh processes",
+    "verify": "python -I -B assurance.py <quiescent-journal> --expected-head <separately-kept-head>"
+  },
+  "crash": {
+    "exit_code": 73
+  },
+  "duplicate_terminal_unchanged": true,
+  "execution_provenance": "local",
+  "interruption": {
+    "certification": "blocked",
+    "checkpoints": 1,
+    "execution": "pending",
+    "head": "dd7ff88b1530ef1b932b478c480ebd5096d538f371ce801decc548eced64e399",
+    "objections": [],
+    "reason": null,
+    "review_queue": [
+      {
+        "bench": "Diablo",
+        "question": "Check recovery failures and resource enforcement independently.",
+        "state": "pending"
+      },
+      {
+        "bench": "Cosmo",
+        "question": "Later machine-side audit of evidence and replay lineage.",
+        "state": "unavailable"
+      },
+      {
+        "bench": "Val",
+        "question": "Review the proposed scope of invalidation and authority.",
+        "state": "pending"
+      }
+    ],
+    "task_identity": "028a75f91b0d4f32debbd3e650bcf0d01a2083535281e7fece9581d2670a472c"
+  },
+  "repository": "SireLuke/PANoRAMic.os",
+  "runtime": {
+    "node": "v24.21.0",
+    "python": "3.14.7"
+  },
+  "schema": "pan.continuity.assurance-results/v1",
+  "terminal": {
+    "certification": "blocked",
+    "checkpoints": 3,
+    "execution": "complete",
+    "head": "afa9f78dc18fdcc59c5cfd274e04cd68d803dcfd3e760e5566122404fb11d17e",
+    "objections": [],
+    "reason": null,
+    "review_queue": [
+      {
+        "bench": "Diablo",
+        "question": "Check recovery failures and resource enforcement independently.",
+        "state": "pending"
+      },
+      {
+        "bench": "Cosmo",
+        "question": "Later machine-side audit of evidence and replay lineage.",
+        "state": "unavailable"
+      },
+      {
+        "bench": "Val",
+        "question": "Review the proposed scope of invalidation and authority.",
+        "state": "pending"
+      }
+    ],
+    "task_identity": "028a75f91b0d4f32debbd3e650bcf0d01a2083535281e7fece9581d2670a472c"
+  },
+  "tests": {
+    "assurance_suite": 18,
+    "baseline": 13,
+    "outcome": "PASS"
+  },
+  "utc": "2026-12-20T23:50:30+00:00"
+}
