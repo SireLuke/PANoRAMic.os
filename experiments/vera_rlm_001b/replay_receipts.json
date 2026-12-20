@@ -1,0 +1,229 @@
+{
+  "final": {
+    "calls": 3,
+    "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+    "in_flight": null,
+    "limits": {
+      "attempts": 3,
+      "calls": 3,
+      "depth": 2
+    },
+    "receipt_count": 9,
+    "receipts": 9,
+    "schema": "pan.vera-rlm-001/v2",
+    "source": "vera-rlm-001b/archived-stale-review/v1",
+    "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+    "tasks": {
+      "r": {
+        "attempts": 0,
+        "feedback": null,
+        "span": [
+          0,
+          3
+        ],
+        "status": "failed"
+      },
+      "r0": {
+        "attempts": 3,
+        "feedback": "verifier_rejected",
+        "span": [
+          0,
+          1
+        ],
+        "status": "failed"
+      },
+      "r1": {
+        "attempts": 0,
+        "feedback": null,
+        "span": [
+          1,
+          3
+        ],
+        "status": "ready"
+      }
+    },
+    "verifier_contract_pin": "743ce78af724178f6bdce117df7cd62a6a85fc96572a4e3990682060163f276e",
+    "worker_contract_pin": "7baa5dcab0b7a83b9048eb8bdc89b44f9b7fd36f19acd2acc7b176e465cb0852",
+    "worker_identity": "vera-rlm-001b/stale-review-control/v1"
+  },
+  "head": "651923650b17de5fef44ca23d48350c247fe2c21a67c66d45a8c14e065837e4d",
+  "interruption": {
+    "calls": 2,
+    "exit_code": 17,
+    "head": "2b33dc7bc5cd58adf8da3160618444961327416e925b227c8afe7a8872c3dfb6",
+    "in_flight": {
+      "call": 2,
+      "task": "r0"
+    },
+    "receipt_count": 5,
+    "root_status": "waiting"
+  },
+  "receipts": [
+    {
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "configuration": {
+        "limits": {
+          "attempts": 3,
+          "calls": 3,
+          "depth": 2
+        },
+        "schema": "pan.vera-rlm-001/v2",
+        "source": "vera-rlm-001b/archived-stale-review/v1",
+        "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+        "verifier_contract_pin": "743ce78af724178f6bdce117df7cd62a6a85fc96572a4e3990682060163f276e",
+        "worker_contract_pin": "7baa5dcab0b7a83b9048eb8bdc89b44f9b7fd36f19acd2acc7b176e465cb0852",
+        "worker_identity": "vera-rlm-001b/stale-review-control/v1"
+      },
+      "event": "initialized",
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r"
+    },
+    {
+      "children": [
+        "r0",
+        "r1"
+      ],
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "event": "delegated",
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "span": [
+        0,
+        3
+      ],
+      "task": "r"
+    },
+    {
+      "call": 1,
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "context": {
+        "feedback": null,
+        "fixture": "vera-rlm-001b/archived-stale-review/v1",
+        "records": [
+          {
+            "id": "exclusion-review-r1",
+            "status": "stale"
+          }
+        ],
+        "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+        "span": [
+          0,
+          1
+        ],
+        "task": "r0"
+      },
+      "event": "worker_started",
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r0",
+      "tool": "select_fixture_evidence",
+      "worker_identity": "vera-rlm-001b/stale-review-control/v1"
+    },
+    {
+      "call": 1,
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "event": "verifier_rejected",
+      "exhausted": false,
+      "proposal": {
+        "count": 1,
+        "evidence": [
+          "exclusion-review-r1"
+        ]
+      },
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r0"
+    },
+    {
+      "call": 2,
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "context": {
+        "feedback": "verifier_rejected",
+        "fixture": "vera-rlm-001b/archived-stale-review/v1",
+        "records": [
+          {
+            "id": "exclusion-review-r1",
+            "status": "stale"
+          }
+        ],
+        "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+        "span": [
+          0,
+          1
+        ],
+        "task": "r0"
+      },
+      "event": "worker_started",
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r0",
+      "tool": "select_fixture_evidence",
+      "worker_identity": "vera-rlm-001b/stale-review-control/v1"
+    },
+    {
+      "call": 2,
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "event": "interrupted",
+      "exhausted": false,
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r0"
+    },
+    {
+      "call": 3,
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "context": {
+        "feedback": "interrupted",
+        "fixture": "vera-rlm-001b/archived-stale-review/v1",
+        "records": [
+          {
+            "id": "exclusion-review-r1",
+            "status": "stale"
+          }
+        ],
+        "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+        "span": [
+          0,
+          1
+        ],
+        "task": "r0"
+      },
+      "event": "worker_started",
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r0",
+      "tool": "select_fixture_evidence",
+      "worker_identity": "vera-rlm-001b/stale-review-control/v1"
+    },
+    {
+      "call": 3,
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "event": "verifier_rejected",
+      "exhausted": true,
+      "proposal": {
+        "count": 1,
+        "evidence": [
+          "exclusion-review-r1"
+        ]
+      },
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r0"
+    },
+    {
+      "children": [
+        "r0",
+        "r1"
+      ],
+      "config_pin": "f9d32a42f6b8dea4c054e46ff7c03cdde29bd577768a7aea0bef45a4fd80efec",
+      "event": "child_failed",
+      "source": "vera-rlm-001b/archived-stale-review/v1",
+      "source_pin": "334d436fc7acb2517cd1f92a148941e36a34dc8e5a7a8579f043bec82b5e0ce2",
+      "task": "r"
+    }
+  ],
+  "resume_exit_code": 0,
+  "schema": "pan.vera/withdrawal-replay/v1",
+  "terminal_replay_exit_code": 0
+}

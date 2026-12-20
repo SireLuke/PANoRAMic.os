@@ -1,0 +1,33 @@
+name: VERA-RLM-001 deterministic replay
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vera-rlm-001.yml'
+      - 'experiments/vera_rlm_001/**'
+      - 'experiments/vera_rlm_001b/**'
+      - 'tests/test_vera_rlm_001.py'
+      - 'tests/test_vera_rlm_001b.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experiments/vera_rlm_001
+            experiments/vera_rlm_001b
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest tests.test_vera_rlm_001 tests.test_vera_rlm_001b -v
+      - run: python -B -m experiments.vera_rlm_001b.verify_replay experiments/vera_rlm_001b/replay_receipts.json
+      - run: python -B -m experiments.vera_rlm_001b.verify_replay experiments/vera_rlm_001b/replay_receipts_v2.json
