@@ -7,11 +7,12 @@ import sqlite3
 import subprocess
 import sys
 
-from .checker import (CHECK_COMMAND, NAMES, TARGET, canonical, check_artifact, check_chain,
+from .proposal import Rejected, reject_out_of_scope
+from .checker import (CHECK_COMMAND, CURRENT, NAMES, TARGET, canonical, check_artifact, check_chain,
                       checker_pin, digest, inspect, micro_signature, origin, plan, proposal_matches, require)
 
 TERMINAL = {"approval_requested", "worker_failed", "test_failed", "attempts_exhausted"}
-SCHEMA = "pan.vera/engineering-run/v1"
+SCHEMA = CURRENT
 
 
 @contextmanager
@@ -61,7 +62,7 @@ def run_tests(before, patch):
                                text=True, encoding="utf-8", capture_output=True, timeout=10, check=False)
     if completed.returncode != 0:
         return {"command": CHECK_COMMAND, "exit": completed.returncode,
-                "diagnostic": completed.stderr[-1024:].strip()}
+                "diagnostic": "allowlisted-check-failed"}
     return {"command": CHECK_COMMAND, "exit": 0, "observed": json.loads(completed.stdout)}
 
 
@@ -87,14 +88,18 @@ def step(conn, rows, before, worker):
             return
         append(conn, rows, "worker_started", {**worker.identity, "attempt": len(starts) + 1})
         rows = receipts(conn)
-        stats = None
         try:
-            proposal, stats = worker.propose()
+            proposal, stats, raw = worker.propose()
+            if not proposal_matches(proposal):
+                reject_out_of_scope(proposal, raw)
             patch = compile_patch(before, proposal)
-        except Exception as exc:
-            append(conn, rows, "worker_failed", {"reason": type(exc).__name__, "measurements": stats})
+        except Rejected as exc:
+            append(conn, rows, "worker_failed", exc.details)
             return
-        append(conn, rows, "modified", {"proposal": proposal, "patch": patch, "measurements": stats})
+        except Exception:
+            append(conn, rows, "worker_failed", Rejected("worker-error").details)
+            return
+        append(conn, rows, "modified", {"proposal": proposal, "patch": patch, "measurements": stats, "raw": raw})
     elif last == "modified":
         test = run_tests(before, rows[-1]["data"]["patch"])
         append(conn, rows, "tested" if test["exit"] == 0 else "test_failed", test)

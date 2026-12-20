@@ -16,7 +16,7 @@ The ledger lives at an operator-selected SQLite path outside the approved checko
 
 Observed Windows inventory was Ryzen 5 5600X, Radeon RX 6600, 51,461,881,856 bytes of system RAM and Ollama 0.40.17. Ollama reported the installed 1.9 GB Qwen 2B and 2.5 GB Phi mini artifacts. The adapter uses these two local tags, a serialized one-worker schedule, 2,048 context tokens, up to 256 generated tokens, a 64 KiB response cap, and a 30-second socket inactivity timeout. GPU residency, peak memory, energy and model quality outside this fixture were unmeasured.
 
-The first revision used an ordered path array. Both proposals failed closed and produced no patch. A diagnostic rerun observed Qwen omitting the `skills/` segment and Phi returning the paths in inventory order. The second revision used explicit label keys and an enum of approved relative paths. The manifest and semantic verifier kept the same target edit.
+The first revision used an ordered path array. Both proposals failed closed and produced no patch. A diagnostic rerun observed Qwen omitting the `skills/` segment and Phi returning the paths in inventory order. The second revision used explicit label keys and an enum of approved relative paths. The target edit stayed fixed. Prompt, schema and response representation changed together, so the observations do not isolate the effect of named fields.
 
 | Interface | Model | Outcome | Proposal wall time | Prompt / output tokens |
 | --- | --- | --- | ---: | ---: |
@@ -25,7 +25,7 @@ The first revision used an ordered path array. Both proposals failed closed and 
 | Named map | Qwen 2B | Verified patch, pending review | 6,784 ms | 148 / 76 |
 | Named map | Phi mini | Verified patch, pending review | 13,250 ms | 139 / 99 |
 
-These are one-shot sequential trials per model and interface. Model order and warmup were uncontrolled. Treat both successful models as qualified only for this fixture. Benchmark or review a new task before widening responsibilities. Preserve the failed traces and treat interface improvements as explicit reviewed revisions.
+These are one-shot observations per model and interface. Model order and warmup were uncontrolled. The runs establish successful proposals on this fixture. Benchmark or review a new task before widening responsibilities. Preserve the failed traces and treat interface improvements as explicit reviewed revisions.
 
 - [Initial Qwen receipt](evidence/initial-qwen.json) · [Initial Phi receipt](evidence/initial-phi.json)
 - [Verified Qwen receipt and micro-signature](evidence/qwen.json) · [Verified Phi receipt and micro-signature](evidence/phi.json)
@@ -51,3 +51,5 @@ python -I -B experiments/vera_rlm_002/checker.py --repo . --verify live-receipt.
 ```
 
 [VERA-SCOPE-001 proposed governance](VERA_SCOPE_001.md) · [Proposed micro-signature schema](micro_signature.schema.json) · [Deferred PAN-PCE-001 and PAN-CEA-001 backlog](RESEARCH_BACKLOG.md)
+
+See [VERA-RLM-003 audit closure](AUDIT_CLOSURE.md) for the new redacted receipt format, reconciliation of #340, and cache inventory.

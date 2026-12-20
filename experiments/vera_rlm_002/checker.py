@@ -23,6 +23,14 @@ DEPENDENCIES = dict(zip(NAMES, (
 TASK = "commons-five-skill-links/v1"
 CHECK_COMMAND = ["python", "-I", "-B", "checker.py", "--test"]
 LIMIT = 65_536
+LEGACY = "pan.vera/engineering-run/v1"
+CURRENT = "pan.vera/engineering-run/v2"
+LEGACY_CHECKER = "9d27d1d689ba11711c46082faea5f162ba7de89fff4de7e6f937286d09972a80"
+CLAIMS = {"model": "self-reported-by-runner", "model_digest": "self-reported-by-daemon",
+          "timing": "self-reported-by-runner", "token_counts": "self-reported-by-daemon"}
+REJECTIONS = {"duplicate-keys", "invalid-json", "invalid-output-type", "invalid-output-encoding",
+              "proposal-too-large", "proposal-too-deep", "incomplete-output", "wrong-proposal-shape",
+              "out-of-scope-proposal", "worker-error"}
 
 
 def require(valid, message):
@@ -92,9 +100,16 @@ def proposal_matches(proposal):
     return proposal == {"links": {name: f"skills/{name}/SKILL.md" for name in NAMES}}
 
 
-def plan():
-    return {"task": TASK, "target": TARGET, "attempts": 2, "test_command": CHECK_COMMAND,
-            "checker_pin": checker_pin()}
+def checker_pin_for(schema):
+    return LEGACY_CHECKER if schema == LEGACY else checker_pin()
+
+
+def plan(schema=CURRENT):
+    result = {"task": TASK, "target": TARGET, "attempts": 2, "test_command": CHECK_COMMAND,
+              "checker_pin": checker_pin_for(schema)}
+    if schema == CURRENT:
+        result["receipt_schema"] = CURRENT
+    return result
 
 
 def origin():
@@ -113,7 +128,7 @@ def check_chain(rows):
     return previous
 
 
-def check_artifact(before, rows, *, complete=True):
+def check_artifact(before, rows, *, complete=True, schema=CURRENT):
     head = check_chain(rows)
     suffix = ["worker_started", "modified", "tested"]
     prefix = ["inspected", "planned"]
@@ -122,28 +137,33 @@ def check_artifact(before, rows, *, complete=True):
     normal = prefix + suffix + terminal
     interrupted = prefix + ["worker_started", "interrupted"] + suffix + terminal
     require(names in (normal, interrupted), "unexpected successful transition sequence")
-    require(rows[0]["data"] == origin() and rows[1]["data"] == plan(), "authorization or origin changed")
+    require(rows[0]["data"] == origin() and rows[1]["data"] == plan(schema), "authorization or origin changed")
     started, modified, tested = rows[-len(terminal)-3:len(rows)-len(terminal)]
     model = started["data"]
     require(model["attempt"] == (2 if names == interrupted else 1)
             and re.fullmatch(r"[0-9a-f]{64}", model["model_digest"])
             and re.fullmatch(r"[0-9a-f]{64}", model["worker_contract_pin"]), "missing model provenance")
+    if schema == CURRENT:
+        require(model.get("claims") == CLAIMS, "model claims must be explicitly self-reported")
     if names == interrupted:
         require(rows[2]["data"] == {**model, "attempt": 1}
                 and rows[3]["data"] == {"attempt": 1}, "invalid recovery provenance")
     data = modified["data"]
+    if schema == CURRENT:
+        check_raw(data["raw"], required=True)
+        check_measurements(data["measurements"])
     require(proposal_matches(data["proposal"]), "worker proposal does not support the patch")
     outcome = check_edit(before, data["patch"])
     require(tested["data"] == {"command": CHECK_COMMAND, "exit": 0, "observed": outcome},
             "test receipt disagrees with independent replay")
     if complete:
-        require(rows[-2]["data"] == {"checker_pin": checker_pin(), "patch_sha256": outcome["patch_sha256"]}
+        require(rows[-2]["data"] == {"checker_pin": checker_pin_for(schema), "patch_sha256": outcome["patch_sha256"]}
                 and rows[-1]["data"] == {"state": "pending_human_review"},
                 "verification or authority receipt differs")
     return head, outcome
 
 
-def micro_signature(rows):
+def micro_signature(rows, schema=CURRENT):
     model = next(row["data"] for row in rows if row["event"] == "worker_started")
     patch = next(row["data"]["patch"] for row in rows if row["event"] == "modified")
     return {
@@ -154,7 +174,7 @@ def micro_signature(rows):
             {"id": "github:SireLuke", "kind": "human", "role": "source contributor",
              "basis": "repository-recorded", "evidence": AUTHOR_REVISION},
             {"id": model["model"] + "@" + model["model_digest"], "kind": "ai", "role": "patch proposal",
-             "basis": "observed-run", "evidence": model["worker_contract_pin"]},
+             "basis": "observed-run" if schema == LEGACY else "self-reported", "evidence": model["worker_contract_pin"]},
             {"id": "Codex", "kind": "ai", "role": "harness construction",
              "basis": "declared", "evidence": "VERA-RLM-002"},
         ],
@@ -168,10 +188,68 @@ def micro_signature(rows):
     }
 
 
+def check_raw(raw, *, required=False):
+    if raw is None and not required:
+        return
+    require(type(raw) is dict and set(raw) == {"bytes", "sha256"} and type(raw["bytes"]) is int
+            and 0 <= raw["bytes"] <= LIMIT and re.fullmatch(r"[0-9a-f]{64}", raw["sha256"]),
+            "invalid raw-output fingerprint")
+
+
+def check_measurements(values):
+    require(type(values) is dict and set(values) == {"elapsed_ms", "prompt_tokens", "output_tokens"}
+            and type(values["elapsed_ms"]) is int and values["elapsed_ms"] >= 0
+            and all(values[field] is None or (type(values[field]) is int and 0 <= values[field] <= LIMIT)
+                    for field in ("prompt_tokens", "output_tokens")), "invalid reported measurements")
+
+
+def check_rejection(data):
+    require(set(data) == {"code", "raw", "issues", "omitted"}
+            and data["code"] in REJECTIONS and type(data["issues"]) is list and len(data["issues"]) <= 32
+            and type(data["omitted"]) is int and 0 <= data["omitted"] <= 2048, "invalid rejection receipt")
+    code = data["code"]
+    check_raw(data["raw"], required=code not in {"worker-error", "invalid-output-type", "invalid-output-encoding"})
+    require(bool(data["issues"]) == (code in {"duplicate-keys", "out-of-scope-proposal"})
+            and (not data["omitted"] or code == "duplicate-keys"), "inconsistent rejection details")
+    for issue in data["issues"]:
+        if code == "duplicate-keys":
+            require(set(issue) == {"scope", "field", "kind", "occurrences", "groups"}
+                    and issue["scope"] in {"root", "links", "other"}
+                    and issue["field"] in (*NAMES, "links", "other")
+                    and issue["kind"] in {"duplicate-identical", "duplicate-conflicting"}
+                    and type(issue["occurrences"]) is int and 2 <= issue["occurrences"] <= 2048
+                    and type(issue["groups"]) is int and 1 <= issue["groups"] <= 2048,
+                    "invalid redacted duplicate detail")
+        else:
+            require(set(issue) == {"field", "kind"} and issue["field"] in (*NAMES, "other")
+                    and issue["kind"] in {"unknown-field", "missing-link", "target-withheld", "wrong-approved-target"},
+                    "invalid redacted rejection detail")
+
+
 def verify_export(repo, artifact):
-    require(artifact["schema"] == "pan.vera/engineering-run/v1", "unsupported export")
-    head, outcome = check_artifact(inspect(repo), artifact["receipts"])
-    require(artifact["head"] == head and artifact["micro_signature"] == micro_signature(artifact["receipts"]),
+    schema = artifact["schema"]
+    require(schema in {LEGACY, CURRENT}, "unsupported export")
+    before = inspect(repo)
+    rows = artifact["receipts"]
+    if schema == CURRENT and rows and rows[-1]["event"] == "worker_failed":
+        head = check_chain(rows)
+        sequence = [row["event"] for row in rows]
+        require(sequence in (["inspected", "planned", "worker_started", "worker_failed"],
+                             ["inspected", "planned", "worker_started", "interrupted", "worker_started", "worker_failed"]),
+                "unexpected rejected transition sequence")
+        model = rows[-2]["data"]
+        require(rows[0]["data"] == origin() and rows[1]["data"] == plan()
+                and model.get("claims") == CLAIMS and model["attempt"] == len(rows) // 2 - 1
+                and re.fullmatch(r"[0-9a-f]{64}", model["model_digest"])
+                and re.fullmatch(r"[0-9a-f]{64}", model["worker_contract_pin"]), "rejected run provenance differs")
+        if len(rows) == 6:
+            require(rows[2]["data"] == {**model, "attempt": 1}
+                    and rows[3]["data"] == {"attempt": 1}, "invalid rejected-run recovery provenance")
+        require(artifact["head"] == head and "micro_signature" not in artifact, "rejected export differs")
+        check_rejection(rows[-1]["data"])
+        return {"state": "rejected", "code": rows[-1]["data"]["code"], "head": head}
+    head, outcome = check_artifact(before, rows, schema=schema)
+    require(artifact["head"] == head and artifact["micro_signature"] == micro_signature(rows, schema),
             "export or provenance fields differ")
     return outcome
 

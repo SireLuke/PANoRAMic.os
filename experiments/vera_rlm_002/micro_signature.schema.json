@@ -94,6 +94,7 @@
             "enum": [
               "repository-recorded",
               "observed-run",
+            "self-reported",
               "declared",
               "uncertain-influence",
               "coincidental-similarity",

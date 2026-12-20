@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 from time import perf_counter
 
-from .checker import NAMES, bounded_text, canonical, digest, require, text_hash
+from .proposal import Rejected, parse_submission, raw_reference
+from .checker import CLAIMS, NAMES, bounded_text, canonical, digest, require, text_hash
 
 MODELS = ("qwen3.5:2b-q4_K_M", "phi4-mini:latest")
 OPTIONS = {"num_ctx": 2048, "num_predict": 256, "temperature": 0, "seed": 42}
@@ -49,9 +50,10 @@ class LocalWorker:
                 "local model metadata unavailable")
         pin = item["digest"]
         require(re.fullmatch(r"[0-9a-f]{64}", pin), "invalid installed model digest")
-        self.identity = {"model": model, "model_digest": pin, "model_bytes": item["size"],
+        self.identity = {"model": model, "model_digest": pin, "model_bytes": item["size"], "claims": CLAIMS,
                          "worker_contract_pin": digest({"prompt": PROMPT, "schema": SCHEMA, "options": OPTIONS,
-                                                        "adapter": text_hash(bounded_text(Path(__file__)))})}
+                                                        "adapter": text_hash(bounded_text(Path(__file__))),
+                                                        "parser": text_hash(bounded_text(Path(__file__).with_name("proposal.py")))})}
 
     def propose(self):
         task = {"labels": NAMES, "target_inventory": TARGETS}
@@ -61,11 +63,11 @@ class LocalWorker:
             "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": canonical(task)}],
             "format": SCHEMA, "options": OPTIONS, "stream": False, "think": False,
         })
-        require(response.get("done") is True and response.get("done_reason") != "length",
-                "local proposal was incomplete")
         message = response["message"]["content"]
-        require(isinstance(message, str) and len(message.encode("utf-8")) <= 2048, "proposal exceeds 2048 bytes")
-        stats = {"elapsed_ms": round((perf_counter() - start) * 1000),
-                 "prompt_tokens": response.get("prompt_eval_count"),
-                 "output_tokens": response.get("eval_count")}
-        return json.loads(message), stats
+        if response.get("done") is not True or response.get("done_reason") == "length":
+            raise Rejected("incomplete-output", raw=raw_reference(message))
+        stats = {"elapsed_ms": round((perf_counter() - start) * 1000)}
+        for dest, name in (("prompt_tokens", "prompt_eval_count"), ("output_tokens", "eval_count")):
+            count = response.get(name)
+            stats[dest] = count if type(count) is int and 0 <= count <= 65_536 else None
+        return parse_submission(message, stats)
