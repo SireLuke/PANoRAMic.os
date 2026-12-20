@@ -150,6 +150,12 @@ class GeometryContractTests(TestCase):
                     with self.assertRaises(IndexError):
                         geometry.root_id(invalid)
 
+    def test_registered_geometry_rejects_a_valid_shaped_coordinate_edit(self):
+        payload = json.loads(build_a3().serialize())
+        payload["roots"][0]["coordinates"][0] = "1/2"
+        with self.assertRaisesRegex(ValueError, "disagrees with registered geometry"):
+            deserialize_geometry(json.dumps(payload))
+
     def test_deserialization_rejects_invalid_and_tampered_snapshots(self):
         for body in ("[]", "{", " " * 65537, b"{}"):
             with self.assertRaises(ValueError):

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Root geometry · PAN View Ladder</title>
+  <style>
+    :root { color-scheme: light dark; font: 100% system-ui, sans-serif; }
+    main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin: 1rem 0; }
+    canvas {
+      display: block; width: 100%; max-width: 30rem; height: auto;
+      background: #142233; border: 1px solid #5b7186; border-radius: .35rem;
+    }
+    #snapshot-status[data-state="error"] { color: light-dark(#a11e25, #ffacb0); }
+    select, input { font: inherit; max-width: 100%; }
+    output { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>View Ladder root geometry</h1>
+    <label for="snapshot-file">Root snapshot (.json)</label>
+    <input id="snapshot-file" type="file" accept=".json,application/json">
+    <p id="snapshot-status" role="status" data-state="idle">Choose an exported v1 snapshot.</p>
+    <section id="root-view" hidden>
+      <p id="snapshot-summary"></p>
+      <label for="projection">
+        Projection
+        <select id="projection">
+          <option value="weighted">Weighted axes</option>
+          <option value="coordinate">First two coordinates</option>
+        </select>
+      </label>
+      <canvas id="root-canvas" width="480" height="400" role="img"
+        aria-label="Two-dimensional projection of the selected root snapshot"></canvas>
+      <p>Roots can overlap in the projection. Select a root to inspect its coordinates.</p>
+      <label for="root-index">
+        Root
+        <select id="root-index"></select>
+      </label>
+      <output id="root-point" for="root-index projection"></output>
+    </section>
+  </main>
+  <script type="module">
+    import { mountRootGeometryView } from "./rootGeometryView.mjs";
+
+    mountRootGeometryView(document);
+  </script>
+</body>
+</html>
