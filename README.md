@@ -206,6 +206,10 @@ Together, they form the planetary metabolism and circulation engine of PANoRAMic
 
 ---
 
+PANoRAMic.os develops reproducible computational and geometric research spanning the Leech lattice, binary association structures, �-orbifold constructions, Griess-algebra structure, Monster actions and related E₈/Gosset geometry. Mathematical claims are separated into imported theory, direct computation, formal verification and conjecture, with reproducible evidence and independent review attached where available.
+
+---
+
 👤 Founding Author
 
 PANoRAMic.os was originally conceptualized and created by Lucas Thouvenell.
