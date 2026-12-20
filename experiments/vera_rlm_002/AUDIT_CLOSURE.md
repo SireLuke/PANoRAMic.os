@@ -35,6 +35,10 @@ The last checker applies to 1e4f67b7. The comparison used git archive at ebb8eaa
 
 The first-parent introduction was c54e05540d2dd2cbb91c873bd71d2e0c69916a09, titled “fix: handle relation classes absent from upper-triangle suffixes (#223)”. The corresponding branch commit 4ebe819a also touched it. No explicit tracking rationale was found in that commit message or in the scanned workflow and documentation paths. Installed platform-specific cache content, multiple previous-runtime copies and weak regeneration provenance warrant a separate inventory/SBOM and license review, including package completeness, native binary origins, ignore rules, and repository size. **NOT_TESTED:** binary authenticity, complete license compliance, and reproducibility from a pinned manifest. **BLOCKED pending Lucas authorization:** any cleanup or history rewrite. This turn left the cache intact and filed no issue.
 
+## Hosted replay note
+
+The first hardening run exposed a sparse-checkout omission. The action-pin test reads the workflow file, which was outside the hosted sparse selection. The follow-up includes .github/workflows. The pinned checkout and setup actions also emitted a Node 20 target warning under the runner's forced Node 24. Runtime-version migration is outside this audit closure.
+
 ## Reproduce #341
 
     python -B -m unittest tests.test_vera_rlm_002 -v
