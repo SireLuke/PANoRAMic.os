@@ -1,6 +1,8 @@
+export const ROOT_GEOMETRY_SCHEMA = "pan.root-geometry/v1";
+
 /** Project a v1 root snapshot onto two caller-supplied axes for display. */
 export function projectRootSnapshot(snapshot, axes) {
-  if (snapshot?.schema !== "pan.root-geometry/v1" ||
+  if (snapshot?.schema !== ROOT_GEOMETRY_SCHEMA ||
       !Number.isInteger(snapshot.dimension) || snapshot.dimension < 1 ||
       !Array.isArray(snapshot.roots) || snapshot.roots.length !== snapshot.rootCount ||
       typeof snapshot.geometry !== "string") {
@@ -27,10 +29,11 @@ export function projectRootSnapshot(snapshot, axes) {
 }
 
 function parseRational(value) {
-  if (typeof value !== "string" || !/^-?(0|[1-9][0-9]*)(\/[1-9][0-9]*)?$/.test(value)) {
+  const match = typeof value === "string" && /^(-?(?:0|[1-9][0-9]*))(?:\/([1-9][0-9]*))?$/.exec(value);
+  if (!match || match[0] !== value) {
     throw new TypeError("expected a rational coordinate");
   }
-  const [numerator, denominator = "1"] = value.split("/");
+  const [, numerator, denominator = "1"] = match;
   const n = Number(numerator);
   const d = Number(denominator);
   if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d)) {
