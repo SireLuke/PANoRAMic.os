@@ -10,6 +10,7 @@ import time
 import uuid
 
 import observer as o
+import verification
 
 HERE = Path(__file__).resolve().parent
 
@@ -100,20 +101,27 @@ def main():
     parser.add_argument("mode", choices=("run", "verify"))
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--commitments", required=True, type=Path)
+    parser.add_argument("--inventory", type=Path)
+    parser.add_argument("--partial", choices=o.CONDITIONS, metavar="CONDITION")
     parser.add_argument("--ollama-exe", type=Path)
     parser.add_argument("--models", type=Path)
     args = parser.parse_args()
+    if args.mode == "verify":
+        try:
+            o.require(args.inventory is not None, "expected inventory is required (--inventory)")
+            evidence, commitments = args.evidence.resolve(), args.commitments.resolve()
+            o.require(not evidence.is_relative_to(commitments) and not commitments.is_relative_to(evidence),
+                      "commitments must be outside the trial directory")
+            receipt = verification.verify_inventory(evidence, commitments, args.inventory, args.partial)
+        except verification.EVIDENCE_ERRORS as error:
+            print(o.canonical(dict(status="REJECTED", reason=str(error))).decode(), file=sys.stderr)
+            return 1
+        print(o.canonical(receipt).decode())
+        return 3 if args.partial else 0
+    o.require(args.inventory is None and args.partial is None, "verification options require verify mode")
     evidence, commitments = args.evidence.resolve(), args.commitments.resolve()
     o.require(not evidence.is_relative_to(commitments) and not commitments.is_relative_to(evidence),
               "commitments need separate custody outside the trial directory")
-    if args.mode == "verify":
-        for condition in o.CONDITIONS:
-            path = commitments / f"{condition}.json"
-            if path.is_file():
-                held = o.unique_json(path.read_bytes())
-                o.require(held["condition"] == condition, "wrong condition commitment file")
-                print(o.canonical(dict(condition=condition, summary=o.verify(evidence / f"{condition}.jsonl", held))).decode())
-        return
     o.require(os.name == "nt" and args.ollama_exe and args.models, "Windows and the existing Ollama paths are required")
     for path in (evidence, commitments, args.models.resolve()):
         o.require(path.drive.upper() != "B:", "the recovery drive is outside the experiment")
@@ -135,4 +143,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

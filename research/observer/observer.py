@@ -196,11 +196,16 @@ def check_events(path, expected):
             line = source.readline(BODY_LIMIT * 8)
             if not line:
                 break
-            row = unique_json(line)
-            require(canonical(row) + b"\n" == line, "noncanonical ledger")
+            try:
+                row = unique_json(line.decode("utf-8", errors="strict"))
+                require(isinstance(row, dict) and "hash" in row, "expected an object with a hash")
+                require(canonical(row) + b"\n" == line, "noncanonical ledger")
+            except (ValueError, RecursionError) as error:
+                raise Refusal(f"record {index}: {error}") from error
             value = row.pop("hash")
-            require(row["index"] == index and row["parent"] == head and digest(canonical(row)) == value,
-                    "broken ledger chain")
+            require(type(row.get("index")) is int and row["index"] == index and "parent" in row
+                    and row["parent"] == head and digest(canonical(row)) == value,
+                    f"record {index}: broken ledger chain")
             rows.append(row)
             head = value
         require(not source.read(1), "extra ledger records")
@@ -221,7 +226,10 @@ def outcome(trial, plan, raw):
 
 
 def verify(path, expected):
-    rows = check_events(path, expected)
+    return verify_records(check_events(path, expected), expected)
+
+
+def verify_records(rows, expected):
     require(len(rows) >= 2 and rows[0]["event"] == "start" and rows[-1]["event"] == "stop", "open trial")
     start = rows[0]
     require(start["schema"] == SCHEMA and start["digest"] == DIGEST and start["model"] == MODEL,
@@ -232,7 +240,7 @@ def verify(path, expected):
     events = iter(rows[1:-1])
     for sent in events:
         plan = trial.plan()
-        require(sent["event"] == "dispatch" and sent["plan"] == plan, "context or schedule differs")
+        require(sent["event"] == "dispatch" and canonical(sent["plan"]) == canonical(plan), "context or schedule differs")
         received = next(events, {})
         require(received.get("event") == "response", "missing response observation")
         if received["raw"] is None:
@@ -243,8 +251,8 @@ def verify(path, expected):
             require(bool(observed["error"]), "missing transport disposition")
         else:
             observed = outcome(trial, plan, received["raw"])
-        require(observed == received["outcome"], "response disposition differs")
-    require(rows[-1]["summary"] == trial.summary(), "final accounting differs")
+        require(canonical(observed) == canonical(received["outcome"]), "response disposition differs")
+    require(canonical(rows[-1]["summary"]) == canonical(trial.summary()), "final accounting differs")
     return rows[-1]["summary"]
 
 
