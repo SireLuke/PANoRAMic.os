@@ -87,11 +87,11 @@ class Journal:
         self.head = sha(data)
 
 
-def run(folder, dispatch=False):
+def run(folder, dispatch=False, *, anchored=None):
     task = authorize(HERE / "task.json")
     limits = task["limits"]
     with writer(folder):
-        log = Journal(folder, limits["quarantine_bytes"])
+        log = anchored.open(folder) if anchored else Journal(folder, limits["quarantine_bytes"])
         rows = log.events
         validate_journal(rows, task)
         ledger = json.loads((HERE / "obstructions.json").read_bytes())
@@ -100,23 +100,42 @@ def run(folder, dispatch=False):
             raise ValueError("unknown review state")
 
         def report(state, reason=None):
-            return dict(execution=state, certification="blocked", reason=reason, head=log.head,
+            result = dict(execution=state, certification="blocked", reason=reason, head=log.head,
                         task_identity=task_identity(task),
                         checkpoints=sum(r["event"] == "checkpoint" for r in rows), **review)
+            if anchored:
+                result.update(journal_consistency="verified", execution_attestation="unestablished",
+                              independent_result_verification="pinned_reference_match" if state == "complete"
+                              else "incomplete", current_execution_eligibility="eligible")
+            return result
 
         if rows and rows[-1]["event"] == "stale":
             return report("stale", rows[-1]["reason"])
         def validate():
             authorize(HERE / "task.json")
             node, environment, inputs = snapshot(task)
+            if anchored:
+                environment = anchored.check_environment(environment)
             if rows and (rows[0]["environment"] != environment or rows[0]["request"] != task):
                 raise ValueError("implementation, environment or request changed")
             validate_journal(rows, task, [ref for _, ref in inputs])
             return node, environment, inputs
 
+        if anchored and sum(row["event"] == "checkpoint" for row in rows) == len(task["steps"]):
+            result = report("complete")
+            try:
+                validate()
+                result["current_execution_eligibility"] = "eligible"
+            except (ValueError, OSError) as error:
+                result.update(current_execution_eligibility="blocked", eligibility_reason=str(error))
+            return result
         try:
             node, environment, inputs = validate()
         except (ValueError, OSError) as error:
+            if anchored:
+                result = report("pending" if rows else "ready")
+                result.update(current_execution_eligibility="blocked", eligibility_reason=str(error))
+                return result
             if rows:
                 log.append("stale", reason=str(error))
             return report("stale" if rows else "blocked", str(error))
@@ -166,6 +185,10 @@ def run(folder, dispatch=False):
             try:
                 validate()
             except (ValueError, OSError) as error:
+                if anchored:
+                    result = report("pending")
+                    result.update(current_execution_eligibility="blocked", eligibility_reason=str(error))
+                    return result
                 log.append("stale", reason=str(error), uncommitted=receipt)
                 return report("stale", str(error))
             if failure:
@@ -177,11 +200,4 @@ def run(folder, dispatch=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["run"], ["status"]):
-        sys.exit("Use run or status")
-    try:
-        result = run(HERE / "quarantine", sys.argv[1] == "run")
-    except (OSError, ValueError, KeyError) as error:
-        result = dict(execution="blocked", certification="blocked", reason=str(error))
-    print(json.dumps(result, indent=2))
-    sys.exit(0 if result["execution"] == "complete" else 1)
+    sys.exit("Use continuity_v2.py for anchored dispatch and assurance.py to verify archived v1 receipts.")

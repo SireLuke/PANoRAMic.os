@@ -160,8 +160,8 @@ def validate_journal(rows, task, references=None):
     return {"execution": state, "checkpoints": steps, "charges": charges, "active_step": active}
 
 
-def verify(folder, expected_head):
-    """Verify a quiescent store without a writer lease or worker dispatch."""
+def pinned_inputs(*, check_working_copy=True):
+    """Resolve pinned references without using runner-reported results."""
     raw = lf((HERE / "task.json").read_bytes())
     require(sha(raw) == PIN, "unauthorized manifest")
     task = strict_json(raw)
@@ -172,10 +172,18 @@ def verify(folder, expected_head):
             path = f"experiments/{step['id']}/{filename}"
             source = subprocess.check_output(["git", "cat-file", "blob", f"{task['source_commit']}:{path}"],
                                              cwd=repo, timeout=5)
-            data = lf((repo / path).read_bytes())
-            require(sha(data) == sha(lf(source)) == step[key], "source commitment differs: " + path)
+            data = lf(source)
+            require(sha(data) == step[key], "source commitment differs: " + path)
+            if check_working_copy:
+                require(lf((repo / path).read_bytes()) == data, "working source differs: " + path)
             if key == "reference":
                 references.append(data)
+    return task, references
+
+
+def verify(folder, expected_head):
+    """Verify a quiescent legacy store without a writer lease or dispatch."""
+    task, references = pinned_inputs()
     rows, head, used = read_journal(folder, task["limits"]["quarantine_bytes"])
     require(is_hash(expected_head) and head == expected_head, "journal differs from expected head")
     report = validate_journal(rows, task, references)
