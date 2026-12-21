@@ -1,5 +1,6 @@
 """Portable verification and Windows-native integration for bounded v2 stores."""
 from copy import deepcopy
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -202,6 +203,13 @@ replay.run(folder, True, anchored=AnchoredReplay(expected, protocol.Anchor(db, e
             receipt = verify(folder, expected, commitment)
             self.assertEqual(receipt["charges"], dict(sapadal_001=1, sapadal_002=2, sapadal_003=1))
             self.assertEqual(receipt["execution_attestation"], "unestablished")
+            held = root / "held.json"
+            held.write_bytes(protocol.canonical(commitment))
+            cli = subprocess.run([sys.executable, "-I", "-B", str(replay.HERE / "continuity_v2.py"),
+                                  "verify", "--journal", str(folder), "--expectations", str(expectations),
+                                  "--held-commitment", str(held)], cwd=root, timeout=20, capture_output=True)
+            self.assertEqual(cli.returncode, 0, cli.stderr)
+            self.assertEqual(json.loads(cli.stdout), receipt)
             mismatch = deepcopy(expected)
             mismatch["environment"]["worker"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "independent expectations"):

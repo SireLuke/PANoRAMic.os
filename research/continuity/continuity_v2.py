@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import sqlite3
 import subprocess
+import sys
+
+# Isolated Python omits the script directory from the import path.
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from assurance import PIN, is_hash, pinned_inputs, require, sha
 import protocol
