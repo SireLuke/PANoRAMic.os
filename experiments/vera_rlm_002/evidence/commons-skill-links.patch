@@ -1,0 +1,9 @@
+--- a/plugins/pan-commons/README.md
++++ b/plugins/pan-commons/README.md
+@@ -1,5 +1,5 @@
+ # PAN Commons Research — PAN-PLUGIN-002
+-Version 0.1.0, skills-only opt-in. Complements Lemma Vera; does not duplicate its evidence/receipt review or connect to live Vera. Five original portable skills: research-gate, ensemble-eval, state-handoff, evidence-visualization, literature-intake. Use in Codex or relay the relevant Markdown skill to another authorized bench; other clients must support or manually load it. Not a foundation model or a runtime permission boundary.
++Version 0.1.0, skills-only opt-in. Complements Lemma Vera; does not duplicate its evidence/receipt review or connect to live Vera. Five original portable skills: [research-gate](skills/research-gate/SKILL.md), [ensemble-eval](skills/ensemble-eval/SKILL.md), [state-handoff](skills/state-handoff/SKILL.md), [evidence-visualization](skills/evidence-visualization/SKILL.md), [literature-intake](skills/literature-intake/SKILL.md). Use in Codex or relay the relevant Markdown skill to another authorized bench; other clients must support or manually load it. Not a foundation model or a runtime permission boundary.
+ 
+ ## Upstream acceleration (separate installs)
+ The upstream official catalog is https://github.com/openai/plugins/tree/main/plugins . Install individually in Codex's Plugins directory (CLI: /plugins). Review installed version, source revision, license/NOTICE, hooks, scripts, network/MCP and auth requirements before enabling. No upstream source is vendored, version pinned, license certified, installed or executed here. Source licenses do not imply free hosted services. No automatic installation or new paid services.

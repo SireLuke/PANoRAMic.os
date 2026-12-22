@@ -1,0 +1,35 @@
+name: VERA-RLM-002 bounded engineering replay
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vera-rlm-002.yml'
+      - 'experiments/vera_rlm_002/**'
+      - 'tests/test_vera_rlm_002.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            .github/workflows
+            experiments/vera_rlm_002
+            plugins/pan-commons
+            tests
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest tests.test_vera_rlm_002 -v
+      - run: python -I -B experiments/vera_rlm_002/checker.py --repo . --verify experiments/vera_rlm_002/evidence/qwen.json
+      - run: python -I -B experiments/vera_rlm_002/checker.py --repo . --verify experiments/vera_rlm_002/evidence/phi.json
+      - run: git apply --check --cached experiments/vera_rlm_002/evidence/commons-skill-links.patch
+      - run: python -I -B experiments/vera_rlm_002/checker.py --repo . --verify experiments/vera_rlm_002/evidence/qwen-receipt-v2.json
+      - run: python -I -B experiments/vera_rlm_002/checker.py --repo . --verify experiments/vera_rlm_002/evidence/duplicate-conflict-v2.json
