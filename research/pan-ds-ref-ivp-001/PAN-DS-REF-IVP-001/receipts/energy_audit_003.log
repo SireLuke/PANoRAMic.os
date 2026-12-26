@@ -1,0 +1,6 @@
+split, exponent cutoff, direct and dual counts 1.7 65.0 29424 3467
+slow_half loss 8.587731363615297e-10 relative defect 3.414291228282929e-07
+mixed_coarse loss 1.0166751932798498e-09 relative defect 0.0007183425892913199
+mixed_medium loss 1.0161201300512674e-09 relative defect 7.247488876241825e-05
+mixed_tight loss 1.0160763788172728e-09 relative defect 1.0788792815698007e-05
+mixed_algebraic loss 1.0164481012747643e-09 relative defect 0.00037591734148715255

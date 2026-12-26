@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-001\\.venv\\Scripts\\python.exe",
+    "-B",
+    "benchmark.py",
+    "runs/001"
+  ],
+  "cwd": "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-REF-IVP-001",
+  "exit": 91,
+  "stop": "wall-time limit",
+  "elapsed_seconds": 220.267,
+  "time_limit_seconds": 220,
+  "memory_limit_bytes": 2147483648,
+  "free_disk_drop_limit_bytes": 536870912,
+  "peak_job_commit_bytes": 829194240,
+  "free_disk_before": 106468765696,
+  "free_disk_after": 106466492416
+}

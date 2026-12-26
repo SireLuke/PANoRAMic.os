@@ -1,0 +1,55 @@
+{
+  "status": "PROPOSED",
+  "reference_result": "PASS_WITH_NUMERICAL_QUALIFICATIONS",
+  "prior_certified_status": "PARTIAL",
+  "matched_physical_integration": "BLOCKED",
+  "merge_authorized": false,
+  "publication_authorized": false,
+  "raw_gate_status": {
+    "reference_point": "PASS",
+    "derivatives_and_projected_masses": "PASS",
+    "fixed_point": "PASS",
+    "friedmann_constraint": "PASS",
+    "domain_and_kinetic": "PASS",
+    "energy_and_raychaudhuri": "FAIL",
+    "refinement_and_independent_trajectory": "PASS",
+    "time_resolution": "PASS",
+    "linear_and_initial_data": "PASS",
+    "omitted_fields": "PARTIAL"
+  },
+  "energy": {
+    "absolute_gate": "PASS",
+    "raw_fractional_loss": "FAIL",
+    "compensated_fractional_loss": "PASS",
+    "max_compensated_defect_over_loss": 0.0007183425892913199
+  },
+  "convergence": {
+    "stationary_cross_method": "PASS",
+    "stationary_max_velocity_difference": 8.390170072705932e-11,
+    "nominal_and_refined_mixed": "PASS",
+    "coarse_mixed_velocity_stress": "FAIL",
+    "independent_slow_gates": {
+      "slow_amplitude": {
+        "status": "PASS",
+        "max_gate_fraction": 0.01411829514823546
+      },
+      "slow_half": {
+        "status": "PASS",
+        "max_gate_fraction": 0.061494439576509685
+      },
+      "slow_velocity": {
+        "status": "PASS",
+        "max_gate_fraction": 0.1597319178062883
+      }
+    }
+  },
+  "omitted_fields": {
+    "reference_potential_force": "PARTIALLY_RESOLVED_COORDINATE_COVECTORS",
+    "physical_normal_acceleration": "BLOCKED"
+  },
+  "retained_timeouts": [
+    "benchmark_001",
+    "benchmark_002",
+    "slow_refinement_003"
+  ]
+}

@@ -1,0 +1,13 @@
+# VAL addendum on slow trajectory convergence
+
+**PASS.** All three slow-mode initial conditions now pass the frozen refinement and independent trajectory gate. I recomputed the componentwise maxima from the saved states and energies. Each nominal Radau, tighter Radau and independent BDF trajectory used identical initial scalar data, completed $\tau=0.12$, and was sampled at the same 257 times. The largest discrepancy across all comparisons was 15.98% of its tolerance, in the nominal velocity-seeded comparison. Every component was within its absolute floor in both comparisons, satisfying the frozen numerical-floor provision. [Frozen gates](VAL-GATES.md) · [Original review](VAL-REVIEW.md) · [Amplitude receipts](runs/003/slow-refinement.json) · [Velocity receipt](runs/003/slow-refinement-velocity.json)
+
+| Slow initial condition | Nominal Radau steps | Refined Radau steps | Independent BDF steps | Largest fraction of tolerance, nominal vs BDF | Largest fraction of tolerance, refined vs BDF |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full-amplitude displacement | 31 | 315 | 81 | 0.014067 | 0.014118 |
+| Half-amplitude displacement | 32 | 296 | 140 | 0.061494 | 0.061483 |
+| Velocity seed | 32 | 210 | 166 | 0.159732 | 0.159718 |
+
+The refined Radau runs tightened relative tolerance from $2\times10^{-8}$ to $2\times10^{-9}$ and halved the step cap from 0.004 to 0.002. Absolute tolerance was tightened from $3\times10^{-10}$ to $5\times10^{-11}$ for both displacement cases and to $1.5\times10^{-10}$ for the velocity retry. BDF advances a separately formulated ODE using the algebraic expanding root. Both methods share the pinned potential, coordinate map and normalization. On the common mesh, the refined Radau normalized Friedmann residual was at most $6.27\times10^{-12}$; BDF's independently recomputed Raychaudhuri integral defect was at most $3.33\times10^{-12}$. [Run 003 inputs](runs/003/run-inputs.json) · [Refinement implementation](slow_refinement.py) · [Amplitude receipts](runs/003/slow-refinement.json) · [Velocity receipt](runs/003/slow-refinement-velocity.json)
+
+The first attempt reached its 120-second limit after saving both displacement comparisons. The velocity-only retry finished in 39.053 seconds under its 90-second limit. I matched both receipts' code hashes to their corresponding refinement scripts, and the shared evaluator and comparison script to both receipts. This addendum closes the slow trajectory convergence item in the original review for the bounded reference IVP. [Original execution receipt](receipts/slow_refinement_003.json) · [Original script snapshot](runs/003/code/slow_refinement-first.py) · [Velocity retry execution receipt](receipts/slow_velocity_retry.json)

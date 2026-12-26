@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-001\\.venv\\Scripts\\python.exe",
+    "-B",
+    "energy_audit.py",
+    "runs/003",
+    "slow_half",
+    "mixed_coarse",
+    "mixed_medium",
+    "mixed_tight",
+    "mixed_algebraic"
+  ],
+  "cwd": "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-REF-IVP-001",
+  "exit": 0,
+  "stop": null,
+  "elapsed_seconds": 72.593,
+  "time_limit_seconds": 150,
+  "memory_limit_bytes": 2147483648,
+  "free_disk_drop_limit_bytes": 536870912,
+  "peak_job_commit_bytes": 828755968,
+  "free_disk_before": 106462433280,
+  "free_disk_after": 106461343744
+}

@@ -1,0 +1,17 @@
+{
+  "upstream_pin": "17e778f1a80e3e3f0ec495c77283360f00e2feb4",
+  "seed": 12262026,
+  "amplitude": 0.00002,
+  "mixed_tau": 0.012,
+  "slow_tau": 0.12,
+  "samples": 257,
+  "slow_settings": "slow",
+  "revision_reason": "Supply the stationary analytic linearization for implicit Newton iterations. The RHS, potential cutoffs, cases, windows, seed and preregistered acceptance thresholds are unchanged.",
+  "settings": {
+    "slow": {"method": "Radau", "use_reference_jacobian": true, "rtol": 2e-8, "atol": 3e-10, "max_step": 0.004, "max_displacement": 0.001},
+    "coarse": {"method": "DOP853", "rtol": 0.00002, "atol": 2e-9, "max_step": 0.0012, "max_displacement": 0.001},
+    "medium": {"method": "DOP853", "rtol": 2e-7, "atol": 1e-10, "max_step": 0.0006, "max_displacement": 0.001},
+    "tight": {"method": "DOP853", "rtol": 2e-9, "atol": 1e-11, "max_step": 0.0003, "max_displacement": 0.001},
+    "independent": {"method": "RK45", "rtol": 2e-9, "atol": 4e-11, "max_step": 0.0003, "max_displacement": 0.001}
+  }
+}
