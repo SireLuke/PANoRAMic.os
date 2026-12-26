@@ -1,0 +1,201 @@
+{
+ "verdicts": {
+  "replay_numerics": "PASS",
+  "replay_provenance_and_independence": "PARTIAL",
+  "kinetic_derivation": "PARTIAL",
+  "fixed_shear_consistency_in_reference_potential_plus_EH_metric": "FAIL",
+  "physical_consistency_full_compactification": "BLOCKED"
+ },
+ "dispositions": {
+  "PAN_DS_001": "PARTIAL",
+  "matched_physical_integration": "BLOCKED",
+  "merge_publication": "NOT AUTHORIZED"
+ },
+ "audited": {
+  "pr": 354,
+  "commit": "63add203324976248036a65ba1a17fd1dcbcbc79",
+  "upstream": "17e778f1a80e3e3f0ec495c77283360f00e2feb4"
+ },
+ "cases": [
+  {
+   "case": "stationary",
+   "raw_defect_over_loss": {
+    "recorded": null,
+    "diablo_rerun_of_submitted_code": 1.0002347417840347,
+    "diablo_evaluator": 2.7363425902205454
+   },
+   "dq_vs_stored": 3.722330690545842e-14,
+   "shear_force_dV_dalpha_max": [
+    5.825152521249118e-14,
+    6.528146951181893e-12,
+    5.360748532077555e-10
+   ],
+   "full10_shear_departure_d": [
+    1.687721088338074e-17,
+    2.884994218348147e-17,
+    6.472686969738461e-17
+   ],
+   "full10_minus_restricted_q": 7.740575130112692e-14
+  },
+  {
+   "case": "slow_amplitude",
+   "raw_defect_over_loss": {
+    "recorded": 0.005166451699178959,
+    "diablo_rerun_of_submitted_code": 0.005389819969063502,
+    "diablo_evaluator": 0.00144615725629374
+   },
+   "dq_vs_stored": 8.31174184434501e-12,
+   "shear_force_dV_dalpha_max": [
+    5.435507884813762e-07,
+    0.00029978598240261705,
+    0.020870595661824896
+   ],
+   "full10_shear_departure_d": [
+    2.5500469594640916e-09,
+    1.994554233618128e-09,
+    5.393223296776273e-09
+   ],
+   "full10_minus_restricted_q": 7.151563551104477e-09
+  },
+  {
+   "case": "slow_half",
+   "raw_defect_over_loss": {
+    "recorded": 0.014844673335578578,
+    "diablo_rerun_of_submitted_code": 0.014164355015753869,
+    "diablo_evaluator": 0.008814669920364173
+   },
+   "dq_vs_stored": 4.1798308800475325e-12,
+   "shear_force_dV_dalpha_max": [
+    2.7178341477867915e-07,
+    0.00014989643143670331,
+    0.010435548601884384
+   ],
+   "full10_shear_departure_d": [
+    1.2750629624316867e-09,
+    9.972776654492446e-10,
+    2.696674438005392e-09
+   ],
+   "full10_minus_restricted_q": 3.5757928814492905e-09
+  },
+  {
+   "case": "slow_velocity",
+   "raw_defect_over_loss": {
+    "recorded": 0.0020094171446677547,
+    "diablo_rerun_of_submitted_code": 0.0021608873040195684,
+    "diablo_evaluator": 0.0011153423347901208
+   },
+   "dq_vs_stored": 3.9388270502667476e-12,
+   "shear_force_dV_dalpha_max": [
+    4.162183448114854e-07,
+    0.00022956529112031727,
+    0.0159820310975085
+   ],
+   "full10_shear_departure_d": [
+    6.7695696322416165e-12,
+    6.998928425545566e-11,
+    2.1783578413314686e-09
+   ],
+   "full10_minus_restricted_q": 2.923204741786461e-09
+  },
+  {
+   "case": "mixed_coarse",
+   "raw_defect_over_loss": {
+    "recorded": 0.012444127925820248,
+    "diablo_rerun_of_submitted_code": 0.015411174674348811,
+    "diablo_evaluator": 0.006338506877587845
+   },
+   "dq_vs_stored": 1.530957073371124e-12,
+   "shear_force_dV_dalpha_max": [
+    2.655341508432392e-06,
+    0.0001380643992087157,
+    0.004214119100201724
+   ],
+   "full10_shear_departure_d": [
+    2.6353074072726568e-11,
+    1.4300175781817672e-10,
+    9.549765008724093e-10
+   ],
+   "full10_minus_restricted_q": 1.9394528081552998e-10
+  },
+  {
+   "case": "mixed_medium",
+   "raw_defect_over_loss": {
+    "recorded": 0.01157856646870301,
+    "diablo_rerun_of_submitted_code": 0.014370288706583852,
+    "diablo_evaluator": 0.008156431289610735
+   },
+   "dq_vs_stored": 1.361200753333705e-12,
+   "shear_force_dV_dalpha_max": [
+    2.655341508432392e-06,
+    0.00013806447610041097,
+    0.004214127824812669
+   ],
+   "full10_shear_departure_d": [
+    2.6353085149641117e-11,
+    1.43001811608157e-10,
+    9.549769375890443e-10
+   ],
+   "full10_minus_restricted_q": 1.941182354885658e-10
+  },
+  {
+   "case": "mixed_tight",
+   "raw_defect_over_loss": {
+    "recorded": 0.01404464560608636,
+    "diablo_rerun_of_submitted_code": 0.013697438922866985,
+    "diablo_evaluator": 0.007781558529093551
+   },
+   "dq_vs_stored": 1.3739822791256892e-12,
+   "shear_force_dV_dalpha_max": [
+    2.655341508432392e-06,
+    0.0001380644766685253,
+    0.004214128163247462
+   ],
+   "full10_shear_departure_d": [
+    2.6353085571212062e-11,
+    1.430018121096005e-10,
+    9.549769636098965e-10
+   ],
+   "full10_minus_restricted_q": 1.9412558529382253e-10
+  },
+  {
+   "case": "mixed_algebraic",
+   "raw_defect_over_loss": {
+    "recorded": 0.015417871411109145,
+    "diablo_rerun_of_submitted_code": 0.013485352993505752,
+    "diablo_evaluator": 0.007218376129894101
+   },
+   "dq_vs_stored": 1.4132101689288181e-12,
+   "shear_force_dV_dalpha_max": [
+    2.655341508432392e-06,
+    0.00013806445278706384,
+    0.004214124850949148
+   ],
+   "full10_shear_departure_d": [
+    2.6353049112862604e-11,
+    1.4300159775097255e-10,
+    9.54976766718782e-10
+   ],
+   "full10_minus_restricted_q": 1.9413014500717347e-10
+  }
+ ],
+ "full10_m_over_H": [
+  9.546740952410808,
+  48.92790417668753,
+  78.43733059559216,
+  88.56017700870143,
+  132.7572259301896,
+  149.3067801721179,
+  3791.9724902776097,
+  3835.982993745989,
+  3880.9329167483634,
+  7669.314857163907
+ ],
+ "unresolved": [
+  "kinetic energy of the minimised exact flux mode lambda_*(fields)",
+  "warp/lapse/shift constraint corrections",
+  "gauge reduction and compensators",
+  "18 other off-diagonal metric components assumed projected out",
+  "moving localized profiles",
+  "manuscript kinetic section not read by Diablo"
+ ]
+}

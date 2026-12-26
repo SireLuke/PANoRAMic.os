@@ -1,0 +1,4 @@
+split, exponent cutoff, direct and dual counts 1.7 65.0 29424 3467
+at fit: shear d-gradient [ 1.61393955e-16  4.36400428e-13 -3.76809694e-11]
+eps=-0.001: dU/d(dx,dy,dw)=[3.25055352e-16 4.39750371e-13 1.35557220e+01]
+eps=+0.001: dU/d(dx,dy,dw)=[ 3.20536284e-16  4.49905230e-13 -1.31156838e+01]

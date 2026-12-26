@@ -1,0 +1,434 @@
+{
+  "reference_point": {
+    "status": "PASS",
+    "evidence": {
+      "max_reference_scale_relative_error": 7.643918681354833e-07,
+      "dual_force_norm": 1.3409593727012943e-10,
+      "root_success": true
+    }
+  },
+  "derivatives_and_projected_masses": {
+    "status": "PASS",
+    "evidence": {
+      "gradient_error_relative_to_gate": {
+        "fixed_point": 0.03395300797701818,
+        "off_stationary": 0.022769785817599808,
+        "slow_amplitude": 0.05675015609217524,
+        "slow_half": 0.0654537392015312,
+        "slow_velocity": 0.09480085395164733,
+        "mixed_coarse": 0.08266601103363685,
+        "mixed_medium": 0.055460500084973725,
+        "mixed_tight": 0.14423193437769694,
+        "mixed_algebraic": 0.04070560551807772
+      },
+      "second_stencil_relative_error": 6.499198956788632e-10,
+      "comparison_to_prior_relative_error": 2.4406956518063794e-06
+    }
+  },
+  "fixed_point": {
+    "status": "PASS",
+    "evidence": {
+      "values": [
+        4.168788288214448e-15,
+        9.600403761363941e-13,
+        0.0,
+        6.938893903907228e-18
+      ],
+      "limits": [
+        1e-08,
+        1e-07,
+        1e-08,
+        1e-08
+      ],
+      "keys": [
+        "q",
+        "p",
+        "h",
+        "N"
+      ]
+    }
+  },
+  "friedmann_constraint": {
+    "status": "PASS",
+    "evidence": {
+      "stationary": 2.5230188308948223e-12,
+      "slow_amplitude": 6.150043400643325e-12,
+      "slow_half": 3.999171358681201e-12,
+      "slow_velocity": 4.718743893007062e-12,
+      "mixed_coarse": 5.230926740107331e-12,
+      "mixed_medium": 4.910442363984701e-12,
+      "mixed_tight": 4.665157093205296e-12
+    }
+  },
+  "domain_and_kinetic": {
+    "status": "PASS",
+    "evidence": {
+      "all_cases_in_declared_domain": true,
+      "metric_eigenvalues": [
+        0.9999999999999996,
+        0.9999999999999998,
+        1.0,
+        1.0,
+        1.0,
+        1.0000000000000013,
+        4.5
+      ]
+    }
+  },
+  "energy_and_raychaudhuri": {
+    "status": "FAIL",
+    "evidence": {
+      "stationary": {
+        "max_defect": 3.8595793228004876e-12,
+        "components": {
+          "energy": 2.5230188308906274e-12,
+          "raychaudhuri": 3.611135003852486e-27,
+          "uphill_energy": 3.8595793228004876e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 7.567280135845067e-12,
+        "defect_over_resolved_loss": 1.0002347417840347
+      },
+      "slow_amplitude": {
+        "max_defect": 6.150516368732035e-12,
+        "components": {
+          "energy": 6.150516368732035e-12,
+          "raychaudhuri": 6.730004754635232e-16,
+          "uphill_energy": 6.069367194072286e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 3.4234073353900385e-09,
+        "defect_over_resolved_loss": 0.005389819969063502
+      },
+      "slow_half": {
+        "max_defect": 6.058709080762128e-12,
+        "components": {
+          "energy": 3.999552981130113e-12,
+          "raychaudhuri": 5.87177161177778e-16,
+          "uphill_energy": 6.058709080762128e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 8.471023882350437e-10,
+        "defect_over_resolved_loss": 0.014164355015753869
+      },
+      "slow_velocity": {
+        "max_defect": 4.718648725500194e-12,
+        "components": {
+          "energy": 4.718648725500194e-12,
+          "raychaudhuri": 3.052230456495624e-16,
+          "uphill_energy": 2.5326407483614384e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 6.550987752262927e-09,
+        "defect_over_resolved_loss": 0.0021608873040195684
+      },
+      "mixed_coarse": {
+        "max_defect": 5.264529488957663e-12,
+        "components": {
+          "energy": 5.231550534489898e-12,
+          "raychaudhuri": 1.0195250437812503e-15,
+          "uphill_energy": 5.264529488957663e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 1.0183942578123606e-09,
+        "defect_over_resolved_loss": 0.015411174674348811
+      },
+      "mixed_medium": {
+        "max_defect": 4.9103361235737524e-12,
+        "components": {
+          "energy": 4.9103361235737524e-12,
+          "raychaudhuri": 1.0928154915578738e-15,
+          "uphill_energy": 4.228913464192513e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 1.025101781237936e-09,
+        "defect_over_resolved_loss": 0.014370288706583852
+      },
+      "mixed_tight": {
+        "max_defect": 4.664668284260934e-12,
+        "components": {
+          "energy": 4.664668284260934e-12,
+          "raychaudhuri": 1.749749094526382e-15,
+          "uphill_energy": 3.45220144561865e-12,
+          "uphill_h": 0.0
+        },
+        "loss": 1.021651208077401e-09,
+        "defect_over_resolved_loss": 0.013697438922866985
+      },
+      "mixed_algebraic": {
+        "max_defect": 4.5917696058929996e-12,
+        "components": {
+          "energy": 4.5917696058929996e-12,
+          "raychaudhuri": 2.295884951023817e-12,
+          "uphill_energy": 4.307961342583677e-12,
+          "uphill_h": 2.1540546992684876e-12
+        },
+        "loss": 1.0215015500136815e-09,
+        "defect_over_resolved_loss": 0.013485352993505752
+      }
+    }
+  },
+  "refinement_and_independent_trajectory": {
+    "status": "PASS",
+    "evidence": {
+      "nominal": "mixed_medium",
+      "refined": "mixed_tight",
+      "coarse_scope": "stress control",
+      "per_component": {
+        "mixed_coarse": {
+          "q": {
+            "max_error": 1.3336330618018757e-12,
+            "max_ratio": 0.0013322689538837061,
+            "floor_saturated": true,
+            "per_component_error": [
+              1.066737426303865e-12,
+              1.0667553099487083e-12,
+              5.32684169658384e-13,
+              5.338642145088238e-13,
+              1.3336330618018757e-12,
+              2.6691619521110213e-13,
+              5.343923107523166e-13
+            ],
+            "per_component_signal": [
+              2.226224338835433e-06,
+              9.951135984281356e-07,
+              2.5200697928699275e-07,
+              4.3230831057751743e-07,
+              1.023898300859543e-06,
+              5.682346064974865e-07,
+              6.87404489918232e-07
+            ]
+          },
+          "p": {
+            "max_error": 1.0241118675049469e-08,
+            "max_ratio": 1.0082490623182658,
+            "floor_saturated": false,
+            "per_component_error": [
+              8.193176018222222e-09,
+              8.19319482647362e-09,
+              4.095688148717934e-09,
+              4.100312769377771e-09,
+              1.0241118675049469e-08,
+              2.050237084001271e-09,
+              4.094688290095117e-09
+            ],
+            "per_component_signal": [
+              0.00013488687934754676,
+              0.00010005392604848365,
+              4.276082182667484e-05,
+              7.399217276798424e-05,
+              0.00015733022503594128,
+              0.00010438071714159043,
+              0.00011534925681863504
+            ]
+          },
+          "h": {
+            "max_error": 2.2959412149248237e-12,
+            "max_ratio": 2.2936475534126295e-06,
+            "floor_saturated": true,
+            "per_component_error": 2.2959412149248237e-12,
+            "per_component_signal": 1.000000006085844
+          },
+          "N": {
+            "max_error": 7.318798345146149e-15,
+            "max_ratio": 5.629844849677413e-07,
+            "floor_saturated": true,
+            "per_component_error": 7.318798345146149e-15,
+            "per_component_signal": 0.012000000072054404
+          },
+          "energy": {
+            "max_error": 1.6913137557139635e-11,
+            "max_ratio": 5.618982508957516e-06,
+            "floor_saturated": true,
+            "per_component_error": 1.6913137557139635e-11,
+            "per_component_signal": 3.000000036515065
+          }
+        },
+        "mixed_medium": {
+          "q": {
+            "max_error": 5.747304407324879e-13,
+            "max_ratio": 0.0005741425769268002,
+            "floor_saturated": true,
+            "per_component_error": [
+              4.604870449780436e-13,
+              4.603454846232035e-13,
+              2.297060883425602e-13,
+              2.304402327884807e-13,
+              5.747304407324879e-13,
+              1.1534822688496457e-13,
+              2.298057293809478e-13
+            ],
+            "per_component_signal": [
+              2.226224377654629e-06,
+              9.951135984281356e-07,
+              2.5200697928699275e-07,
+              4.3230831057751743e-07,
+              1.0238986434943616e-06,
+              5.68234400880441e-07,
+              6.874045341106335e-07
+            ]
+          },
+          "p": {
+            "max_error": 4.284926517325225e-09,
+            "max_ratio": 0.42185564434279604,
+            "floor_saturated": true,
+            "per_component_error": [
+              3.428154274221092e-09,
+              3.4281382899910935e-09,
+              1.71363907603767e-09,
+              1.7156056785912178e-09,
+              4.284926517325225e-09,
+              8.578692009151775e-10,
+              1.7131952679004568e-09
+            ],
+            "per_component_signal": [
+              0.00013488892867152057,
+              0.00010005528412171611,
+              4.2761846245564786e-05,
+              7.39924918885401e-05,
+              0.0001573288749061574,
+              0.00010438133860833792,
+              0.00011534926651628934
+            ]
+          },
+          "h": {
+            "max_error": 2.2959412149248237e-12,
+            "max_ratio": 2.2936475534126295e-06,
+            "floor_saturated": true,
+            "per_component_error": 2.2959412149248237e-12,
+            "per_component_signal": 1.000000006085844
+          },
+          "N": {
+            "max_error": 7.313594174718219e-15,
+            "max_ratio": 5.62584164167812e-07,
+            "floor_saturated": true,
+            "per_component_error": 7.313594174718219e-15,
+            "per_component_signal": 0.012000000072054397
+          },
+          "energy": {
+            "max_error": 1.667554982986985e-11,
+            "max_ratio": 5.540049710157667e-06,
+            "floor_saturated": true,
+            "per_component_error": 1.667554982986985e-11,
+            "per_component_signal": 3.000000036515065
+          }
+        },
+        "mixed_tight": {
+          "q": {
+            "max_error": 5.317376626970513e-13,
+            "max_ratio": 0.0005311937741160558,
+            "floor_saturated": true,
+            "per_component_error": [
+              4.247509976779937e-13,
+              4.2482098486052156e-13,
+              2.1282217049348442e-13,
+              2.1217543749191015e-13,
+              5.317376626970513e-13,
+              1.0608744245439559e-13,
+              2.1233126196099135e-13
+            ],
+            "per_component_signal": [
+              2.226224381508357e-06,
+              9.951135984281356e-07,
+              2.5200697928699275e-07,
+              4.3230831057751743e-07,
+              1.0238986364262077e-06,
+              5.682343783090637e-07,
+              6.874045523796137e-07
+            ]
+          },
+          "p": {
+            "max_error": 3.935894490154305e-09,
+            "max_ratio": 0.38749306452732923,
+            "floor_saturated": true,
+            "per_component_error": [
+              3.1487497855397714e-09,
+              3.148758973963448e-09,
+              1.5740077837523436e-09,
+              1.5757565717004957e-09,
+              3.935894490154305e-09,
+              7.878991882076481e-10,
+              1.5735084618059099e-09
+            ],
+            "per_component_signal": [
+              0.00013488930734444125,
+              0.00010005546706597858,
+              4.2762035511248396e-05,
+              7.399252933882232e-05,
+              0.00015732886717695712,
+              0.00010438141981082283,
+              0.00011534925681863504
+            ]
+          },
+          "h": {
+            "max_error": 2.2961632595297488e-12,
+            "max_ratio": 2.293869376193424e-06,
+            "floor_saturated": true,
+            "per_component_error": 2.2961632595297488e-12,
+            "per_component_signal": 1.000000006085844
+          },
+          "N": {
+            "max_error": 7.318798345146149e-15,
+            "max_ratio": 5.629844849677413e-07,
+            "floor_saturated": true,
+            "per_component_error": 7.318798345146149e-15,
+            "per_component_signal": 0.012000000072054404
+          },
+          "energy": {
+            "max_error": 1.6840306926724224e-11,
+            "max_ratio": 5.594786286521675e-06,
+            "floor_saturated": true,
+            "per_component_error": 1.6840306926724224e-11,
+            "per_component_signal": 3.000000036515065
+          }
+        }
+      },
+      "refined_improved_or_at_floor": true
+    }
+  },
+  "time_resolution": {
+    "status": "PASS",
+    "evidence": {
+      "mixed_fastest_samples_per_period": 17.477600560107298,
+      "pure_mode_samples_per_period": 1420.524262711527,
+      "slow_midpoint_extrema": {
+        "slow_amplitude": [
+          0.0,
+          0.0
+        ],
+        "slow_half": [
+          0.0,
+          0.0
+        ],
+        "slow_velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "slow_scope": "Certified resolution for deliberately seeded slow mode; fast tests are separately bounded."
+    }
+  },
+  "linear_and_initial_data": {
+    "status": "PASS",
+    "evidence": {
+      "prediction_horizons": "same pure-mode interval for amplitude, half-amplitude and velocity seeds",
+      "nonlinear_scaling_ratios": {
+        "absolute_linear_error_halving": 4.000332085987268,
+        "expansion_response_halving": 4.004033346062477
+      },
+      "cross_field_counterexample_error": [
+        2.4854791623861883e-06,
+        1.2463620694431066e-06,
+        6.240895692977383e-07
+      ]
+    }
+  },
+  "omitted_fields": {
+    "status": "PARTIAL",
+    "evidence": {
+      "force": "Original-shear force covectors, wall amplitude and their finite-difference audits saved.",
+      "zero": "The leading-flat angles are absent from this potential; b=0 is even.",
+      "acceleration": "BLOCKED: the mixed and omitted kinetic blocks and connection remain unavailable."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/home/claude/audit/05_metric_toy.py:34: RuntimeWarning: invalid value encountered in sqrt
+  H=np.sqrt((0.5*(du*du+ds*ds*full)+0.5*u*u+s*S*full+kappa*s*s/2*full+0.05)/3)
+trace identity max rel error 3.833799944175098e-11
+nonzero Gamma^a_ij: []
+Gamma^a_{i a}: [(a0, 1), (a1, 1), (a2, 1)]
+K^aa: [2*exp(2*q0)*exp(-2*q2), 2*exp(2*q1)*exp(-2*q3), 2*exp(-2*q4)*exp(2*q5)]
+kappa=400.0 full=0: max|s|=0.000e+00 final u=+1.776e-04 residual_s at t0=2.5438e-02
+kappa=400.0 full=1: max|s|=1.249e-04 final u=+2.002e-04 residual_s at t0=2.5438e-02
+kappa=-1.0 full=0: max|s|=0.000e+00 final u=+2.646e-03 residual_s at t0=2.5438e-02
+kappa=-1.0 full=1: max|s|=7.162e-01 final u=+5.136e-02 residual_s at t0=2.5438e-02
