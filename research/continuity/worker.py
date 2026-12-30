@@ -3,7 +3,10 @@ import ctypes as c
 from ctypes import wintypes as w
 import os
 import subprocess
+from threading import Thread
 import time
+
+from assurance import OUTPUT_LIMIT
 
 
 class Limits(c.Structure):
@@ -13,6 +16,58 @@ class Limits(c.Structure):
                 ("scheduling", w.DWORD), ("io", c.c_uint64 * 6),
                 ("process_memory", c.c_size_t), ("job_memory", c.c_size_t),
                 ("process_peak", c.c_size_t), ("job_peak", c.c_size_t)]
+
+
+def collect(child, code, deadline):
+    """Keep at most an output limit plus one overflow byte while the job runs."""
+    received = []
+    errors = []
+
+    def transmit():
+        try:
+            with child.stdin as stream:
+                stream.write(code)
+        except BrokenPipeError:
+            pass
+        except OSError as error:
+            errors.append(error)
+
+    def receive():
+        try:
+            received.append(child.stdout.read(OUTPUT_LIMIT + 1))
+        except OSError as error:
+            errors.append(error)
+
+    writer = Thread(target=transmit)
+    reader = Thread(target=receive)
+    reader.start()
+    writer.start()
+    def remaining():
+        return max(0, deadline - time.monotonic())
+    failure = None
+    try:
+        reader.join(remaining())
+        if reader.is_alive():
+            failure = "timeout"
+        elif received and len(received[0]) > OUTPUT_LIMIT:
+            failure = "output limit"
+        elif not errors:
+            try:
+                child.wait(timeout=remaining())
+            except subprocess.TimeoutExpired:
+                failure = "timeout"
+    finally:
+        if child.poll() is None:
+            try:
+                child.kill()
+            except ProcessLookupError:
+                pass
+        child.wait()
+        reader.join()
+        writer.join()
+    if errors and failure is None:
+        raise errors[0]
+    return (received[0] if received else b""), failure or ("worker exit" if child.returncode else None)
 
 
 def execute(node, code, limits):
@@ -36,18 +91,11 @@ def execute(node, code, limits):
             try:
                 if not kernel.AssignProcessToJobObject(job, w.HANDLE(int(child._handle))):
                     raise c.WinError(c.get_last_error())
-                remaining = limits["seconds_per_attempt"] - (time.monotonic() - started)
-                try:
-                    raw, _ = child.communicate(code, timeout=max(0, remaining))
-                    failure = "worker exit" if child.returncode else None
-                except subprocess.TimeoutExpired:
-                    child.kill()
-                    raw, _ = child.communicate()
-                    failure = "timeout"
+                raw, failure = collect(child, code, started + limits["seconds_per_attempt"])
                 if not kernel.QueryInformationJobObject(job, 9, c.byref(info), c.sizeof(info), None):
                     raise c.WinError(c.get_last_error())
                 elapsed = time.monotonic() - started
-                if elapsed > limits["seconds_per_attempt"]:
+                if failure != "output limit" and elapsed > limits["seconds_per_attempt"]:
                     failure = "timeout"
                 return raw, dict(seconds=elapsed, peak_job_bytes=info.job_peak,
                                  exit_code=child.returncode, failure=failure)
