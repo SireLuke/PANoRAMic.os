@@ -1,0 +1,4 @@
+132 joint scores agree with majority counting
+mask flip 0 joint 7/10 4/5 913/1000 377/400
+mask flip 1/2 joint 7/10 4/5 859/1000 359/400
+mask flip 1 joint 7/10 4/5 913/1000 377/400

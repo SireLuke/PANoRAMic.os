@@ -1,0 +1,13 @@
+phase memory / Bell fidelity if both arrive / negativity / flagged negativity at pair delivery 1/2
+0.0 0.5000 0.0000 0.0000
+0.25 0.6250 0.1250 0.0625
+0.5 0.7500 0.2500 0.1250
+0.75 0.8750 0.3750 0.1875
+1.0 1.0000 0.5000 0.2500
+2525 flagged reference-state tests
+deadline / release probability / flagged negativity, perfect or fading memory / no link
+1 0 0.000000 0.000000 0
+2 0.25 0.125000 0.125000 0
+7 0.25 0.125000 0.125000 0
+8 1.0 0.500000 0.223304 0
+20 1.0 0.500000 0.223304 0
