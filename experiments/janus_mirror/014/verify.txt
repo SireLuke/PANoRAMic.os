@@ -1,0 +1,11 @@
+Schwarzschild crossing 0.20968943
+Full cycles entirely inside 2
+Excision differences by field, all and r >= .5 [2.04690208e-07 3.49263851e-05 1.34316747e-05] [1.64313008e-14 1.10844667e-12 8.57591775e-13]
+Inner excision shift passed
+Probe derivative max residual / mu 0.0008978348
+Zero-spin angular reduction passed
+Sixth return (equator, pole) 0.4301587 0.4332054
+Angular order 12 field delta 0.01819268
+Sixth return (equator, pole) 0.4301591 0.4332048
+Angular order 16 field delta 0.001085335
+Sixth return (equator, pole) 0.4301589 0.4332048

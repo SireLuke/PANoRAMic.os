@@ -1,0 +1,62 @@
+Flat spherical 0.94
+  upward zeros 0.00000 0.06684 0.13368 0.20053 0.26738 0.33423 0.40108 0.46794
+  window fraction min/end 0.98862 0.98897
+  first below 90% none
+Linear infall 0.94
+  upward zeros 0.00000 0.06055 0.12215 0.18424 0.24658 0.30905 0.37162 0.43424
+  window fraction min/end 0.57039 0.57039
+  first below 90% 0.202
+Curved nonlinear 0.8
+  upward zeros 0.00000 0.08094 0.17050 0.28164
+  window fraction min/end 0.43265 0.43265
+  first below 90% 0.432
+Curved nonlinear 0.9
+  upward zeros 0.00000 0.07060 0.14323 0.21973 0.30432 0.40761
+  window fraction min/end 0.99176 0.99176
+  first below 90% none
+Curved nonlinear 0.94
+  upward zeros 0.00000 0.06726 0.13547 0.20509 0.27727 0.35494 0.44464
+  window fraction min/end 0.98602 0.98962
+  first below 90% none
+Curved nonlinear 0.96
+  upward zeros 0.00000 0.06571 0.13201 0.19905 0.26724 0.33748 0.41216
+  window fraction min/end 0.96631 0.97878
+  first below 90% none
+Curved nonlinear .80 fine mesh
+  upward zeros 0.00000 0.08094 0.17050 0.28164
+  window fraction min/end 0.43263 0.43263
+Spacing 0.12 grid 500
+ sign 1 two peaks 241/241 end locations [0.646 0.734] max nonlinear departure 5.570263
+ intervals [(0.0, 0.48)]
+ sign -1 two peaks 241/241 end locations [0.592 0.796] max nonlinear departure 4.947836
+ intervals [(0.0, 0.48)]
+Spacing 0.2 grid 500
+ sign 1 two peaks 241/241 end locations [0.556 0.818] max nonlinear departure 0.874408
+ intervals [(0.0, 0.48)]
+ sign -1 two peaks 241/241 end locations [0.548 0.822] max nonlinear departure 0.956600
+ intervals [(0.0, 0.48)]
+Spacing 0.12 grid 1000
+ sign 1 two peaks 241/241 end locations [0.646 0.734] max nonlinear departure 5.571597
+ intervals [(0.0, 0.48)]
+ sign -1 two peaks 241/241 end locations [0.592 0.796] max nonlinear departure 4.948308
+ intervals [(0.0, 0.48)]
+Spacing 0.2 grid 1000
+ sign 1 two peaks 241/241 end locations [0.556 0.818] max nonlinear departure 0.873166
+ intervals [(0.0, 0.48)]
+ sign -1 two peaks 241/241 end locations [0.548 0.822] max nonlinear departure 0.955125
+ intervals [(0.0, 0.48)]
+Horizon crossing 0.20968943, exterior samples 105, last relative arrival 10.05182
+Wait 0 readings 1 last emission 0.000 allowed [0.8  0.9  0.93 0.94 0.95 0.96]
+Wait 0.1 readings 5 last emission 0.008 allowed [0.94]
+Wait 0.25 readings 11 last emission 0.020 allowed [0.94]
+Wait 0.5 readings 20 last emission 0.038 allowed [0.94]
+Wait 1 readings 37 last emission 0.072 allowed [0.94]
+Wait 2 readings 62 last emission 0.122 allowed [0.94]
+Wait 4 readings 88 last emission 0.174 allowed [0.94]
+Wait 8 readings 103 last emission 0.204 allowed [0.94]
+Wait 15 readings 105 last emission 0.208 allowed [0.94]
+Adjacent 0.8 0.9 minimax half gap 2.710792
+Adjacent 0.9 0.93 minimax half gap 0.925990
+Adjacent 0.93 0.94 minimax half gap 0.264597
+Adjacent 0.94 0.95 minimax half gap 0.229914
+Adjacent 0.95 0.96 minimax half gap 0.200372

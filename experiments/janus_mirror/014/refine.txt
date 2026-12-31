@@ -1,0 +1,64 @@
+planar 500
+  analytic max error 4.96269e-05
+  upward zeros 0.00000 0.06684 0.13368 0.20053 0.26737 0.33421 0.40105 0.46790
+  window fraction min/end 0.98930 0.98969
+planar 1000
+  analytic max error 3.30937e-06
+  max grid difference 4.63175e-05
+  upward zeros 0.00000 0.06684 0.13368 0.20053 0.26737 0.33421 0.40105 0.46790
+  window fraction min/end 0.98930 0.98969
+planar 2000
+  analytic max error 2.13228e-07
+  max grid difference 3.09615e-06
+  upward zeros 0.00000 0.06684 0.13368 0.20053 0.26737 0.33421 0.40105 0.46790
+  window fraction min/end 0.98930 0.98969
+Schwarzschild 500
+  upward zeros 0.00000 0.06726 0.13547 0.20509 0.27727 0.35494 0.44465
+  window fraction min/end 0.98602 0.98961
+Schwarzschild 1000
+  max grid difference 0.00248591
+  upward zeros 0.00000 0.06726 0.13547 0.20509 0.27727 0.35494 0.44464
+  window fraction min/end 0.98602 0.98962
+Schwarzschild 2000
+  max grid difference 0.000155493
+  upward zeros 0.00000 0.06726 0.13547 0.20509 0.27727 0.35494 0.44464
+  window fraction min/end 0.98602 0.98962
+Kerr 500 4
+  x 0.0
+  upward zeros 0.00000 0.06683 0.13453 0.20331 0.27386 0.34791 0.42996
+  center horizon time 0.29519
+  x 1.0
+  upward zeros 0.00000 0.06722 0.13529 0.20456 0.27586 0.35099 0.43314
+  center horizon time 0.31960
+Kerr 1000 4
+  x 0.0
+  upward zeros 0.00000 0.06683 0.13453 0.20331 0.27386 0.34791 0.42996
+  center horizon time 0.29519
+  x 1.0
+  upward zeros 0.00000 0.06722 0.13529 0.20456 0.27586 0.35098 0.43314
+  center horizon time 0.31960
+  radial delta 0.0021832
+Kerr 1000 8
+  x 0.0
+  upward zeros 0.00000 0.06683 0.13453 0.20331 0.27386 0.34795 0.43016
+  center horizon time 0.29519
+  x 1.0
+  upward zeros 0.00000 0.06722 0.13529 0.20456 0.27585 0.35095 0.43321
+  center horizon time 0.31960
+  polar delta 0.40127
+Kerr 1000 12
+  x 0.0
+  upward zeros 0.00000 0.06683 0.13453 0.20331 0.27386 0.34795 0.43016
+  center horizon time 0.29519
+  x 1.0
+  upward zeros 0.00000 0.06722 0.13529 0.20456 0.27585 0.35095 0.43320
+  center horizon time 0.31960
+  polar delta 0.018193
+Kerr 2000 8
+  x 0.0
+  upward zeros 0.00000 0.06683 0.13453 0.20331 0.27386 0.34795 0.43016
+  center horizon time 0.29519
+  x 1.0
+  upward zeros 0.00000 0.06722 0.13529 0.20456 0.27585 0.35095 0.43321
+  center horizon time 0.31960
+  radial delta 0.00013228
