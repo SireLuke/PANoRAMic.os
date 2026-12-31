@@ -1,0 +1,18 @@
+synthetic receiver times. f = .8 1 1.2 1.4. b = .02, slope = .35, wait amplitude = .2
+beta 0 times 0.42800000 0.57000000 0.72800000 0.90200000 R 1.00000000 nearest quadratic 0.000000000 robust error < 0.000000000
+beta 0.05 times 0.49643221 0.57000000 0.64444876 0.71983413 R 1.06317392 nearest quadratic 0.000006957 robust error < 0.000003478
+beta 0.25 times 0.48278624 0.57000000 0.66325561 0.76424983 R 1.28083293 nearest quadratic 0.000212094 robust error < 0.000106047
+beta 0.5 times 0.46705404 0.57000000 0.68921535 0.83321488 R 1.52336324 nearest quadratic 0.001064350 robust error < 0.000532175
+  error 0.00010 beta interval 0.43665974 0.56646062
+  error 0.00050 beta interval 0.21679399 0.86102000
+  error 0.00100 beta interval 0.01959132 1.28759311
+  error 0.00200 beta interval 0.00000000 2.35058134
+  error 0.00300 beta interval 0.00000000 3.94175598
+  error 0.00400 beta interval 0.00000000 9.62378562
+  error 0.00500 all nonnegative shapes feasible
+  fit first three, beta 0 offset slope scale 0.21796410 0.14866855 0.20336735 fourth predicted 0.82470008 actual 0.83321488
+  fit first three, beta 0.5 offset slope scale 0.02000000 0.35000000 0.20000000 fourth predicted 0.83321488 actual 0.83321488
+  hidden .2 f^2 path term, inferred beta 0.23320899
+beta 1.0 times 0.43953527 0.57000000 0.75054144 1.03233929 R 2.02202600 nearest quadratic 0.006397462 robust error < 0.003198731
+beta 2.0 times 0.39735045 0.57000000 0.92217994 1.87419169 R 3.34111569 nearest quadratic 0.052537677 robust error < 0.026268839
+36 minimax comparisons and 12 interval endpoint LP checks passed

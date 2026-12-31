@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janus 017 · The missing tick</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#e4f2fc;background:#061622;font:16px/1.5 system-ui;padding:32px 14px;max-width:800px}
+section{background:#102b3e;border:1px solid #264963;border-radius:17px;margin:20px 0;padding:clamp(14px,4vw,30px)}
+small,strong,output{color:#84e6cb;font-weight:650}small{letter-spacing:.14em}h1,h2{font:normal clamp(34px,6vw,54px)/1.1 Georgia;margin:12px 0}h2{font-size:29px}
+p{color:#c8d9e4}b{color:#ffca80}button{border:1px solid #577c94;color:white;background:#224965;border-radius:8px;padding:8px 12px;font:inherit;margin:4px 2px 2px 0;cursor:pointer}
+input{display:block;width:100%;accent-color:#84e6cb;height:27px;margin:5px 0}label{display:block;margin:16px 0 5px}output{float:right}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,3.7vw,16px);font-variant-numeric:tabular-nums}
+td,th{padding:8px 0;border-bottom:1px solid #315068;text-align:right}td:first-child,th:first-child{text-align:left}
+.frame{background:#071e2d;padding:14px;border-radius:10px;margin:16px 0}svg{width:100%;display:block;margin:12px 0}svg text{font:15px system-ui;fill:#e4f2fc}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0}p:last-child{margin-bottom:0}
+</style>
+<small>JANUS MIRROR &nbsp; / &nbsp; 017</small><h1>The missing tick</h1>
+Four clocks, three reports and one skipped reset. Explore what a receiver can still determine. This is a synthetic channel. No physical bounce or outgoing signal is assumed to exist in nature.
+<section>
+<small>01 &nbsp; / &nbsp; ARRIVAL ORDER</small><h2>Which report came first?</h2>
+<p>The clock with seed 0.94 missed its reset at 0.354941. The first two reports took different paths. Move every emission time together and watch the recorded arrivals.</p>
+<div class="frame">
+<svg viewBox="0 0 320 155" role="img" aria-label="Report 1 arrives second, report 2 arrives first and report 3 arrives last.">
+<text x="6" y="18">Sent</text><text x="314" y="18" text-anchor="end">Received</text>
+<path d="M44 46L270 91" stroke="#ffca80" stroke-width="3"/><path d="M44 91L270 46" stroke="#84e6cb" stroke-width="3"/><path d="M44 136H270" stroke="#a3bbef" stroke-width="3"/>
+<text x="12" y="51">01</text><text x="12" y="96">02</text><text x="12" y="141">03</text>
+<text x="284" y="51">02</text><text x="284" y="96">01</text><text x="284" y="141">03</text></svg>
+<table><thead><tr><th>Report</th><th>Sent</th><th>Path lag</th><th>Received</th></tr></thead><tbody id="packets"></tbody></table></div>
+<label>Time shift <output id="sv"></output><input type="range" min="-40" max="10" value="0" id="s"></label>
+<button id="back">Earlier</button><button id="base">Original</button><button id="next">Later</button>
+<div class="row">Common clock offset <strong id="bias"></strong></div>
+<div class="row">Receiver intercept <strong id="intercept"></strong></div>
+<p>The offset and intercept move with the shift. All 12 clock readings and all 3 arrivals stay fixed. These shifts are only a subset of possible histories.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; MASS SCALING</small><h2>Two laws, one record</h2>
+<p>Each mass has its own clock calibration. The quadratic model Q and the rounded exponential model E can agree on 60 raw observations. Below are the hidden intercepts behind them.</p>
+<table><thead><tr><th>Mass</th><th>E</th><th>Q</th><th>Shift for Q</th></tr></thead><tbody id="law"></tbody></table>
+<p>Two synchronized timing markers with known path lags can expose the difference. Adjust the error allowed on each marker in these normalized time units.</p>
+<label>Marker error <output id="ev"></output><input type="range" id="e" min="0" max="400" value="100"></label>
+<button id="good">Precise</button><button id="bad">Noisy</button>
+<div class="frame"><div class="row">Third difference for E <strong>0.0085148</strong></div>
+<div class="row">Required margin <strong id="margin"></strong></div>
+<p id="decision" aria-live="polite"></p></div>
+<p>The third difference cancels a constant, a linear trend and any quadratic. A guarantee requires the separation to exceed the combined worst-case errors in both model classes. Overlap in this test leaves the decision open.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; UNPLUGGED</small><h2>If nothing arrives</h2>
+Without a report or a timing marker, all 5,814 assignments of three distinct grid times to three labeled reports remain possible. The timing tests above require a hypothetical link.</section>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+function paint(){
+ const s=el('s').value/10000,b=.006-s,D=.6-1.25*s;
+ put('sv',s.toFixed(4));put('bias',b.toFixed(5));put('intercept',D.toFixed(6));
+ el('packets').innerHTML=[.36,.39,.42].map((t,i)=>{
+   const x=t+s,j=[.07,0,.03][i],a=D+1.25*(x-.3)+j;
+   return '<tr><td>0'+(i+1)+'</td><td>'+x.toFixed(4)+'</td><td>'+j.toFixed(3)+'</td><td><strong>'+a.toFixed(4)+'</strong></td></tr>'
+ }).join('');
+ const e=el('e').value/1e6;
+ put('ev','±'+e.toFixed(6));put('margin',(48*e).toFixed(7));
+ put('decision',.0085148>48*e?'Separated under the marker assumptions.':'Unresolved by this contrast at the selected error.');
+}
+el('law').innerHTML=[467054042,570000000,689215346,833214880].map((v,i)=>{
+ const d=i%2?-1064350:1064350;
+ return '<tr><td>'+(.8+.2*i).toFixed(1)+'</td><td>'+(v/1e9).toFixed(6)+'</td><td>'+((v+d)/1e9).toFixed(6)+'</td><td>'+(-d/1.25e9).toFixed(7)+'</td></tr>'
+}).join('');
+for(const [name,id,val] of [['back','s',-40],['next','s',10],['base','s',0],['good','e',100],['bad','e',200]]){
+ el(name).onclick=()=>{el(id).value=val;paint()};
+}
+document.addEventListener('input',paint);paint();
+</script></html>
