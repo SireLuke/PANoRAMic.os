@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 015 · Two ticks</title>
+<style>
+body{background:#071a28;color:#edf5fa;max-width:720px;padding:4%;margin:auto;font:17px/1.55 system-ui}
+small,output,b{color:#7be2ca}h1,h2{font:normal 2em Georgia;margin:12px 0}h1{font-size:clamp(30px,6vw,46px)}section{background:#102c40;padding:5%;border-radius:18px;margin:18px 0}label{display:block;margin-top:12px}input{width:100%;accent-color:#7be2ca}
+meter{width:100%;height:20px}button{background:#18425d;border:1px solid #56819a;color:white;padding:7px;border-radius:6px;font:inherit}
+</style>
+<small>JANUS MIRROR &nbsp; / &nbsp; 015</small><h1>Two ticks. Can a report get out?</h1>
+This lab assumes a hypothetical link. The default is zero transmission. No Hawking emission rate has been converted into a messaging probability.
+<section><h2>One bit, two attempts</h2>
+A receives a randomly masked report or a loss flag. B estimates the mask. Both clocks are aligned and each tick has a fresh mask.
+<label>Delivery probability per tick &nbsp;<output id="pv"></output><input id="p" type="range" min="0" max="100" value="0"></label>
+<label>B's mask error &nbsp;<output id="ev"></output><input id="e" type="range" min="0" max="50" value="10"></label>
+<button id="zero">No link</button> <button id="demo">Half delivery</button> <button id="blind">Uninformative B</button>
+<p>Probability of a correct decision, including random guesses</p>
+A alone or a copy of A · 50%<meter min="0" max="1" value=".5"></meter>
+A and B together · <output id="ab"></output><meter min="0" max="1" id="pair"></meter>
+Unmasked comparison · <output id="direct"></output><meter min="0" max="1" id="single"></meter>
+<p id="note"></p></section>
+<section><h2>Could the link preserve coherence?</h2>
+A separate experiment uses two prepared + states and X measurements to discriminate coherent delivery from measuring and re-preparing in Z, with equal prior probabilities.
+<p>Correct decisions &nbsp; <output id="test"></output></p>
+Using only Z inputs would give 50%. This is a different task from decoding one bit.</section>
+<section><h2>When does the gate open?</h2>
+The simulated 014 probe finishes two interior cycles at 0.14525 and 0.23495 after crossing. Let P be its first complete interior period. Here a hypothetical gate stays open once the delay expires.
+<label>Delay / P &nbsp;<output id="dv"></output><input id="d" type="range" min="0" max="400" value="0"></label>
+<p><output id="eligible"></output> eligible reports. The odds above assume both opportunities are available.</p>
+</section>
+<script>
+const get=k=>document.getElementById(k),pct=x=>(100*x).toFixed(2)+'%';
+function draw(){
+ const p=get('p').value/100,e=get('e').value/100,d=get('d').value/100;
+ const hit=p*(2-p),joint=.5+(.5-e)*hit;
+ get('pv').textContent=pct(p);get('ev').textContent=pct(e);
+ get('ab').textContent=pct(joint);get('pair').value=joint;
+ get('direct').textContent=pct(.5+.5*hit);get('single').value=.5+.5*hit;
+ get('test').textContent=pct(1-.5*(1-p/2)**2);
+ get('note').textContent=joint>.5?'A receiver with access to both data streams ties the pair.':'No advantage over guessing.';
+ get('dv').textContent=d.toFixed(2);get('eligible').textContent=[.145251,.234954].filter(t=>t>=d*.077671).length;
+}
+get('zero').onclick=()=>{get('p').value=0;draw()};
+get('demo').onclick=()=>{get('p').value=50;get('e').value=10;draw()};
+get('blind').onclick=()=>{get('e').value=50;draw()};
+document.addEventListener('input',draw);draw();
+</script></html>

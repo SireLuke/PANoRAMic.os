@@ -1,0 +1,12 @@
+101 unflagged Choi matrices and local-operation controls passed
+132 matched-resource and discrimination tests
+p 0 joint 0.500000 unmasked 0.500000 X-test 0.5000000
+p 1/100 joint 0.507960 unmasked 0.509950 X-test 0.5049875
+p 1/10 joint 0.576000 unmasked 0.595000 X-test 0.5487500
+p 1/2 joint 0.800000 unmasked 0.875000 X-test 0.7187500
+p 1 joint 0.900000 unmasked 1.000000 X-test 0.8750000
+mask flip 0 joint 7/10 4/5 913/1000 377/400
+mask flip 1/2 joint 7/10 4/5 859/1000 359/400
+mask flip 1 joint 7/10 4/5 913/1000 377/400
+schedule 0 1 joint 9/10 X-test 3/4
+schedule 1/2 1/2 joint 4/5 X-test 23/32
