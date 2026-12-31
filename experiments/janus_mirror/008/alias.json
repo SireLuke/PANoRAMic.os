@@ -1,0 +1,62 @@
+{
+  "identity": "same folded value and first derivative on the retained square at t=0",
+  "checked": 127,
+  "examples": [
+    {
+      "K": 2,
+      "m": 3,
+      "total": "1267/529",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    },
+    {
+      "K": 3,
+      "m": 4,
+      "total": "1939/841",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    },
+    {
+      "K": 8,
+      "m": 9,
+      "total": "7459/3481",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    },
+    {
+      "K": 16,
+      "m": 17,
+      "total": "23779/11449",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    },
+    {
+      "K": 32,
+      "m": 33,
+      "total": "84067/41209",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    },
+    {
+      "K": 64,
+      "m": 65,
+      "total": "63047/31205",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    },
+    {
+      "K": 128,
+      "m": 129,
+      "total": "1219939/606841",
+      "hidden": 0,
+      "naive": "3/8",
+      "corrected": "0"
+    }
+  ]
+}

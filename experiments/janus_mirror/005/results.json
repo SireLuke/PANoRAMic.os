@@ -1,0 +1,751 @@
+{
+  "even_triples": 125,
+  "unordered_pairs": 7750,
+  "witness": {
+    "center_ticks": [
+      1,
+      49,
+      95
+    ],
+    "readings_in_thousandths": [
+      20,
+      990,
+      1881
+    ],
+    "radius_ticks": 1,
+    "sets": {
+      "A": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          -2
+        ],
+        [
+          0,
+          2,
+          -1
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "B": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          -1,
+          2
+        ]
+      ],
+      "C": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          -1,
+          2
+        ]
+      ],
+      "AB": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "AC": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "BC": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          -1,
+          2
+        ]
+      ],
+      "ABC": [
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    "subset_counts": {
+      "A": 8,
+      "B": 3,
+      "C": 3,
+      "AB": 2,
+      "AC": 2,
+      "BC": 2,
+      "ABC": 1
+    },
+    "even_gap": "119/625"
+  },
+  "unanimous": {
+    "center_ticks": [
+      49,
+      50,
+      51
+    ],
+    "readings_in_thousandths": [
+      0,
+      0,
+      0
+    ],
+    "radius_ticks": 1,
+    "sets": {
+      "A": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ],
+      "B": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ],
+      "C": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ],
+      "AB": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ],
+      "AC": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ],
+      "BC": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ],
+      "ABC": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ]
+    },
+    "subset_counts": {
+      "A": 7,
+      "B": 7,
+      "C": 7,
+      "AB": 7,
+      "AC": 7,
+      "BC": 7,
+      "ABC": 7
+    }
+  },
+  "inconsistent": {
+    "center_ticks": [
+      1,
+      49,
+      95
+    ],
+    "readings_in_thousandths": [
+      -960,
+      470,
+      1810
+    ],
+    "radius_ticks": 1,
+    "sets": {
+      "A": [
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          -1,
+          2,
+          1
+        ],
+        [
+          -1,
+          2,
+          2
+        ]
+      ],
+      "B": [
+        [
+          -1,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "C": [
+        [
+          -1,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "AB": [
+        [
+          -1,
+          2,
+          2
+        ]
+      ],
+      "AC": [
+        [
+          -1,
+          2,
+          1
+        ]
+      ],
+      "BC": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "ABC": []
+    },
+    "subset_counts": {
+      "A": 3,
+      "B": 2,
+      "C": 2,
+      "AB": 1,
+      "AC": 1,
+      "BC": 1,
+      "ABC": 0
+    }
+  },
+  "shared_shift": {
+    "minimum_shift": "1/2",
+    "critical_shared_radius": "1/4",
+    "minimizing_pairs": 18,
+    "example": [
+      "1/2",
+      [
+        -2,
+        -2,
+        0
+      ],
+      [
+        -1,
+        -2,
+        0
+      ],
+      "-1/2"
+    ]
+  },
+  "ticks_per_unit": 100,
+  "census": {
+    "0": {
+      "1": {
+        "tested": 101,
+        "positive": 96,
+        "full_joint": 25,
+        "best_even": "1/25",
+        "best_joint": "1/64",
+        "example_ticks": [
+          20
+        ],
+        "maximizers": 4
+      },
+      "2": {
+        "tested": 5050,
+        "positive": 5045,
+        "full_joint": 4776,
+        "best_even": "2211/10000",
+        "best_joint": "1/64",
+        "example_ticks": [
+          14,
+          67
+        ],
+        "maximizers": 26
+      },
+      "3": {
+        "tested": 166650,
+        "positive": 166650,
+        "full_joint": 165748,
+        "best_even": "1/4",
+        "best_joint": "1/64",
+        "example_ticks": [
+          0,
+          50,
+          100
+        ],
+        "maximizers": 988
+      }
+    },
+    "1": {
+      "1": {
+        "tested": 99,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      },
+      "2": {
+        "tested": 4851,
+        "positive": 4030,
+        "full_joint": 3640,
+        "best_even": "1739/10000",
+        "best_joint": "1/64",
+        "example_ticks": [
+          34,
+          72
+        ],
+        "maximizers": 17
+      },
+      "3": {
+        "tested": 156849,
+        "positive": 151975,
+        "full_joint": 148185,
+        "best_even": "477/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          1,
+          47,
+          99
+        ],
+        "maximizers": 999
+      }
+    },
+    "2": {
+      "1": {
+        "tested": 97,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      },
+      "2": {
+        "tested": 4656,
+        "positive": 2777,
+        "full_joint": 2378,
+        "best_even": "317/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          36,
+          70
+        ],
+        "maximizers": 21
+      },
+      "3": {
+        "tested": 147440,
+        "positive": 128727,
+        "full_joint": 120573,
+        "best_even": "333/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          2,
+          44,
+          98
+        ],
+        "maximizers": 1008
+      }
+    },
+    "3": {
+      "1": {
+        "tested": 95,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      },
+      "2": {
+        "tested": 4465,
+        "positive": 1330,
+        "full_joint": 821,
+        "best_even": "189/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          37,
+          69
+        ],
+        "maximizers": 24
+      },
+      "3": {
+        "tested": 138415,
+        "positive": 85254,
+        "full_joint": 64647,
+        "best_even": "193/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          3,
+          41,
+          97
+        ],
+        "maximizers": 1015
+      }
+    },
+    "4": {
+      "1": {
+        "tested": 93,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      },
+      "2": {
+        "tested": 4278,
+        "positive": 562,
+        "full_joint": 301,
+        "best_even": "57/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          38,
+          69
+        ],
+        "maximizers": 26
+      },
+      "3": {
+        "tested": 129766,
+        "positive": 45287,
+        "full_joint": 27393,
+        "best_even": "57/2500",
+        "best_joint": "1/64",
+        "example_ticks": [
+          4,
+          38,
+          96
+        ],
+        "maximizers": 2151
+      }
+    },
+    "5": {
+      "1": {
+        "tested": 91,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      },
+      "2": {
+        "tested": 4095,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      },
+      "3": {
+        "tested": 121485,
+        "positive": 0,
+        "full_joint": 0,
+        "best_even": "0",
+        "best_joint": "0",
+        "example_ticks": null,
+        "maximizers": null
+      }
+    }
+  }
+}

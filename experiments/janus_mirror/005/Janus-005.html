@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janus 005 · Three witnesses</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091826;color:#eaf5f7;font:16px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 24px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header,small{font:600 12px/1.55 monospace;text-transform:uppercase;letter-spacing:.11em;color:#8ddacf}header{padding-bottom:13px;border-bottom:1px solid #30475b}h1{font:normal clamp(35px,5.7vw,64px)/1.07 Georgia;letter-spacing:-.04em;margin:25px 0 8px}p{margin:6px 0 14px;color:#c8d9e6}nav{display:flex;gap:7px;flex-wrap:wrap;margin:19px 0}button{font:inherit;background:#102439;border:1px solid #405971;color:#ddedf6;cursor:pointer;border-radius:8px;padding:9px 13px;font-size:14px}button:focus-visible,summary:focus-visible{outline:3px solid #ffca87}button:hover{border-color:#86ddd4}nav button[aria-pressed=true],#pick button[aria-pressed=true]{background:#a0ebd9;color:#0a2433;border-color:#a0ebd9}#witnesses{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 14px}#witnesses button{text-align:left;padding:12px 15px;border-left:4px solid var(--tone)}#witnesses button[aria-pressed=true]{background:#19354a;border-color:var(--tone)}#witnesses b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}#witnesses small{color:var(--tone)}#witnesses span{color:#bed0df;font-size:14px}section{display:grid;grid-template-columns:1.5fr 1fr;background:#10263a;border:1px solid #233e55;border-radius:13px;overflow:hidden}article,aside{padding:18px;min-width:0}aside{background:#152f46}svg{width:100%;display:block}#title{font:30px Georgia}#state{font:bold 13px monospace;color:#ffd18f}.note,details{color:#b6cbdc;font-size:14px}#pick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}#pick button{padding:8px 2px;font:14px monospace}#pick span{display:block;font-size:18px}#tip{padding:12px 14px;margin:16px 0;border-left:3px solid #ffc377;background:#10243a;color:#d7e7ef}#list{max-height:195px;overflow:auto;margin-top:12px}#list div{font:15px/1.75 monospace;color:#cef6ee}#list div::before{content:'●';margin-right:8px;color:var(--tone)}summary{cursor:pointer;color:#92e1d0}footer{font-size:12px;color:#99b3c9;margin-top:24px}@media(max-width:710px){main{padding:15px 11px}section{grid-template-columns:1fr}article,aside{padding:12px}#witnesses{gap:5px}#witnesses button{padding:8px 6px;border-left-width:2px}#witnesses b{font-size:17px}#witnesses span{font-size:12px}small,header{font-size:10px}button{padding:8px;font-size:13px}#title{font-size:23px}#list{max-height:130px}}
+</style></head>
+<body><main><header><span>PAN · Janus Mirror 005</span><span>Commons / 31 Dec 2026</span></header>
+<h1>What can three witnesses settle?</h1>
+<p>Switch observers on or off. A curve survives only if it fits every selected reading somewhere inside its position window.</p>
+<nav aria-label="Cases"><button>Third resolves</button><button>All agree on zero</button><button>Pairs disagree</button></nav>
+<div class="line"><small>Choose witnesses</small><span class="note">Position uncertainty ±0.01 · Exact readings</span></div>
+<div id="witnesses"><button style="--tone:#ffca82"></button><button style="--tone:#8ce4d4"></button><button style="--tone:#c6b4ff"></button></div>
+<section><article>
+<div class="line" aria-live="polite"><div id="title"></div><div id="state"></div></div>
+<svg id="graph" role="img" aria-label="Candidate branch averages over actual position s, with selected measurement intervals" viewBox="0 0 480 286"></svg>
+<div class="note">The horizontal marks show where each observation may have occurred. The chart shows the even part E(s). Its vertical scale adjusts with the selection.</div>
+</article><aside>
+<small>Candidates by subset</small><div id="pick"></div>
+<div style="margin-top:22px"><small>Surviving E(s)</small></div><div id="list"></div>
+</aside></section>
+<div id="tip"></div>
+<details><summary>How the lab decides</summary><p>Fix the odd part at 2z. Each possible full curve is y(z) = 2z + E(z²), with E(s) = c + ds + es². Each coefficient c, d and e is an integer from −2 to 2. There are 125 candidates.</p><p>Each actual position can vary separately in its window. The lab checks the two endpoints and any quadratic turning point using scaled integers. Every selected reading must lie within its candidate interval. All three examples hold the readout error at zero. One surviving curve means unique within this model. Zero means at least one assumption or reading must change.</p><p>In the zero case the three nominal locations can all correspond to s = 0.50. In the disagreement case each pair identifies a different polynomial. Selecting all three rules out every one of them.</p></details>
+<footer>Local computation · 125 even triples · No network needed</footer>
+<script>
+const by=id=>document.getElementById(id)
+const names=['A','B','C'],masks=[1,2,4,3,5,6,7],colors=['#ffc983','#86e2d1','#c4adff'],lines=['#91e3ce','#ffca82','#c6aff6','#f792a8','#87c9ff','#d5d780','#e1e9f5','#f09a7c']
+const cases=[[[1,49,95],[20,990,1881]],[[49,50,51],[0,0,0]],[[1,49,95],[-960,470,1810]]]
+const tabs=Array.from(document.querySelectorAll('nav button')),toggles=Array.from(document.querySelectorAll('#witnesses button'))
+const all=[]
+for(let c=-2;c<=2;c++)for(let d=-2;d<=2;d++)for(let e=-2;e<=2;e++)all.push([c,d,e])
+let current=0,mask=7
+function range([c,d,e],l,h){
+ const y=x=>10000*c+100*d*x+e*x*x,v=e?Math.min(h,Math.max(l,-50*d/e)):l
+ return [Math.min(y(l),y(h),y(v)),Math.max(y(l),y(h),y(v))]
+}
+function formula(p){
+ let s=''
+ p.forEach((k,i)=>{if(k)s+=(k<0?' − ':s?' + ':'')+(i&&Math.abs(k)==1?'':Math.abs(k))+['','s','s²'][i]})
+ return s.trim()||'0'
+}
+function draw(){
+ const [T,Y]=cases[current]
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))
+ toggles.forEach((b,i)=>{
+  const on=Boolean(mask&(1<<i))
+  b.setAttribute('aria-pressed',String(on))
+  b.innerHTML='<small>'+names[i]+' · '+(on?'ON':'OFF')+'</small><b>'+(Y[i]/1000).toFixed(3)+'</b><span>t = '+(T[i]/100).toFixed(2)+'</span>'
+ })
+ const tags=all.map(p=>T.reduce((acc,t,i)=>{let [a,b]=range(p,t-1,t+1);return acc+(a<=10*Y[i]&&10*Y[i]<=b?1<<i:0)},0))
+ const fits=m=>all.filter((_,i)=>(tags[i]&m)===m)
+ const surv=fits(mask),n=surv.length
+ by('title').textContent=n+' candidate'+(n===1?'':'s')
+ by('state').textContent=n===0?'INCONSISTENT':n===1?'UNIQUE':'UNRESOLVED'
+ by('pick').innerHTML=masks.map(m=>'<button aria-pressed="'+(mask===m)+'">'+names.filter((_,i)=>m&(1<<i)).join('')+'<span>'+fits(m).length+'</span></button>').join('')
+ Array.from(by('pick').querySelectorAll('button')).forEach((b,i)=>b.onclick=()=>{mask=masks[i];draw()})
+ by('list').innerHTML=n?surv.slice(0,8).map((p,i)=>'<div style="--tone:'+lines[i]+'">'+formula(p)+'</div>').join('')+(n>8?'<p>and '+(n-8)+' more</p>':''):'<p>No common curve fits.</p>'
+ by('tip').textContent=mask===0?'No observations selected. All 125 curves remain possible.':[
+ 'Compare AB, AC and BC. Each pair leaves two candidates. Only E(s) = 2s belongs to all three lists.',
+ 'All three report zero. Their position windows intersect at 0.50, so seven different curves can satisfy every witness.',
+ 'Every pair picks exactly one curve. Those three answers are different, so no single curve explains the complete record.'
+ ][current]
+ const visible=T.map((_,i)=>i).filter(i=>mask&(1<<i))
+ const ys=surv.flatMap(p=>range(p,0,100).map(x=>x/10000)).concat(visible.map(i=>Y[i]/1000),[0])
+ const lo=Math.min(Math.floor(Math.min(...ys)),0),hi=Math.max(1,Math.ceil(Math.max(...ys)))
+ const x=t=>49+4.05*t,y=v=>240-210*(v-lo)/(hi-lo)
+ let svg='<g font-size="14" font-family="monospace" fill="#bad0e0">'
+ for(let j=0;j<=4;j++){
+  const z=x(j*25),v=lo+j*(hi-lo)/4,h=y(v)
+  svg+='<path d="M49 '+h+'H454 M'+z+' 30V240" stroke="#345066"/><text x="43" y="'+(h+5)+'" text-anchor="end">'+v+'</text><text x="'+z+'" y="263" text-anchor="middle">'+j/4+'</text>'
+ }
+ svg+='<text x="48" y="17">E(s)</text><text x="467" y="263">s</text></g>'
+ surv.forEach(([c,d,e],i)=>{svg+='<path d="M49 '+y(c)+'Q251.5 '+y(c+d/2)+' 454 '+y(c+d+e)+'" fill="none" stroke="'+lines[i%8]+'" opacity="'+(n>8?.16:.94)+'" stroke-width="'+(n>8?1:2.5)+'"/>'})
+ visible.forEach(i=>{
+  let z=x(T[i]),h=y(Y[i]/1000)
+  svg+='<path d="M'+z+' 30V240" stroke="'+colors[i]+'" stroke-dasharray="3 4" opacity=".67"/><path d="M'+x(T[i]-1)+' '+h+'H'+x(T[i]+1)+'" stroke="#081727" stroke-width="9" stroke-linecap="round"/><path d="M'+x(T[i]-1)+' '+h+'H'+x(T[i]+1)+'" stroke="'+colors[i]+'" stroke-width="5" stroke-linecap="round"/>'
+ })
+ by('graph').innerHTML=svg
+}
+tabs.forEach((b,i)=>b.onclick=()=>{current=i;mask=7;draw()})
+toggles.forEach((b,i)=>b.onclick=()=>{mask^=1<<i;draw()})
+draw()
+</script></main></body></html>
