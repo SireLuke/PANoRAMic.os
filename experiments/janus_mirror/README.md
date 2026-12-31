@@ -17,6 +17,7 @@
 | [014](014/README.md) | How long does a falling shell stay localized? | [The falling breather](014/Janus-014.html) |
 | [015](015/README.md) | When would a second receiver help? | [Two ticks](015/Janus-015.html) |
 | [016](016/README.md) | Can silence distinguish delay from loss? | [The quantum hallway](016/Janus-016.html) |
+| [017](017/README.md) | Can we recover order when clocks miss a tick? | [The missing tick](017/Janus-017.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 

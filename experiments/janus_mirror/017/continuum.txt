@@ -1,0 +1,11 @@
+error 4000000 surviving outer boxes 2 only possible skip (94, 354940806)
+record 1 later than 2 by at least 22000000
+record 3 later than 1 by at least 22000000
+outer hulls [(382000000, 391355547), (352000000, 380000000), (412157743, 440000000)]
+error 10000000 surviving outer boxes 2 only possible skip (94, 354940806)
+record 1 later than 2 by at least 10000000
+record 3 later than 1 by at least 20802196
+outer hulls [(376000000, 391355547), (346000000, 386000000), (412157743, 444642936)]
+exact fit at shift -4000000 times (386000000, 356000000, 416000000) bias 10000000 intercept 605000000
+exact fit at shift 1000000 times (391000000, 361000000, 421000000) bias 5000000 intercept 598750000
+no intervening resets over the shift interval

@@ -1,0 +1,10 @@
+f / E / Q / shifted emission / alternative bias / exact match
+0.8 0.4670540420 0.4681183920 -0.0008514800 0.0068514800 True
+1.0 0.5700000000 0.5689356500 0.0008514800 0.0051485200 True
+1.2 0.6892153460 0.6902796960 -0.0008514800 0.0068514800 True
+1.4 0.8332148800 0.8321505300 0.0008514800 0.0051485200 True
+12 arrival stamps and 48 timer readings identical
+third difference in billionths 8514800 distance in billionths 1064350
+ideal synchronized markers separate all four pairs
+marker corners 256 largest error multiplier in contrast 24
+robust discrimination requires marker error below 0.0001773917
