@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 010 · Three mirrors</title>
+<style>
+body{background:#081723;color:#e6f2fa;max-width:760px;margin:5vh auto;padding:0 5%;font:17px/1.55 system-ui}
+small,output{color:#86e2d4}h1,h2{font:normal 2em Georgia}h1{font-size:clamp(32px,6vw,54px)}section{background:#102a40;border-radius:18px;padding:5%;margin:16px 0}svg,input{width:100%;accent-color:#86e2d4}button{background:#86e2d4;color:#081723;font:inherit;padding:8px 14px;border:0;border-radius:9px}b{color:#ffc170}output{display:block;margin:14px 0}
+</style>
+<small>PAN / JANUS MIRROR &nbsp; 010</small><h1>Three mirrors, two answers</h1>
+<section><h2>The hidden screen</h2>
+<p>The camera sees three reflected patches. White dots mark the measured intensities. A <b>single fringe</b> and two mint fringes fit all three. The curves show the competing predictions.</p>
+<svg viewBox="0 0 600 245" role="img" aria-label="Two sinusoidal intensity profiles agreeing at three patches with a movable fourth sample"></svg>
+<p>Three readings &nbsp; 1.60 · 0.70 · 0.70</p>
+<label>Move one mirror after recording the triplet<input id="phase" type="range" min="0" max="360" value="120"></label>
+<button id="choose">Find largest disagreement</button>
+<output id="read"></output>Degrees refer to position within a fringe. Mirror angles depend on the apparatus.</section>
+<section><h2>Adaptive flow observer</h2>
+<p>The first fold identifies the frequency. Compare the best fixed spacing for frequencies 1–8 with the spacing tuned to this reading.</p>
+<label>Frequency n<input id="mode" type="range" min="1" max="8" value="8"></label>
+<label>RMS error per view<input id="err" type="range" min="0" max="80" value="30"></label>
+<output id="result"></output>Only the sixteen specified flows are candidates. A failed guarantee means readings can overlap.</section>
+<script>
+const el=id=>document.getElementById(id),f=(k,t)=>1+.6*Math.cos(k*t*Math.PI/180);
+function draw(){
+ const t=+el('phase').value, x=u=>15+570*u/360,y=(k,u)=>218-118*f(k,u);
+ let html=[1,2].map(k=>'<polyline fill="none" stroke="'+(k===1?'#ffc170':'#86e2d4')+'" stroke-width="4" points="'+Array.from({length:361},(_,u)=>x(u)+','+y(k,u)).join(' ')+'"/>').join('');
+ html+=[0,120,240].map(u=>'<circle fill="white" cx="'+x(u)+'" cy="'+y(1,u)+'" r="7"/>').join('');
+ document.querySelector('svg').innerHTML=html+'<path stroke="white" stroke-dasharray="5" d="M'+x(t)+' 0v215"/>';
+ el('read').textContent=t+'° · predictions '+f(1,t).toFixed(2)+' and '+f(2,t).toFixed(2)+' · gap '+Math.abs(f(1,t)-f(2,t)).toFixed(2);
+ const n=+el('mode').value,e=el('err').value/100,d=Math.sin(n*Math.PI/9)/Math.SQRT2;
+ el('result').textContent='n = '+n+' · error '+e.toFixed(2)+' · '+(e>=Math.SQRT1_2?'Frequency uncertain. Abstain.':'Fixed π/9 '+(e<d?'separates':'can overlap')+' · adaptive π/'+2*n+' separates');
+}
+el('choose').onclick=()=>{el('phase').value=180;draw()};
+document.addEventListener('input',draw);draw();
+</script></html>
