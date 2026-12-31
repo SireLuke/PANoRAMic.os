@@ -1,0 +1,15 @@
+Degree, target, (rank, condition) for one exposure, +30, +60
+4 24 (24, '4.237') (24, '4.141') (24, '3.747')
+5 35 (35, '7.956') (35, '6.591') (35, '4.422')
+6 48 (48, '209.783') (48, '14.000') (48, '10.351')
+7 63 (48, 'unresolved') (63, '38.044') (63, '25.446')
+8 80 (48, 'unresolved') (80, '121.093') (78, 'unresolved')
+Degree-seven order-zero mode fit as degree six
+False coefficient norm 6.172952, training residual 1.47e-14, second residual 21.145242
+Eight rechecked stations [4, 7, 16, 12, 11, 3, 6, 19] (63, '99.147')
+Swapped eight [3, 6, 8, 9, 11, 12, 16, 21] (63, '76.772')
+Rechecked 8, condition 76.772, worst gain 5.855349
+Rechecked 12, condition 41.862, worst gain 3.115373
+Rechecked 16, condition 31.582, worst gain 2.327395
+Rechecked 24, condition 25.446, worst gain 1.851811
+False shape RMS 0.603298, residual 4.34e-14
