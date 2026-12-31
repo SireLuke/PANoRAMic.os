@@ -1,0 +1,20 @@
+500 inside returns [0.277271 0.354943 0.444647] periods [0.077672 0.089705]
+1000 inside returns [0.27727  0.354941 0.444643] periods [0.077671 0.089702]
+Squared trace ambiguity, maximum signed difference 5.564762
+Linear fraction at end 0.570386, nonlinear 0.989616
+2000 inside returns [0.27727  0.354941 0.444643] periods [0.077671 0.089702]
+Elapsed since crossing [0.145251 0.234954] gate period 0.077671
+tau/P 0.25 one attempt blind 0.500000 phase known 0.500080 two shared 0.750000 reset 0.750000
+tau/P 1    one attempt blind 0.500000 phase known 0.519050 two shared 0.749574 reset 0.750000
+tau/P 10   one attempt blind 0.500000 phase known 0.605687 two shared 0.715086 reset 0.750000
+tau/P inf  one attempt blind 0.500000 phase known 0.633973 two shared 0.693038 reset 0.750000
+Cue accuracy 0.5 single scheduled delivery 0.500000
+Cue accuracy 0.75 single scheduled delivery 0.566987
+Cue accuracy 1.0 single scheduled delivery 0.633973
+In-band pilot then one report 0.500000 vs two payloads 0.693038
+Delay/P 0 eligible completions 2
+Delay/P 2 eligible completions 1
+Delay/P 3 eligible completions 1
+Delay/P 4 eligible completions 0
+Assumed delay 0.2 divided by each inside period [2.57497 2.2296 ]
+Periodic gate delay alias verified for shift 3P

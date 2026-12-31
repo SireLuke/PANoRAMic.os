@@ -15,6 +15,7 @@
 | [012](012/README.md) | How far does a conclusion survive recursion? | [Depth and dissent](012/Janus-012.html) |
 | [013](013/README.md) | Can two nonlinear fronts separate inside a horizon? | [Interior field](013/Janus-013.html) |
 | [014](014/README.md) | How long does a falling shell stay localized? | [The falling breather](014/Janus-014.html) |
+| [015](015/README.md) | When would a second receiver help? | [Two ticks](015/Janus-015.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
