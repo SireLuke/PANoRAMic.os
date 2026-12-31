@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 003 · Complementary observers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e42;background:#f5f5ed;font:16px/1.48 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:32px 24px}header,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header,small,.label{font:bold 12px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase;color:#236962}header{padding-bottom:12px;border-bottom:1px solid #adbcaf}h1{font:normal clamp(35px,5vw,60px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:26px 0 12px}p{margin:8px 0 16px}nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 14px}button,select{cursor:pointer;font:inherit;font-size:14px;color:inherit;background:transparent;padding:8px 11px;border:1px solid #a7b8b7;border-radius:6px}button[aria-pressed=true]{background:#153447;color:white;border-color:#153447}button:hover{border-color:#087269}section{display:grid;grid-template-columns:320px 1fr;border-radius:14px;overflow:hidden;background:white;box-shadow:0 4px 20px #11242f0e}aside,article{padding:22px;min-width:0}aside{background:#102e40;color:white}label{display:block;font-size:14px;font-weight:600}select{background:#193f52;width:100%;margin:7px 0 16px;color:#fff}input{width:100%;accent-color:#eba856;cursor:pointer;margin:12px 0 16px}output{color:#ffca84;font:15px monospace}aside p{font-size:14px;color:#c9dce1}hr{border:0;border-top:1px solid #ffffff38;margin:8px 0 18px}aside small{color:#8edfd1}#read{font:15px/1.8 monospace;margin:8px 0}#state{font-weight:bold;color:#006b61;letter-spacing:.05em;font-size:13px}#count{font:36px/1.1 Georgia}#graph{width:100%;display:block}#caption,#help,details{font-size:14px;color:#405867}#caption{margin:0}#stats{margin-top:15px;padding-top:14px;border-top:1px solid #cadae0;font-size:14px}.chip{display:inline-block;margin:3px 4px 0 0;font:14px monospace;background:#e5f2ed;padding:5px;border-radius:4px}#help{margin:18px 0;border-left:3px solid #bf6c16;padding-left:14px}summary{cursor:pointer;font-weight:600}footer{margin-top:22px;color:#4b646b;font-size:12px}@media(max-width:760px){section{grid-template-columns:1fr}main{padding:18px 12px}aside,article{padding:16px}aside p{margin-bottom:8px}#count{font-size:28px}header{font-size:10px}}
+</style></head>
+<body><main><header><span>PAN / Janus Mirror 003</span><span>Commons · Local model</span></header>
+<h1>Which curves still fit?</h1>
+<p>Move the measurement point and change the error bound. Each surviving polynomial fits every reading.</p>
+<nav aria-label="Experiments"><button>Odd only</button><button>One mean</button><button>Blind spot</button><button>Three means</button><button>Noise limit</button><button>No fit</button></nav>
+<section><aside>
+<label for="mode">Branch averages</label><select id="mode"><option>None</option><option selected>One movable point</option><option>Three fixed points</option></select>
+<div id="probe"><div class="row"><label for="t">Point t = z²</label><output id="tv"></output></div>
+<input type="range" min="0" max="100" value="20" id="t"></div>
+<div class="row"><label for="eps">Error per reading ±</label><output id="ev"></output></div><input type="range" min="0" max="32" value="0" id="eps">
+<hr><label for="obs">Odd readings</label><select id="obs"><option>From y = 2z</option><option>Halfway between two inputs</option></select>
+<small>Observed values</small><div id="read"></div>
+<p>Each average is zero in these examples. The slider changes the absolute tolerance in every channel.</p>
+</aside><article><div class="row" aria-live="polite"><div id="count"></div><div id="state"></div></div>
+<svg id="graph" role="img" aria-label="Feasible polynomial curves on minus one to one" viewBox="0 0 570 285"></svg>
+<div id="caption"></div><div id="stats"></div></article></section>
+<div id="help"></div>
+<details><summary>How the count works</summary><p>Each coefficient in y = c + az + dz² + bz³ + ez⁴ + fz⁵ is an integer from −2 to 2, with a ≠ 0. The three odd readings are A = 1/(16a), D = −b/(16a²) and C = (6b²−5af)/(32a⁴). Each additional reading is the mean E(t) of y at ±√t, so E(t) = c + dt + et².</p>
+<p>For each triple, the detector checks closed error intervals using integer arithmetic. Any allowed odd triple can pair with any allowed even triple. Multiply their counts. Unique means one grid input fits. Unresolved means at least two fit. Inconsistent means all grid inputs are excluded under these assumptions.</p>
+<p>The count of distinct exact outputs ignores the error slider and covers all inputs. A single reading at 1/5 encodes three base-five digits only under the grid assumption. Three distinct means suffice for arbitrary real even coefficients. This instrument is a mathematical simulation.</p></details>
+<footer>PAN-JANUS-MIRROR-003 · Offline · No network or input files required</footer></main>
+<script>
+const el=id=>document.getElementById(id),mode=el('mode'),obs=el('obs'),t=el('t'),eps=el('eps');
+const X=[],Y=[]; for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)for(let f=-2;f<=2;f++){X.push([a,b,f]);if(a)Y.push([a,b,f]);}
+const odd=([a,b,f])=>[64/a,-64*b/(a*a),32*(6*b*b-5*a*f)/a**4],ev=([c,d,e],k)=>10000*c+100*d*k+e*k*k;
+const gcd=(a,b)=>b?gcd(b,a%b):a, frac=(x,y)=>{let g=gcd(Math.abs(x),y);return y==g?String(x/g):x/g+'/'+y/g};
+const acts=[[0,20,0,0],[1,20,0,0],[1,50,0,0],[2,20,0,0],[1,20,8,1],[1,20,7,1]];
+const buttons=Array.from(document.querySelectorAll('button'));
+function preset(i){let [m,k,r,o]=acts[i];mode.selectedIndex=m;t.value=k;eps.value=r;obs.selectedIndex=o;draw()}
+buttons.forEach((b,i)=>b.onclick=()=>preset(i));
+function draw(){
+let m=mode.selectedIndex,k=+t.value,r=+eps.value,o=obs.selectedIndex, nodes=m==0?[]:m==1?[k]:[0,50,100], M=o?[32,-8,-4]:[32,0,0];
+buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(acts[i].every((x,j)=>x==[m,k,r,o][j]||(j==1&&m!=1)))));
+el('probe').hidden=m!=1;el('tv').textContent=frac(k,100);el('ev').textContent=frac(r,1024);
+el('read').innerHTML=M.map((x,i)=>'ADC'[i]+' = '+frac(x,1024)).concat(nodes.map(j=>'E('+frac(j,100)+') = 0')).join('<br>');
+let L=Y.filter(p=>odd(p).every((x,i)=>Math.abs(x-M[i])<=r)),R=X.filter(q=>nodes.every(j=>Math.abs(ev(q,j))*1024<=r*10000));
+let n=L.length*R.length,h=new Set(X.map(q=>nodes.map(j=>ev(q,j)).join(','))).size;
+el('count').textContent=n+' candidate'+(n==1?'':'s');el('state').textContent=n==0?'INCONSISTENT':n==1?'UNIQUE':'UNRESOLVED';
+el('state').style.color=n==1?'#006b61':'#a14b1e';
+function chips(A){return A.slice(0,4).map(p=>'<span class="chip">('+p.join(', ')+')</span>').join('')+(A.length>4?' + '+(A.length-4)+' more':'')||'none'}
+el('stats').innerHTML='<b>'+L.length+' odd × '+R.length+' even = '+n+'</b><br>(a, b, f) '+chips(L)+'<br>(c, d, e) '+chips(R)+'<p>Distinct exact outputs across the grid &nbsp; <b>'+(100*h).toLocaleString('en-US')+' / 12,500</b></p>';
+let paths=[],scale=1;
+for(let [a,b,f] of L) for(let [c,d,e] of R){
+let samples=Array.from({length:121},(_,i)=>{let z=i/60-1;return c+z*(a+z*(d+z*(b+z*(e+z*f))))});scale=Math.max(scale,...samples.map(Math.abs));paths.push(samples)}
+let svg='',Xpos=x=>295+x*250;scale=Math.ceil(scale);
+for(let j of [-1,-.5,0,.5,1]){
+let y=135-110*j,x=Xpos(j);
+svg+='<path d="M45 '+y+'H545 M'+x+' 25V245" stroke="'+(j===0?'#a4b6bd':'#e3ebed')+'"/><g fill="#446070" font-size="14" text-anchor="middle"><text x="21" y="'+(y+5)+'">'+(j*scale)+'</text><text x="'+x+'" y="267">'+j+'</text></g>'}
+for(let j of new Set(nodes.flatMap(i=>[-Math.sqrt(i/100),Math.sqrt(i/100)])))svg+='<path d="M'+Xpos(j)+' 25V245" stroke="#d37d22" stroke-width="2" stroke-dasharray="4 4"/>';
+paths.forEach((p,i)=>{svg+='<path fill="none" stroke="'+(i==1&&n==2?'#7954b9':'#00776e')+'" stroke-width="'+(n>10?1.2:2.6)+'" opacity="'+(n>10?.19:.94)+'" d="M'+p.map((y,i)=>Xpos(i/60-1).toFixed(2)+','+(135-110*y/scale).toFixed(2)).join(' L')+'"/>'});
+el('graph').innerHTML=svg+'<g font-size="14" font-weight="600" fill="#17384d"><text x="43" y="16">y(z)</text><text x="558" y="267">z</text></g>';
+el('caption').textContent=(n?'Every feasible curve shown. ':'No curve fits. ')+(m?'Amber lines mark the sampled z values.':'No branch means supplied.');
+el('help').textContent=o?(r<8?'These midpoint readings require at least 8/1024 of error. No input fits the smaller box.':'The readings lie halfway between y = 2z and y = 2z + z³ + z⁵. Both fit once the error reaches 1/128, even with all three means.'):(m==0?'The odd channels cannot distinguish the 125 ways of choosing the even coefficients.':m==2?'The three means fix a quadratic exactly at zero error, even without the integer grid.':k==20?'At t = 1/5, multiplying the exact average by 25 gives 25c + 5d + e. The grid lets us read off the three digits.':k==50?'At t = 1/2 the difference t − 2t² vanishes. Distinct curves can give exactly the same average here.':'Watch the number of exact outputs as the probe moves. A particular reading can be unique even when other inputs collide.');
+}
+for(let a of [mode,obs,t,eps])a.oninput=draw;preset(1)
+</script></body></html>

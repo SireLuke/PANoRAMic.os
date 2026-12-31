@@ -1,0 +1,252 @@
+{
+  "grid": 12500,
+  "class_counts": {
+    "no_mean": 100,
+    "midpoint_only": 2900,
+    "one_fifth": 12500,
+    "endpoints": 4500,
+    "three_means": 12500
+  },
+  "channels": {
+    "odd": {
+      "outputs": 100,
+      "pairs": 4950,
+      "separation": "1/64",
+      "closest_pairs": 64,
+      "half_gap": "1/128"
+    },
+    "no_mean": {
+      "outputs": 1,
+      "pairs": 7750,
+      "separation": "0",
+      "closest_pairs": 7750,
+      "half_gap": "0"
+    },
+    "midpoint_only": {
+      "outputs": 29,
+      "pairs": 7750,
+      "separation": "0",
+      "closest_pairs": 275,
+      "half_gap": "0"
+    },
+    "one_fifth": {
+      "outputs": 125,
+      "pairs": 7750,
+      "separation": "1/25",
+      "closest_pairs": 124,
+      "half_gap": "1/50"
+    },
+    "endpoints": {
+      "outputs": 45,
+      "pairs": 7750,
+      "separation": "0",
+      "closest_pairs": 150,
+      "half_gap": "0"
+    },
+    "three_means": {
+      "outputs": 125,
+      "pairs": 7750,
+      "separation": "1/4",
+      "closest_pairs": 80,
+      "half_gap": "1/8"
+    }
+  },
+  "joint_half_gap": "1/128",
+  "midpoint": [
+    "1/32",
+    "-1/128",
+    "-1/256"
+  ],
+  "tests": {
+    "clean": {
+      "state": "UNIQUE",
+      "count": 1,
+      "odd": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "even": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "at_odd_limit": {
+      "state": "UNRESOLVED",
+      "count": 2,
+      "odd": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "even": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "below_for_same_midpoint": {
+      "state": "INCONSISTENT",
+      "count": 0,
+      "odd": [],
+      "even": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "at_one_mean_limit": {
+      "state": "UNRESOLVED",
+      "count": 2,
+      "odd": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "even": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "at_three_mean_limit": {
+      "state": "UNRESOLVED",
+      "count": 2,
+      "odd": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "even": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ]
+      ]
+    },
+    "midpoint_alias": {
+      "state": "UNRESOLVED",
+      "count": 7,
+      "odd": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "even": [
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -2
+        ],
+        [
+          1,
+          -2,
+          0
+        ],
+        [
+          1,
+          -1,
+          -2
+        ]
+      ]
+    },
+    "unequal_bounds": {
+      "state": "UNRESOLVED",
+      "count": 2,
+      "odd": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "even": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "box_samples": 2700,
+  "odd_box_example": [
+    [
+      "64/33",
+      "64/31"
+    ],
+    [
+      "-64/961",
+      "64/961"
+    ],
+    [
+      "-8192/148955",
+      "8576/148955"
+    ]
+  ],
+  "even_error_factors": [
+    1,
+    8,
+    8
+  ]
+}

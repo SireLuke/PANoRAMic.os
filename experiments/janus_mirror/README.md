@@ -1,0 +1,42 @@
+# PAN-JANUS-MIRROR-002 and 003
+
+**Proposed · PASS WITH SCOPE · 30 December 2026**  
+Lucas Thouvenell posed the Two-Face / Fold question. Val prepared the calculations, Cosmo replayed them, and Gobiru's bounded-error work informed the interpretation. Certification remains with Lucas. Related work is in [PR #357](https://github.com/SireLuke/PANoRAMic.os/pull/357).
+
+## What can the observer recover?
+
+Consider a polynomial of degree at most five with nonzero linear coefficient, in a fixed coordinate with x = z². Swapping z and −z preserves the even part and negates the odd part. On the test grid each coefficient takes one of five integer values from −2 to 2. There are 12,500 regular inputs.
+
+| Observations | Distinct exact outputs on the grid | Evidence |
+|---|---:|---|
+| W03 and W11 | 20 | [002 base](002/base/README.md) |
+| Include W12 | 100 | [002 supplement](002/supplement/README.md) |
+| Also measure the branch average at t = 1/2 | 2,900 | [003](003/README.md) |
+| Instead add the branch average at t = 1/5 to the odd readings | 12,500 | [003](003/README.md) |
+
+W12 reveals the fifth-order odd coefficient. The branch average is an additional calibrated input. One mean at 1/5 works by base-five encoding on this grid. For unrestricted real coefficients the even quadratic requires three distinct point averages.
+
+With exact probe positions, an absolute error strictly below 1/128 in each reported coordinate guarantees unique grid recovery for either specified design (one mean at 1/5 or three at 0, 1/2 and 1). At equality two curves can fit identical data. A fixed reading can remain unique beyond a worst-case limit. See the [witness and assumptions](003/README.md#a-sharp-grid-threshold).
+
+## Replay
+
+Use Python 3.10+ with SymPy 1.14.0 in an isolated environment and Node.js on PATH. From the repository root run
+
+```sh
+python -m pip install sympy==1.14.0
+python experiments/janus_mirror/replay.py
+```
+
+The runner verifies 16 archived files, checks the two nested manifests, compares three Python outputs to their JSON records and runs the six presets and 303 slider checks. For 003 alone, the Python check uses only the standard library. Download [the standalone lab](003/Janus-003.html) and open it locally in a browser. Try **Blind spot**, **One mean**, **Noise limit** and **No fit**.
+
+## Record and limits
+
+The source packages are unpacked unchanged. The original [base replay](reviews/002-replay.md), [extension replay](reviews/002-supplement-replay.md) and [003 designation note](reviews/003-designation.md) describe the state at filing. Their file aliases and workspace paths refer to the reviewers' copies. The 003 designation contains the replay summary. Its separate referenced replay report was not supplied here. Statements about GitHub status in those records predate this submission.
+
+The all-stable induction is written in the 002 supplement. The code evaluates five forms. The continuous recovery and sharpness arguments in 003 are written proofs. The JavaScript tests use stand-in controls. A subsequent user screenshot showed a mobile rendering at t = 0.41 with one candidate for the displayed readings. This is a single visual check. No formal verification, physical validation, priority claim or general solution to the Two-Face conjecture is asserted.
+
+| Original archive | SHA-256 |
+|---|---|
+| PAN-JANUS-MIRROR-002.zip | `f1b1ef843dd79d33c0b2a71d8b3aeeaa51caed250610f18def5ad7719d3bce28` |
+| PAN-JANUS-MIRROR-002-Supplement.zip | `dd5b7e6f03f4cb6113e71a2aa0e8847dd46b60de9610d26178a02928cdbca9a7` |
+| PAN-JANUS-MIRROR-003.zip | `4ddf6a103e17241766ffe26d5f2e98b6e5607a6cacbcbb9c19053f8f2c663118` |
