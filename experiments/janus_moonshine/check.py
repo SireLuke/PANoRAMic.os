@@ -57,6 +57,34 @@ def logarithmic(c, limit):
     return out
 
 
+def check_modular_form(folded):
+    """Cross-check F(t,t) * (Delta/t) = E4^2 E6 without any j coefficients.
+
+    From t*dJ/dt = -E4^2 E6 / Delta by the Ramanujan differential identities.
+    This route only needs input through the target degree.
+    """
+    size = len(folded)
+
+    def multiply(a, b):
+        return [sum(a[i] * b[n-i] for i in range(n+1)) for n in range(size)]
+
+    def eisenstein(power, scale):
+        return [1] + [
+            scale * sum(d**power for d in range(1, n+1) if n % d == 0)
+            for n in range(1, size)
+        ]
+
+    e4 = eisenstein(3, 240)
+    rhs = multiply(multiply(e4, e4), eisenstein(5, -504))
+    lhs = folded
+    for r in range(1, size):
+        factor = [0] * size
+        for k in range(min(24, (size-1)//r) + 1):
+            factor[k*r] = (-1)**k * comb(24, k)
+        lhs = multiply(lhs, factor)
+    check(lhs == rhs, "E4^2 E6 cross-check")
+
+
 def run(limit=48):
     check(limit >= 4, "need degree at least four for the controls")
     c = j_coefficients(limit**2 // 4)
@@ -70,6 +98,7 @@ def run(limit=48):
         cells += len(row)
         folded.append(sum(row))
     check(folded == logarithmic(c, limit), "log derivative")
+    check_modular_form(folded)
     recovered = []
     for d in range(2, limit+1):
         value, rem = divmod(-folded[d], d-1)
