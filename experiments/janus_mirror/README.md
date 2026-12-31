@@ -10,6 +10,7 @@
 | [007](007/README.md) | Can a folded history identify an interaction? | [KdV and 2D flow](007/Janus-007.html) |
 | [008](008/README.md) | Can an observer distinguish hidden energy from unresolved motion? | [Energy transfer](008/Janus-008.html) |
 | [009](009/README.md) | When do time or three mirrors resolve a hidden flow? | [Temporal witness](009/Janus-009.html) |
+| [010](010/README.md) | Which view should the observer take next? | [Three mirrors](010/Janus-010.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -26,6 +27,8 @@ python -B 007/replay.py
 python -B 008/replay.py
 OPENBLAS_NUM_THREADS=1 python -B 009/replay.py | diff - 009/receipt.txt
 node 009/test-demo.cjs
+python -B 010/replay.py | diff - 010/receipt.txt
+node 010/test-demo.cjs
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.

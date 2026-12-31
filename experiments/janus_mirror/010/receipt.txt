@@ -1,0 +1,8 @@
+16 flows checked. Worst half distances (fixed, adaptive)
+2 0.61237244 0.70710678
+4 0.41562694 0.70710678
+8 0.24184476 0.70710678
+Triplet recovery 192 / 192. Repeated patch rank 1.
+Harmonic 1 at pi: 0.4
+Harmonic 2 at pi: 1.6
+Fourth-view residual noise factor 8/3. All 16 vertices checked.
