@@ -1,0 +1,16 @@
+epoch, relative rates of 1,2 in clock 0 coordinates
+0 100/91 100/111
+1 101/95 101/109
+2 34/33 102/107
+third comparison detects local warp, misses common warp in all 3 epochs
+aligned 3959
+('-2/5', 'episodes') 1318
+('-2/5', 'certified sign') 1102
+less than three arrivals 176
+lag ignored false or inconsistent sign 2004
+('0', 'episodes') 1319
+('0', 'certified sign') 0
+('2/5', 'episodes') 1322
+('2/5', 'certified sign') 1089
+incomplete 137
+zero deliveries: no direction certified

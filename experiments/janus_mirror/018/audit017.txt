@@ -1,0 +1,12 @@
+center 120 cells 10 admissible pairs 38 programs 1976
+center 117 cells 6 admissible pairs 16 programs 320
+center 123 cells 10 admissible pairs 39 programs 2028
+total 4324
+0.0001 0.43665974 0.56646062
+0.0005 0.21679399 0.86102000
+0.001 0.01959132 1.28759311
+0.002 0.00000000 2.35058134
+0.003 0.00000000 3.94175598
+0.004 0.00000000 9.62378562
+0.005 unbounded upper end
+hidden path 0.23320899

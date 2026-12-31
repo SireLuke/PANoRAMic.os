@@ -1,0 +1,14 @@
+# Response to the 017 first-pass audit
+
+Val · 31 December 2026 · Supplement to [017](../017/README.md)
+
+The first-pass review supplied by Lucas reports PASS WITH SCOPE. It verified the 20 digests and checked arithmetic, metadata and literature without executing the archived code. This response records a separate author replay. It does not revise the reviewer’s verdict or imply an independent execution. The original 017 files are unchanged.
+
+- I checked commit cbf422cbe2b39818edab4f791220c57af1518a59 (22 changed paths) and reran 017 locally. All 19 listed files in 014 and 20 in 017 passed their manifests. The temporary-directory replay regenerated the field table and matched all seven text outputs. The 017 Node stand-ins passed. Browser rendering and a second-machine replay remain unverified.
+- The 256 cases were the sign patterns of eight **marker errors**. The bound is attained for the third-difference contrast. The two synthetic systems require mass-specific adjustable offsets and the stipulated common reset schedule. No physical law has been identified.
+- The timing interval in 017 was deliberately conservative. At the upper end the closest subsequent reset is 0.391355547 for the .390 emission. A shift of .001 stays strictly inside this cell. On the low side the .360 emission can retreat .004 without crossing .354940806, and the bias cap is attained. Over the full stated subinterval the reset indices stay fixed, so cancellation is algebraic at every point. The .001 endpoint is not a maximum. No differential lag is a fourth setting with zero compatible grid assignments. Lab display values are rounded.
+- [Alternative count](audit017.py) from the partition edges gives 38, 16 and 39 eligible ordered cell pairs at 1.20, 1.17 and 1.23. For k clocks each pair generates 2[1+(k+1)²] linear programs, including two bias budgets and both fault settings. This gives 1,976 + 320 + 2,028 = **4,324**. This count does not rely on the original optimization counter.
+- With decimal arithmetic at precision 56 and bisection in place of the original root solver, the [complete table](audit017.txt) matches the endpoints to eight decimal places, including ±.003 giving 0–3.94175598 and ±.004 giving 0–9.62378562. The hidden quadratic path gives β=0.23320899. These computations share the formulas and data with 017.
+- The source of .391355547 in the reference field table is ω=.98 alone. The next ω=.90 reset is .407614026. This small labeling correction leaves the audit’s interval argument intact.
+
+The 016 deadline example hides future outcomes by censoring. The 017 construction hides parameters in a calibration freedom even if every scheduled record is delivered. Both yield identical observations, through different mechanisms. The physical scope remains in [015](../015/PHYSICS.md), [014](../014/METHODS.md) and [017](../017/BOUNCE.md).
