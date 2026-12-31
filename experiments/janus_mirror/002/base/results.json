@@ -1,0 +1,19 @@
+{
+  "sympy": "1.14.0",
+  "W03": "1/(2*a*u**2*v**2*w**2)",
+  "W11": "-(-a + b*w**2)/(16*a**2*w**4)",
+  "singular_W11": "1/(16*w**6)",
+  "recovered": [
+    "a",
+    "b"
+  ],
+  "distinct_even_odd_joint_first_two_odd": [
+    125,
+    125,
+    15625,
+    25
+  ],
+  "regular_polynomials": 12500,
+  "regular_output_pairs": 20,
+  "regular_per_pair": 625
+}
