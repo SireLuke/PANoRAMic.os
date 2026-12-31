@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janus 011 · The second look</title>
+<style>
+*{box-sizing:border-box}body{background:#081923;color:#ebf5fb;font:16px/1.5 system-ui;margin:4vh auto;padding:0 4%;max-width:940px}
+small,output,strong{color:#72e3d0}h1{font:clamp(34px,6vw,58px) Georgia;margin:8px 0}main{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+section{background:#102b3b;border-radius:18px;padding:18px;min-width:0}svg{display:block;width:100%}button,select{font:inherit;cursor:pointer;color:#f2f8ff;border:1px solid #65919f;background:#18425a;border-radius:7px;padding:6px}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}
+button[data-state="2"]{background:#ffc46c;color:#112231}button[data-state="0"]{background:#09151e;color:#abb9c1;text-decoration:line-through}
+label{display:block;margin:7px 0}input{width:100%;accent-color:#72e3d0}b{color:#ffc46c}output{display:block;font:26px Georgia;margin:12px 0}p{margin:10px 0}
+@media(max-width:680px){main{grid-template-columns:1fr}svg{max-height:300px}}
+</style>
+<small>PAN / JANUS MIRROR &nbsp; 011</small><h1>The second look</h1>
+<p>Each station takes three readings. Subtracting readings removes a shared offset and leaves two independent differences per visit. The absolute mean stays hidden.</p>
+<main><section>
+<output id="status" aria-live="polite"></output><div id="explain"></div>
+<svg viewBox="-170 -170 340 340" role="img" aria-label="Rotatable station sphere with each local triplet and its extra directions"></svg>
+<label>Rotate the view<input type="range" id="spin" min="0" max="360" value="30"></label>
+<small>Dim points lie on the far side. Rotation changes only the display.</small></section>
+<section>
+<label>Signal degree <select id="degree"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option></select></label>
+<label>Second roll <select id="roll"><option>60</option><option>30</option></select> degrees</label>
+<p>Tap a station to cycle through <strong>one visit</strong>, <b>two visits</b> and off.</p>
+<div id="grid"></div>
+<button id="reset">One each</button> <button id="repair">Revisit 8</button> <button id="all">Revisit all</button>
+<p id="note"></p>
+<small>Try degree 8 with every station revisited. Compare 60° and 30°. The count measures numerical rank in a noiseless point model. Full rank can still be unstable.</small>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),rad=Math.PI/180;
+const S=Array(24).fill(1),repair=[3,6,8,9,11,12,16,21];
+function directions(i,shift){
+ const a=1+Math.SQRT2,d=Math.hypot(a,1,1),oct=Math.floor(i/3);
+ const p=[0,1,2].map(j=>((oct>>(2-j))&1?1:-1)*(j===i%3?a:1)/d);
+ const [x,y,z]=p,h=Math.hypot(x,y),e=[-y/h,x/h,0],n=[-z*x/h,-z*y/h,h];
+ return [0,120,240].map(t=>{
+  let f=(t+60*(i%2)+shift)*rad;
+  return p.map((v,j)=>Math.cos(15*rad)*v+Math.sin(15*rad)*(Math.cos(f)*e[j]+Math.sin(f)*n[j]));
+ });
+}
+// Real spherical harmonics, normalized to unit RMS. Omit the constant.
+function features([x,y,z],L){
+ const out=[],f=Math.atan2(y,x),h=Math.hypot(x,y);
+ let diag=1;
+ for(let m=0;m<=L;m++){
+  if(m)diag*=-(2*m-1)*h;
+  let prev=0,p=diag;
+  for(let l=m;l<=L;l++){
+   let norm=2*l+1;
+   for(let j=l-m+1;j<=l+m;j++)norm/=j;
+   if(m){let v=p*Math.sqrt(2*norm);out.push(v*Math.cos(m*f),v*Math.sin(m*f))}
+   else if(l)out.push(p*Math.sqrt(norm));
+   [prev,p]=[p,((2*l+1)*z*p-(l+m)*prev)/(l-m+1)];
+  }
+ }
+ return out;
+}
+function rank(rows){
+ const basis=[];
+ for(const row of rows){
+  const w=row.slice();
+  for(let pass=0;pass<2;pass++)for(const b of basis){
+   let c=0;for(let j=0;j<w.length;j++)c+=b[j]*w[j];
+   for(let j=0;j<w.length;j++)w[j]-=c*b[j];
+  }
+  const len=Math.hypot(...w);
+  if(len>1e-8)basis.push(w.map(v=>v/len));
+ }
+ return basis.length;
+}
+function draw(){
+ let L=+$('degree').value, t=+$('spin').value*rad, rows=[],points=[];
+ S.forEach((s,i)=>{
+  const btn=$('s'+i);btn.dataset.state=s;btn.setAttribute('aria-label','Station '+i+', visits '+s);
+  for(let v=0;v<s;v++){
+   let rays=directions(i,v*Number($('roll').value));
+   let [a,b,c]=rays.map(p=>features(p,L));
+   rows.push(a.map((x,j)=>(x-b[j])/Math.SQRT2),a.map((x,j)=>(x+b[j]-2*c[j])/Math.sqrt(6)));
+   for(let [x,y,z] of rays){
+    let u=x*Math.cos(t)-y*Math.sin(t),w=x*Math.sin(t)+y*Math.cos(t);
+    points.push([u*152,(w*.6-z*.8)*152,w*.8+z*.6,v]);
+   }
+  }
+ });
+ const k=rank(rows),target=L*(L+2);
+ $('status').textContent=k+' / '+target+' independent constraints';
+ $('explain').textContent=points.length+' rays · '+rows.length+' differences · '+(target-k)+' hidden dimensions';
+ $('note').textContent=k<target?'Different signals still fit these observations.':rows.length===k?'Exact fit leaves no spare measurement to test the model.':'Full rank. '+(rows.length-k)+' extra constraints can test the fit.';
+ document.querySelector('svg').innerHTML='<circle r="152" fill="#091d2c" stroke="#447381"/><ellipse rx="152" ry="91.2" fill="none" stroke="#315569"/>'+points.sort((a,b)=>a[2]-b[2]).map(([x,y,z,v])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(z<0?3:5)+'" opacity="'+(z<0?.4:1)+'" fill="'+(v?'#ffc46c':'#72e3d0')+'"/>').join('');
+}
+function preset(n){
+ S.fill(n===24?2:1);if(n===8)for(let i of repair)S[i]=2;draw();
+}
+S.forEach((_,i)=>{let b=document.createElement('button');b.id='s'+i;b.textContent=i;b.onclick=()=>{S[i]=(S[i]+1)%3;draw()};$('grid').appendChild(b)});
+$('all').onclick=()=>preset(24);$('repair').onclick=()=>preset(8);$('reset').onclick=()=>preset(0);
+document.addEventListener('input',draw);preset(8);
+</script></html>

@@ -1,0 +1,6 @@
+Dominant-axis counts {(6, 6, 0): 52}
+70-digit ranks {22: 52}
+Smallest repaired sigma 3.7935922e-05
+Roll 30 successful choices per case [(12, 52)] worst best sigma 0.011638968
+Smallest repaired sigma 7.5128513e-06
+Roll 60 successful choices per case [(12, 52)] worst best sigma 0.0097334711
