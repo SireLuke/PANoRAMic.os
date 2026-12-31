@@ -8,6 +8,7 @@
 | [005](005/README.md) | When does a third observer resolve an ambiguity? | [Three witnesses](005/Janus-005.html) |
 | [006](006/README.md) | Which features of a moving pulse survive a fold? | [One soliton](006/Janus-006.html) |
 | [007](007/README.md) | Can a folded history identify an interaction? | [KdV and 2D flow](007/Janus-007.html) |
+| [008](008/README.md) | Can an observer distinguish hidden energy from unresolved motion? | [Energy transfer](008/Janus-008.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -21,6 +22,7 @@ python -B 004/replay.py
 python -B 005/replay.py
 python -B 006/replay.py
 python -B 007/replay.py
+python -B 008/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.
