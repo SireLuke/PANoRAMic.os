@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janus 006 · Fold a soliton</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081622;color:#e8f5f5;font:16px/1.48 system-ui,sans-serif}main{max-width:985px;padding:25px 22px;margin:auto}header,.line{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}header,small{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em;color:#90ded1}header{border-bottom:1px solid #294155;padding-bottom:12px}h1{font:normal clamp(35px,6vw,62px)/1.04 Georgia;letter-spacing:-.04em;margin:22px 0 9px}p{margin:8px 0 14px;color:#c2d6e4}section{background:#10263a;border:1px solid #29495b;border-radius:16px;padding:17px}button{background:#17374e;border:1px solid #406077;color:#e8f5f5;border-radius:8px;padding:9px 13px;font:500 14px system-ui;cursor:pointer}button:hover{border-color:#a4ead9}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffc583;outline-offset:2px}button#play{background:#99e7d3;color:#0d2934;border-color:#99e7d3;min-width:76px}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}output{font:16px monospace;color:#ffc577}input{width:100%;accent-color:#80dbc7;margin:11px 0}article{border-top:1px solid #345067;padding:10px 0 5px}article strong{font-size:16px;font-weight:500}.tag{font:13px monospace}svg{display:block;width:100%;height:clamp(89px,11vw,125px)}.legend{font-size:13px;color:#b0c5d4;margin:3px 0 8px}#tip{padding:9px 13px;border-left:3px solid #ffbd77;margin:13px 0;font-size:15px}#next{font:14px/1.5 monospace;color:#96e4d2}details{font-size:14px;color:#bcd1dd}summary{cursor:pointer;color:#88d9cc}footer{margin-top:20px;font-size:12px;color:#95afc0}#evenText{color:#ffc680}#oddText{color:#ccaafc}#rawText{color:#92e2cd}@media(max-width:560px){main{padding:14px 11px}section{padding:11px}button{font-size:13px;padding:8px 10px}article strong{font-size:14px}.tag{font-size:12px}p{font-size:14px}small,header{font-size:11px}#next{font-size:12px}}
+</style></head>
+<body><main><header><span>PAN / Janus 006</span><span>Single KdV pulse</span></header>
+<h1>Fold a soliton</h1>
+<p>One pulse moves to the right. Watch the middle view as the pulse crosses the mirror at x = 0. Then swap sides and look for what changes.</p>
+<section>
+<nav aria-label="Playback"><button id="play">Play</button><button id="swap">Swap sides</button><button id="merge">Peak merger</button><button id="cross">At mirror</button><button id="reset">Reset</button></nav>
+<div class="line"><label for="time">Time t</label><output id="tv" for="time"></output></div>
+<input type="range" min="-1250" max="1250" step="1" value="-750" id="time">
+<div class="legend">All panels run from x = −7 to +7. The dashed line is the mirror. The last panel uses a signed vertical scale.</div>
+<article><div class="line"><strong>Original pulse · u(x)</strong><span class="tag" id="rawText"></span></div>
+<svg id="raw" viewBox="0 0 800 120" preserveAspectRatio="none" role="img" aria-label="Right-moving KdV pulse with fixed shape"></svg></article>
+<article><div class="line"><strong>Folded average · E(x)</strong><span class="tag" id="evenText"></span></div>
+<svg id="even" viewBox="0 0 800 120" preserveAspectRatio="none" role="img" aria-label="Even component of the pulse"></svg></article>
+<article><div class="line"><strong>Signed difference · O(x)</strong><span class="tag" id="oddText"></span></div>
+<svg id="odd" viewBox="0 0 800 120" preserveAspectRatio="none" role="img" aria-label="Odd component of the pulse"></svg></article>
+<div id="next"></div></section>
+<p id="tip"></p>
+<details><summary>What are the observers measuring?</summary>
+<p>Here κ = 1, so u(x,t) = 2 sech²(x − 4t). The real crest is at d = 4t. Each frame evaluates the exact profile. Playback runs in slow motion.</p>
+<p>The middle graph shows E = [u(x) + u(−x)]/2. Amber markers locate its maxima. The lower graph shows O = [u(x) − u(−x)]/2. Add E and O to recover the top graph. The folded peaks merge at |d| = atanh(1/√3), before the original crest reaches the mirror. They separate again on departure.</p>
+<p>Swap sides compares d and −d at the current instant. Both candidate pulses are still moving right. The forecast compares their predicted center readings 0.15 time units later. The same present average can imply different futures. The peak heights are 2 on the top and middle scales, and the bottom scale spans −1 to +1.</p>
+</details><footer>Commons · Local computation · Exact single-pulse model · No external files</footer>
+<script>
+const id=k=>document.getElementById(k),slider=id('time'),crit=Math.atanh(1/Math.sqrt(3))
+let t=-.75,playing=false,prior=null,ticket=0
+function u(x,d){return 2/Math.cosh(x-d)**2}
+function frame(t){
+ const d=4*t,w=Math.tanh(d)**2,cut=Math.abs(d)-crit
+ const peak=cut>1e-12?Math.atanh(Math.sqrt((3*w-1)/(w*(3-w)))):0
+ const values=[[],[],[]]
+ for(let j=0;j<=400;j++){
+   const x=14*(j-200)/400, a=u(x,d),b=u(-x,d)
+   values[0].push(a);values[1].push((a+b)/2);values[2].push((a-b)/2)
+ }
+ return {d,peak,cut,values,later:[u(0,d+.6),u(0,-d+.6)]}
+}
+function panel(name,values,color,markers){
+ const zero=name==='odd'?60:110
+ let path=values.map((v,i)=>(i?'L':'M')+i*2+' '+(zero-50*v).toFixed(4)).join('')
+ let svg='<path d="M0 '+zero+' H800 M0 10H800 M0 110H800" stroke="#345067" fill="none"/>'
+ for(let x=0;x<=800;x+=100)svg+='<path d="M'+x+' 5V115" stroke="#294256"/>'
+ svg+='<path d="M400 0V120" stroke="#c8dce5" stroke-width="1.5" stroke-dasharray="5 5"/><path d="'+path+' L800 '+zero+' H0Z" fill="'+color+'" opacity=".13"/><path d="'+path+'" stroke="'+color+'" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="none"/>'
+ for(let [x,y] of markers)svg+='<circle cx="'+(400+400*x/7)+'" cy="'+(zero-50*y)+'" r="5" fill="'+color+'"/>'
+ id(name).innerHTML=svg
+}
+function draw(){
+ const {d,peak,cut,values,later}=frame(t)
+ slider.value=Math.round(t*1000)
+ id('tv').textContent=t.toFixed(6)
+ id('rawText').textContent='crest x = '+d.toFixed(4)
+ id('evenText').textContent=peak?'2 peaks · ±'+peak.toFixed(3):Math.abs(cut)<1e-12?'1 flat peak':'1 peak · x = 0'
+ id('oddText').textContent=d===0?'zero everywhere':d>0?'right side higher':'left side higher'
+ panel('raw',values[0],'#8ce6cf',[[d,2]])
+ panel('even',values[1],'#ffc178',(peak?[-peak,peak]:[0]).map(x=>[x,(u(x,d)+u(-x,d))/2]))
+ panel('odd',values[2],'#cfadff',[])
+ id('next').textContent='Center at t + 0.15  ·  current '+later[0].toFixed(5)+'  /  swapped '+later[1].toFixed(5)
+ id('tip').textContent=d===0?'The pulse sits exactly on the mirror. The signed difference vanishes, but the pulse is still moving right.':Math.abs(cut)<1e-12?'The two apparent peaks meet here. The actual pulse is still about 0.65848 units away from the mirror.':peak?'Two peaks appear in the average. There is only one physical pulse in the model. Try Swap sides to keep the middle panel fixed and reverse the signed difference.':'The folded maximum sits at zero even though the true crest is off-center. The signed difference identifies its side.'
+}
+function stop(){playing=false;prior=null;cancelAnimationFrame(ticket);id('play').textContent='Play'}
+function tick(now){
+ if(!playing)return
+ if(prior!==null)t=Math.min(1.25,t+Math.min(80,now-prior)/5000)
+ prior=now;draw()
+ if(t>=1.25)stop();else ticket=requestAnimationFrame(tick)
+}
+function set(value){stop();t=value;draw()}
+id('play').onclick=()=>{if(playing){stop();return}if(t>=1.25)t=-1.25;playing=true;id('play').textContent='Pause';ticket=requestAnimationFrame(tick)}
+id('swap').onclick=()=>set(-t)
+id('merge').onclick=()=>set(-crit/4)
+id('cross').onclick=()=>set(0)
+id('reset').onclick=()=>set(-.75)
+slider.oninput=()=>set(Number(slider.value)/1000)
+draw()
+</script></main></body></html>

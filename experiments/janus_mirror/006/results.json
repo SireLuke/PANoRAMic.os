@@ -1,0 +1,25 @@
+{
+  "witness": {
+    "fold_center": 0.8399486832280522,
+    "later": [
+      2.0,
+      0.14130164970632894
+    ],
+    "threshold": 0.9293491751468356
+  },
+  "symbolic": "PASS",
+  "cases": 4374,
+  "peak_counts": {
+    "one": 702,
+    "two": 3672
+  },
+  "critical_k_abs_d": 0.6584789484624085,
+  "critical_k3_abs_time_from_crossing": 0.16461973711560213,
+  "max_abs_errors": {
+    "k": 7.882583474838611e-15,
+    "signed_d": 1.617905809325748e-11,
+    "gain": 3.190225861260387e-11,
+    "timed_d": 5.143352410641455e-11
+  },
+  "tolerance": 1e-08
+}

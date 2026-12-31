@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 004 · Where to measure</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1b2b;color:#eff7f6;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:980px;margin:auto;padding:30px 24px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header,small{color:#80ddcf;letter-spacing:.1em;text-transform:uppercase;font:bold 12px/1.6 monospace}header{border-bottom:1px solid #385069;padding-bottom:12px}
+h1{font:normal clamp(38px,6vw,60px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:26px 0 12px}p{margin:6px 0 14px;color:#bdd0e0}nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 14px}button{font:inherit;font-size:14px;color:#eef5f6;border:1px solid #516a81;border-radius:24px;background:transparent;padding:8px 13px;cursor:pointer}button:hover{border-color:#84ddcc}button[aria-pressed=true]{color:#0c2031;background:#88e3ce;border-color:#88e3ce}
+section{padding:20px;border-radius:16px;background:#142b41;border:1px solid #304961}#chart{display:block;width:100%;margin:10px auto 0}#chart text{font-family:monospace;fill:#cadaeb}.controls,.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}.cards{grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}.cards>div{border-radius:11px;background:#0c2033;padding:13px}output{font:18px monospace;color:#ffc178}input{width:100%;margin:14px 0;accent-color:#81dcc9}b{display:block;font:normal clamp(19px,3vw,30px) Georgia;color:white;margin:4px 0;font-variant-numeric:tabular-nums}#state{color:#ffc178;font:bold 14px monospace}#tip{padding-left:16px;border-left:3px solid #ffb469;color:#e2eef8;margin:18px 0}.note,details{font-size:14px;color:#bdcfdd}summary{cursor:pointer;color:#8cdece}footer{margin-top:22px;color:#8ea8be;font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:#bfcfdf;font-size:13px}.legend i{color:#8be1ce}.legend em{color:#f8b65d}
+@media(max-width:640px){main{padding:16px 11px}section{padding:12px}.controls{grid-template-columns:1fr;gap:4px}.cards{grid-template-columns:1fr 1fr;gap:6px}.cards>div{padding:9px}.cards>div:last-child{grid-column:1/-1}small{font-size:11px}nav button{padding:7px 10px;font-size:13px}.row label{font-size:14px}}
+</style></head><body><main>
+<header><span>PAN · Janus Mirror 004</span><span>Observer placement</span></header>
+<h1>Where should we measure?</h1>
+<p>One branch average, 125 possible even parts. See which settings keep them apart when the true position is hidden.</p>
+<nav aria-label="Experiments"><button>Exact position</button><button>0.40 ± 0.005</button><button>0.41 ± 0.005</button><button>Near optimum</button><button>Too much drift</button></nav>
+<section>
+<div class="controls">
+<div><div class="row"><label for="center">Nominal position t</label><output id="ct"></output></div><input type="range" id="center" min="0" max="1000000" step="1" value="400000"></div>
+<div><div class="row"><label for="radius">Hidden placement error ±ρ</label><output id="rt"></output></div><input type="range" id="radius" min="0" max="12000" step="1" value="5000"></div>
+</div>
+<div class="row"><small>Smallest gap between means</small><span id="state" aria-live="polite"></span></div>
+<svg id="chart" role="img" aria-label="Smallest even-channel gap against probe position, with an odd-channel reference line"></svg>
+<div class="legend"><span><i>━</i> Even gap</span><span>┄ Odd gap 1/64</span><span><em>●</em> Selected position</span></div>
+<div class="cards"><div><small>Even gap</small><b id="distance"></b></div><div><small>Common error</small><b id="budget"></b></div><div><small>Full margin on 0.01 grid</small><b id="full"></b></div></div>
+<div id="tip"></div><p id="pair" class="note"></p>
+</section>
+<p class="note">The chart samples 1,001 positions. The counters use the selected position and all valid hundredth steps. The proof in the research packet covers the continuum. Values are rounded for display.</p>
+<details><summary>Model and limits</summary><p>The average is E(s) = c + ds + es² with c, d and e each an integer from −2 to 2. A hidden s can lie anywhere from t − ρ to t + ρ. Each triple gives an interval. If two intervals touch, a shared reading is possible even without measurement noise. The reported pair is one witness. Its order is (c, d, e).</p><p>The odd observer from 003 has minimum gap 1/64. A common absolute readout error must be strictly below half the smaller of the two gaps to guarantee recovery of all 12,500 inputs. Zero gap removes the universal guarantee. Individual readings may still be unique. Nominal positions are constrained to keep the entire uncertainty interval inside [0,1].</p></details>
+<footer>Commons · 31 December 2026 · Offline calculation · No external libraries</footer>
+<script>
+const N=1000000, S=N*N, O=S/64
+const get=id=>document.getElementById(id), ct=get('center'), rt=get('radius')
+const grid=[]
+for(let c=-2;c<=2;c++)for(let d=-2;d<=2;d++)for(let e=-2;e<=2;e++)grid.push([c,d,e])
+function solve(t,r){
+ const l=t-r,h=t+r
+ const intervals=grid.map(p=>{
+   const [c,d,e]=p, y=x=>c*S+d*x*N+e*x*x
+   let a=y(l),b=y(h),v=e?-d*N/(2*e):l,z=y(Math.max(l,Math.min(h,v)))
+   return [Math.min(a,b,z),Math.max(a,b,z),p]
+ }).sort((a,b)=>a[0]-b[0])
+ let best=Infinity,pair
+ for(let i=1;i<intervals.length;i++){
+   let d=intervals[i][0]-intervals[i-1][1]
+   if(d<best){best=d;pair=[intervals[i-1],intervals[i]]}
+ }
+ return [Math.max(0,best),pair]
+}
+const examples=[[400000,0],[400000,5000],[410000,5000],[399839,5000],[400000,10000]]
+const buttons=Array.from(document.querySelectorAll('button'))
+let prev=-1,curve='',wide
+function update(){
+ const r=Number(rt.value);ct.min=r;ct.max=N-r
+ const t=Math.min(N-r,Math.max(r,Number(ct.value)));ct.value=t
+ const [g,pair]=solve(t,r)
+ const narrow=window.innerWidth<620, W=narrow?380:840,H=narrow?218:255
+ const X=x=>44+(W-60)*x/N,Y=y=>H-31-(H-50)*y/(S*.04)
+ get('ct').textContent=(t/N).toFixed(6);get('rt').textContent=(r/N).toFixed(6)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(t===examples[i][0]&&r===examples[i][1])))
+ if(prev!==r||wide!==W){
+   wide=W;prev=r;curve=''
+   for(let j=0;j<=4;j++){
+     const y=Y(S*j/100)
+     curve+='<path stroke="#345067" d="M44 '+y+'H'+(W-16)+'"/><text x="2" y="'+(y+4)+'" font-size="12">'+(j/100).toFixed(2)+'</text>'
+   }
+   for(let j=0;j<=5;j++)curve+='<text text-anchor="middle" y="'+(H-9)+'" x="'+X(N*j/5)+'" font-size="12">'+(j/5).toFixed(1)+'</text>'
+   let path='',count=0,n=0
+   for(let x=0;x<=N;x+=1000){
+     if(x<r||x>N-r)continue
+     let gap=solve(x,r)[0]
+     if(x%10000===0){n++;if(gap>=O)count++}
+     path+=(path?'L':'M')+X(x).toFixed(2)+' '+Y(gap).toFixed(2)
+   }
+   curve+='<path d="M44 '+Y(O)+'H'+(W-16)+'" stroke="#e2eaf6" stroke-dasharray="5 4"/><path d="'+path+'" fill="none" stroke="#82dfc8" stroke-width="2"/>'
+   get('full').textContent=count+' of '+n
+ }
+ get('chart').setAttribute('viewBox','0 0 '+W+' '+H)
+ get('chart').innerHTML=curve+'<path d="M'+X(t)+' 14V'+(H-31)+'" stroke="#ffbe68"/><circle cx="'+X(t)+'" cy="'+Y(g)+'" r="5" fill="#ffbe68"/>'
+ get('state').textContent=g===0?'OVERLAP':g>=O?'FULL JOINT MARGIN':'REDUCED MARGIN'
+ const fmt=x=>String(Number((x/S).toFixed(12)))
+ get('distance').textContent=fmt(g)
+ get('budget').textContent=g?' < '+String(Number((Math.min(g,O)/(2*S)).toFixed(13))):'No guarantee'
+ get('tip').textContent=r===5000&&t===410000?'The allowed interval includes √2 − 1. At that position the even polynomial 1 − 2s − s² gives the same mean as zero.':r>=9285?'At this much hidden placement error, every valid center admits a collision.':r===0&&t%200000===0&&t>0&&t<N?'One of four exact optima. Each separates the 125 even triples by at least 1/25.':r===5000&&t===399839?'The exact optimum is about 0.399839037. This setting rounds it to six decimal places.':g===0?'Two even triples can return the same value, even with perfect readout.':g>=O?'The odd readings now limit recovery. Further separation of the means alone cannot raise the common noise limit.':'The branch average is the limiting measurement here. Compare with 0.40 at the same placement error.'
+ get('pair').textContent=(g?'Closest pair':'Overlapping pair')+' · '+pair.map(([a,b,p])=>'('+p.join(', ')+') gives ['+fmt(a)+', '+fmt(b)+']').join(' and ')+'.'
+}
+buttons.forEach((b,i)=>b.onclick=()=>{[ct.value,rt.value]=examples[i];update()})
+ct.oninput=rt.oninput=()=>window.requestAnimationFrame(update)
+window.addEventListener('resize',update)
+buttons[1].onclick()
+</script></main></body></html>

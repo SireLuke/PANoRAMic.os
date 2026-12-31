@@ -1,4 +1,31 @@
-# PAN-JANUS-MIRROR-002 and 003
+# PAN-JANUS-MIRROR · Observer experiments
+
+**Research drafts · PASS WITH SCOPE · 31 December 2026**
+
+| Study | Main question | Offline lab |
+|---|---|---|
+| [004](004/README.md) | Where does an uncertain measurement separate the most inputs? | [Placement](004/Janus-004.html) |
+| [005](005/README.md) | When does a third observer resolve an ambiguity? | [Three witnesses](005/Janus-005.html) |
+| [006](006/README.md) | Which features of a moving pulse survive a fold? | [One soliton](006/Janus-006.html) |
+| [007](007/README.md) | Can a folded history identify an interaction? | [KdV and 2D flow](007/Janus-007.html) |
+
+[Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
+
+### Replay the extensions
+
+Use an isolated Python 3.12 environment with Node 18+ on PATH. From this directory run the following commands. The root replay covers 002 and 003 only. Open each downloaded HTML file locally for the interactive view.
+
+```sh
+python -m pip install -r 007/requirements.txt
+python -B 004/replay.py
+python -B 005/replay.py
+python -B 006/replay.py
+python -B 007/replay.py
+```
+
+The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.
+
+## PAN-JANUS-MIRROR-002 and 003
 
 **Proposed · PASS WITH SCOPE · 30 December 2026**  
 Lucas Thouvenell posed the Two-Face / Fold question. Val prepared the calculations, Cosmo replayed them, and Gobiru's bounded-error work informed the interpretation. Certification remains with Lucas. Related work is in [PR #357](https://github.com/SireLuke/PANoRAMic.os/pull/357).
