@@ -1,0 +1,17 @@
+stationary       q 2.84e-15 p 1.05e-12 E 1.09e-11 identical=False
+slow_amplitude   q 1.29e-14 p 5.33e-13 E 1.26e-11 identical=False
+slow_half        q 6.76e-15 p 6.12e-13 E 1.36e-11 identical=False
+slow_velocity    q 3.08e-14 p 3.80e-13 E 1.49e-11 identical=False
+mixed_coarse     q 1.13e-14 p 8.86e-11 E 1.49e-11 identical=False
+mixed_medium     q 4.12e-14 p 7.79e-10 E 1.09e-11 identical=False
+mixed_tight      q 6.19e-15 p 4.61e-11 E 1.42e-11 identical=False
+mixed_algebraic  q 9.84e-15 p 5.38e-11 E 1.32e-11 identical=False
+verdicts identical: True
+raw stationary 1.00023 OVER 1%
+raw slow_amplitude 0.00539 
+raw slow_half 0.01416 OVER 1%
+raw slow_velocity 0.00216 
+raw mixed_coarse 0.01541 OVER 1%
+raw mixed_medium 0.01437 OVER 1%
+raw mixed_tight 0.0137 OVER 1%
+raw mixed_algebraic 0.01349 OVER 1%

@@ -1,0 +1,24 @@
+broken relative links: 13
+   ../PAN-DS-001/arxiv/main.tex <- FEASIBILITY.md, GOBIRU-PREREGISTRATION.md
+   ../PAN-DS-001/canonical/VolumeBarrier/README.md <- FEASIBILITY.md
+   ../PAN-DS-001/canonical/section5/Additional-modes.md <- FEASIBILITY.md
+   ../PAN-DS-001/canonical/section5/Assumptions.md <- FEASIBILITY.md
+   ../PAN-DS-001/canonical/section5/Offshell.md <- FEASIBILITY.md
+   ../PAN-DS-001/canonical/section5/Sector.md <- FEASIBILITY.md
+   ../PAN-DS-001/receipts/numerical-coverage.json <- FEASIBILITY.md
+   ../PAN-DS-001/receipts/provenance.json <- FEASIBILITY.md
+   ../PAN-DS-001/reconciliation/RECONCILIATION.md <- FEASIBILITY.md
+   ../PAN-DS-001/reconciliation/observer-holdout.json <- FEASIBILITY.md
+   ../PAN-DS-001/replay/results/24-check_spectrum.txt <- VAL-GATES.md
+   ../RECEIPT-SHA256SUMS <- CERTIFICATION.md
+   ../REPORT.md <- CERTIFICATION.md
+slow_amplitude  sample   0 |a_normal|=2.9521e-02 |a_tangent|=1.8256e-03 ratio=16.2
+slow_amplitude  sample 128 |a_normal|=2.5072e-02 |a_tangent|=1.2659e-03 ratio=19.8
+slow_half       sample   0 |a_normal|=1.4761e-02 |a_tangent|=9.1285e-04 ratio=16.2
+slow_half       sample 128 |a_normal|=1.2536e-02 |a_tangent|=6.3299e-04 ratio=19.8
+slow_velocity   sample   0 |a_normal|=1.8698e-12 |a_tangent|=5.7327e-04 ratio=3.26e-09
+slow_velocity   sample 128 |a_normal|=1.4654e-02 |a_tangent|=1.3038e-03 ratio=11.2
+mixed_tight     sample   0 |a_normal|=4.3414e-03 |a_tangent|=3.1900e-01 ratio=0.0136
+mixed_tight     sample 128 |a_normal|=5.7068e-03 |a_tangent|=5.0512e-01 ratio=0.0113
+stationary      sample   0 |a_normal|=1.8698e-12 |a_tangent|=3.0626e-10 ratio=0.00611
+stationary      sample 128 |a_normal|=4.6842e-10 |a_tangent|=2.3541e-06 ratio=0.000199
