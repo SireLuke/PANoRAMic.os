@@ -1,0 +1,13 @@
+Quadrature refinement max delta b, t 3.5527e-15 6.3496e-10
+Winding 1 delay range 17.353433 to 20.918319, b-bc 0.001725 to 0.031223
+Separated from exact critical b with +/-1e-3 reading 72 of 72
+Winding 2 delay range 16.325915 to 16.355092, b-bc 3.2163e-06 to 5.7223e-05
+Separated from exact critical b with +/-1e-3 reading 0 of 72
+Winding 3 delay range 16.324197 to 16.324251, b-bc 6.0063e-09 to 1.0685e-07
+Separated from exact critical b with +/-1e-3 reading 0 of 72
+Circular photon orbit time 16.324194
+M87* illustrative critical diameter 39.491 microarcseconds
+Known geometry, paths 1 rank 1
+Known geometry, paths 2 rank 2
+Known geometry, paths 3 rank 2
+Known geometry, paths 4 rank 2
