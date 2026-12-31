@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janus 016 · The quantum hallway</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 16px 60px;background:#071724;color:#e7f1fa;font:16px/1.5 system-ui;max-width:800px}
+h1,h2{font:normal clamp(32px,6vw,50px)/1.12 Georgia;margin:10px 0}h2{font-size:28px}
+small,output,strong{color:#84e6cb;font-weight:600;font-variant-numeric:tabular-nums}small{letter-spacing:.12em}
+section{background:#102b3e;border:1px solid #224861;margin:20px 0;padding:clamp(14px,4vw,28px);border-radius:18px}
+label{display:block;margin:16px 0 6px}input{width:100%;accent-color:#84e6cb;margin:5px 0;height:25px}button{background:#20475c;color:white;border:1px solid #53718a;font:inherit;border-radius:10px;padding:7px 10px;margin:4px 3px 0 0}
+input,button{cursor:pointer}output{float:right}p{color:#c8d9e4}b{color:#ffca80}.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:14px 0}.strip i{height:31px;border-radius:3px;background:#26485e}.strip .one{background:#ffca80}.strip .two{background:#84e6cb}
+.bar{height:10px;background:#29485b;border-radius:6px;overflow:hidden;margin:7px 0 14px}.bar i{display:block;height:100%;background:#84e6cb}
+#forever{background:#ffca80}p:last-child{margin-bottom:0}.pair{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #355268;padding:7px 0;font-variant-numeric:tabular-nums}
+</style>
+<small>JANUS MIRROR &nbsp;/&nbsp; 016</small>
+<h1>The quantum hallway</h1>
+Three separate experiments about time and information. All outward links are hypothetical.
+<section>
+<small>01 &nbsp; / &nbsp; WAITING</small>
+<h2>Late or gone forever?</h2>
+<p>The sender stops at tick 2. Both models deliver 25% of reports then. One stores the rest until tick 8. The other loses them forever.</p>
+<label>Listen through tick <output id="hv"></output><input type="range" id="h" min="0" max="10" value="7"></label>
+<button id="early">Tick 7</button><button id="late">Tick 8</button>
+<p>Fraction delivered by this deadline</p>
+Storage <output id="av"></output><div class="bar"><i id="storeBar"></i></div>
+Permanent loss <output id="bv"></output><div class="bar"><i id="forever"></i></div>
+Best model guess <output id="guess"></output>
+<p id="verdict"></p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; SCHEDULING</small>
+<h2>One copy or both halves?</h2>
+<p>A gate repeats every 24 slots. Its starting phase is unknown. The two attempts can be a cycle apart at the same phase. Each tile represents one possible starting phase.</p>
+<label>Open slots <output id="wv"></output><input id="w" type="range" min="0" max="24" value="0"></label>
+<label>Phase gap in slots <output id="dv"></output><input id="d" type="range" min="0" max="23" value="0"></label>
+<button id="off">No link</button><button id="sync">Aligned</button><button id="split">Opposite</button>
+<div id="tiles" class="strip" aria-hidden="true"></div>
+Neither &nbsp; · &nbsp; <b>One</b> &nbsp; · &nbsp; <strong>Both</strong>
+<p class="pair">At least one arrives <strong id="any"></strong></p>
+<div class="pair">Both arrive <strong id="both"></strong></div>
+<div class="pair">015 bit accuracy <strong id="bit"></strong></div>
+<p>015 uses fresh masks, 10% mask error and a random guess on silence. If the gate resets independently each time, the chance of any arrival is <strong id="reset"></strong> and of both is <strong id="reset2"></strong>.</p>
+<label>Shared phase noise fraction <output id="cv"></output><input id="c" type="range" min="0" max="100" value="100"></label>
+<div class="pair">Entanglement negativity <strong id="ent"></strong></div>
+<p>The two-qubit code needs both arrivals. Each qubit alone loses phase information. The joint score ranges from 0 to 0.5 and includes flagged losses. It is not a probability.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; CLOCKS</small>
+<h2>Between the samples</h2>
+<p>Two candidate times are 0.302162 and 0.377366. Each field reports time since its last upward zero. Could all four readings fit both times?</p>
+<label>Allowed error per reading <output id="ev"></output><input id="e" type="range" min="0" max="100" value="50"></label>
+<button id="fine">±0.004</button><button id="rough">±0.005</button>
+<p>Seed ω &nbsp; · &nbsp; smallest error for this pair to fit</p>
+<div id="rows"></div><p id="fit"></p>
+<p>Values use rounded simulated crossings in units of 2GM/c³. These are independent field calculations on the same fixed background. No signal was sent.</p>
+</section>
+<script>
+const el=id=>document.getElementById(id), put=(id,s)=>el(id).textContent=s, pct=x=>(100*x).toFixed(2)+'%';
+function update(){
+ const H=+el('h').value,A=H<2?0:H<8?.25:1,B=H<2?0:.25;
+ put('hv',H);put('av',pct(A));put('bv',pct(B));put('guess',pct((1+A-B)/2));
+ el('storeBar').style.width=pct(A);el('forever').style.width=pct(B);
+ put('verdict',H<8?'The two models give identical records. With equal priors, guessing is optimal.':'A late arrival identifies storage. Silence now identifies loss. Early arrivals leave a tie. Equal priors, one trial.');
+ const w=+el('w').value,d=+el('d').value,c=el('c').value/100,p=w/24;
+ put('wv',w);put('dv',d);put('cv',pct(c));
+ const flags=Array.from({length:24},(_,j)=>Number(j<w)+Number((j+d)%24<w));
+ el('tiles').innerHTML=flags.map(n=>'<i class="'+['none','one','two'][n]+'"></i>').join('');
+ const a=flags.filter(n=>n>0).length/24,b=flags.filter(n=>n===2).length/24;
+ put('any',pct(a));put('both',pct(b));put('bit',pct(.5+.4*a));put('reset',pct(2*p-p*p));put('reset2',pct(p*p));put('ent',(c*b/2).toFixed(4));
+ const eps=el('e').value/10000;
+ put('ev','±'+eps.toFixed(4));
+ const gaps=[[.90,.219735,.304324],[.94,.277270,.354941],[.96,.267243,.337476],[.98,.258844,.324664]].map(([o,z1,z2])=>[o,Math.abs(.377366-z2-(.302162-z1))/2]);
+ el('rows').innerHTML=gaps.map(([o,g])=>'<div class="pair">'+o.toFixed(2)+' <span>'+g.toFixed(6)+'</span> '+(g<=eps?'<strong>Fits</strong>':'<b>Excludes</b>')+'</div>').join('');
+ put('fit',gaps.every(r=>r[1]<=eps)?'Ambiguous. A shared reading exists for every clock.':'At least one clock distinguishes this pair.');
+}
+for(const [button,values] of Object.entries({early:{h:7},late:{h:8},off:{w:0},sync:{w:12,d:0},split:{w:12,d:12},fine:{e:40},rough:{e:50}})){
+ el(button).onclick=()=>{for(const [id,v] of Object.entries(values))el(id).value=v;update()};
+}
+document.addEventListener('input',update);update();
+</script></html>
