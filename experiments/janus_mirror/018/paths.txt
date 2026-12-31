@@ -1,0 +1,6 @@
+field schedules distinct 6156 identical 342
+rational stress tests including symmetric pairs 3420
+one interior event x=2/5 y=3/5, possible u a b 1/2 2/5 -2/5
+one interior event x=2/5 y=3/5, possible u a b 3/5 5/6 0
+off-model residuals on 6 reports 0.00000000 0.00000000 0.00000000 0.00290525 0.00431062 0.00000000
+shared nonlinear time warp: all six pair fits agree on the relabeled times

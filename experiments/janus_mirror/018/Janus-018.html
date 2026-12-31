@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 018 · The observer’s anchor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:30px 15px 65px;background:#071622;color:#e2edf7;font:16px/1.5 system-ui}small,b,output{color:#87e9cd}small{letter-spacing:.13em;font-weight:650}h1,h2{font:normal clamp(32px,6vw,48px)/1.12 Georgia;margin:12px 0}h2{font-size:28px}section{margin:20px 0;padding:clamp(14px,4vw,30px);background:#102b3e;border:1px solid #27475a;border-radius:19px}
+p{color:#c6dce8}p:last-child{margin-bottom:0}svg{width:100%;display:block;background:#091e2c;border-radius:12px;margin:12px 0}svg text{font:12px system-ui;fill:#bcd3e5}
+strong{color:#ffc572}label{display:block;margin:12px 0}input{display:block;width:100%;height:25px;accent-color:#87e9cd}button,select{color:white;background:#1c445b;border:1px solid #51778d;border-radius:9px;padding:7px 11px;font:inherit;cursor:pointer;margin:3px}
+output{float:right;font-variant-numeric:tabular-nums}div.stat{border-top:1px solid #345066;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:clamp(13px,3.4vw,16px);font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 0;border-bottom:1px solid #345066}th:first-child,td:first-child{text-align:left}
+</style>
+<small>JANUS MIRROR &nbsp; / &nbsp; 018</small>
+<h1>The observer’s anchor</h1>
+Three oscillating fields supplied six event times. Try to distinguish two paths using only the relationships between their reports.
+<section><small>01 &nbsp; / &nbsp; TIMING</small><h2>How different are the paths?</h2>
+<p>Each receiver sets the first and last arrivals to 0 and 1. The simulation shows the hidden emission fraction along the horizontal axis. The decoder sees only paired readings.</p>
+<svg viewBox="0 0 340 216" role="img" aria-label="Two normalized timing curves with six corresponding events" id="chart"></svg>
+<b>Path A</b> &nbsp; <strong>Path B</strong> &nbsp; · &nbsp; dashed line is constant speed
+<label>Shape A <output id="av"></output><input type="range" min="-90" max="90" value="-30" id="a"></label>
+<label>Shape B <output id="bv"></output><input type="range" min="-90" max="90" value="40" id="b"></label>
+<label>Reading tolerance <output id="ev"></output><input type="range" min="0" max="150" value="5" id="e"></label>
+<button id="same">Identical</button><button id="near">Nearly identical</button><button id="clear">Separated</button>
+<div class="stat">Max. difference <output id="gap"></output></div>
+<div class="stat">Equal paths first fit at <output id="crit"></output></div>
+<p id="verdict" aria-live="polite"></p>
+<p>Each interior reading may vary by the tolerance. The endpoints are fixed. Excluding identical paths does not give unique parameters under noise.</p></section>
+<section><small>02 &nbsp; / &nbsp; PRECISION</small><h2>What do repeated readings buy?</h2>
+<p>A separate Gaussian experiment asks which curve is higher, using the same two path shapes. Independent error has standard deviation 0.01 per reading. The second case adds a differential error shared by all interior comparisons, with standard deviation 0.005.</p>
+<label>Repetitions <output id="nv"></output><input id="n" type="range" min="0" max="8" value="2"></label>
+<div class="stat">Independent <output id="ind"></output></div>
+<div class="stat">Shared error added <output id="shared"></output></div>
+<p id="comment"></p></section>
+<section><small>03 &nbsp; / &nbsp; PREPRINT CHECK</small><h2>The finite-size crossover</h2>
+<p>Separate physics calculation from Salvado-Dias and Roccati, arXiv:2612.47236. Compare entropy above the merger baseline in natural units for a sawtooth chain with the sine-kernel prediction. Each row fixes block length times half-separation.</p>
+<label>Bloch-state overlap <select id="r"><option>0.25</option><option selected>0.50</option><option>0.75</option></select></label>
+<table><thead><tr><th>x</th><th>32 cells</th><th>128 cells</th><th>Limit</th></tr></thead><tbody id="table"></tbody></table>
+<p>The timing and entropy experiments use different equations. Each illustrates how a finite observation can obscure a difference.</p></section>
+<script>
+const data=[[0.25, 0.25, 0.53050834, 0.53050671, 0.53050823, 0.52075529, 0.52564436, 0.52807935], [0.25, 1.0, 1.27524228, 1.27518057, 1.27523842, 1.24773137, 1.26140676, 1.2683041], [0.25, 4.0, 2.24999008, 2.24842859, 2.24989255, 2.13907616, 2.19312939, 2.22118416], [0.25, 8.0, 2.70208102, 2.69552855, 2.70167234, 2.48500688, 2.58845528, 2.64379283], [0.5, 0.25, 0.44629118, 0.44628986, 0.44629109, 0.43713643, 0.44172605, 0.44401152], [0.5, 1.0, 1.08067063, 1.08061947, 1.08066744, 1.05487556, 1.06768869, 1.07415805], [0.5, 4.0, 1.90301366, 1.90169296, 1.90293117, 1.79827622, 1.8494316, 1.87589024], [0.5, 8.0, 2.28449126, 2.2789555, 2.284146, 2.07567862, 2.17663025, 2.22946207], [0.75, 0.25, 0.29193401, 0.29193322, 0.29193396, 0.28371781, 0.28783951, 0.28988992], [0.75, 1.0, 0.7190822, 0.71904986, 0.71908018, 0.69586345, 0.70737392, 0.71320231], [0.75, 4.0, 1.26057582, 1.25970104, 1.26052118, 1.16493533, 1.21190721, 1.23598094], [0.75, 8.0, 1.51200029, 1.50834271, 1.51177216, 1.31148342, 1.41201019, 1.46171553]];
+const u=[0,.1449560755221556,.36072777127391337,.6202414822365538,.7361093451961768,1];
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+const h=t=>t*(1-t),map=(a,t)=>t-a*h(t);
+const xy=(a,t)=>(32+288*t)+','+(184-164*map(a,t));
+function curve(a,color){
+ return '<path fill="none" stroke="'+color+'" stroke-width="2" d="M'+Array.from({length:101},(_,i)=>xy(a,i/100)).join(' L')+'"/>'+u.map(t=>'<circle fill="'+color+'" cx="'+(32+288*t)+'" cy="'+(184-164*map(a,t))+'" r="3.6"/>').join('');
+}
+function cdf(z){
+ const t=1/(1+.2316419*z);
+ return 1-Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+}
+function update(){
+ const a=el('a').value/100,b=el('b').value/100,e=el('e').value/1000,n=2**el('n').value;
+ put('av',a.toFixed(2));put('bv',b.toFixed(2));put('ev','±'+e.toFixed(3));put('nv',n);
+ const delta=Math.abs(a-b),gap=delta*Math.max(...u.map(h));
+ put('gap',gap.toFixed(6));put('crit','±'+(gap/2).toFixed(6));
+ put('verdict',gap<=2*e?'Unresolved. An equal-path explanation fits the readings.':'Distinct. No equal-path explanation fits these readings.');
+ el('chart').innerHTML='<path d="M32 20V184H320" fill="none" stroke="#41677f"/><path d="M32 184L320 20" stroke="#8aa6b7" stroke-dasharray="4 4"/><text x="14" y="24">1</text><text x="14" y="189">0</text><text x="315" y="203">1</text><text x="95" y="203">Emission fraction</text>'+curve(a,'#87e9cd')+curve(b,'#ffc572');
+ const signal=delta*u.map(h).reduce((s,x)=>s+x)/4;
+ for(const [id,tau] of [['ind',0],['shared',.005]]) put(id,delta? (100*cdf(signal/Math.sqrt(.0002/(4*n)+tau*tau))).toFixed(2)+'%':'Tie');
+ put('comment',delta?'Probability of correctly ranking the paths from their mean difference.':'Equal paths have no true ranking.');
+ el('table').innerHTML=data.filter(row=>row[0]===+el('r').value).map(row=>'<tr>'+[1,5,7,2].map(i=>'<td>'+row[i].toFixed(i===1?2:5)+'</td>').join('')+'</tr>').join('');
+}
+for(const [id,v,w] of [['same',20,20],['near',20,21],['clear',-30,40]])el(id).onclick=()=>{el('a').value=v;el('b').value=w;el('e').value=5;update()};
+document.addEventListener('input',update);update();
+</script></html>

@@ -18,8 +18,11 @@
 | [015](015/README.md) | When would a second receiver help? | [Two ticks](015/Janus-015.html) |
 | [016](016/README.md) | Can silence distinguish delay from loss? | [The quantum hallway](016/Janus-016.html) |
 | [017](017/README.md) | Can we recover order when clocks miss a tick? | [The missing tick](017/Janus-017.html) |
+| [018](018/README.md) | Which timing relationships survive without a trusted clock? | [The observer’s anchor](018/Janus-018.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
+
+[The Yearning Mirror](018/YEARNING-MIRROR.md) and its [Vera foundations companion](018/VERA-FOUNDATIONS.md) are filed as proposals. See the [crossover study](018/CROSSOVER.md) and [response to the 017 review](018/AUDIT-017.md).
 
 ### Replay the extensions
 
@@ -36,6 +39,7 @@ OPENBLAS_NUM_THREADS=1 python -B 009/replay.py | diff - 009/receipt.txt
 node 009/test-demo.cjs
 python -B 010/replay.py | diff - 010/receipt.txt
 node 010/test-demo.cjs
+python -B 018/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.
