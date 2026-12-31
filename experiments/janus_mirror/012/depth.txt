@@ -1,0 +1,13 @@
+24 roots, one possible fault => A
+two roots, one possible fault => AB
+two roots, no faults => INCONSISTENT
+two roots, two possible faults => ABC
+one extra A => A
+one extra B => B
+three extra C => C
+Exhaustive labeled-report/budget checks 7107 [(0, 2724), (1, 1389), (2, 1080), (3, 1914)]
+Gain 1/2 first unresolved none through 80
+Gain 1 first unresolved 60
+Gain 2 first unresolved 4
+Depth four endpoints -15/64 143/64 fresh interval can restore, reject, or contradict
+Alternating gain, depth two: shared radius 0, fresh radius 3/2

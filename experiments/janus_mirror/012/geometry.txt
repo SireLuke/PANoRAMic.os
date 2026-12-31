@@ -1,0 +1,6 @@
+Signed permutations 4 orbits 14 size histogram [(2, 2), (4, 12)]
+Signed permutations 16 orbits 9 size histogram [(4, 5), (8, 4)]
+L 3 paired sets 134 rank 14
+L 4 paired sets 52 rank 22
+Degree 3, 8 sites [(14, 140), (15, 735331)] predicted 134 other misses 6 smallest passing sigma 8.441866e-05
+Other misses [(0, 2, 3, 5, 12, 14, 15, 17), (0, 3, 7, 10, 13, 16, 18, 21), (1, 2, 4, 5, 7, 8, 10, 11), (1, 4, 6, 9, 12, 15, 19, 22), (6, 8, 9, 11, 18, 20, 21, 23), (13, 14, 16, 17, 19, 20, 22, 23)]
