@@ -1,0 +1,57 @@
+{
+  "upstream_pin": "17e778f1a80e3e3f0ec495c77283360f00e2feb4",
+  "preregistration_manifest_sha256": "4d6e92d2cb930aa79c9ad27dd871fdea619aa42a6243f12ad7c2a6e32296f743",
+  "code_revision_sha256": {
+    "PAN-DS-REF-IVP-001/reference.py": "c137b1d6b9b0c9b1723d0e44e0f0d8f20bbdf2aca4937a04ed4ec2ca022f683f",
+    "PAN-DS-REF-IVP-001/benchmark.py": "2103cc5c17f2a427cf854d0dc6025330f1fa46e53a242fcb7bbdc13e686dd064",
+    "PAN-DS-REF-IVP-001/INPUTS.json": "e21f2dd3ddf5413d59db216f4dfd3e6318b91e1d53b5cac8c0f994001f0b81eb",
+    "PAN-DS-001/canonical/section5/check_spectrum.py": "a6226a29f10542537c098787ab17a04649782b1c718dc13673037a33e0e51f6d",
+    "PAN-DS-001/canonical/section5/check_minimum.py": "e657ef51e39ae36942299e9fce90e91b62e29ac165a0f31b9449b93f482ff9b0",
+    "PAN-DS-001/tail-replay/results/24-check_spectrum.txt": "4174179e383de086c7d90540de495972fb3b765b943c532c5a75cae3df340bb8"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "winding_split": 1.7,
+  "winding_exponent_cut": 65.0,
+  "hessian_stencil": 2e-05,
+  "inputs": {
+    "upstream_pin": "17e778f1a80e3e3f0ec495c77283360f00e2feb4",
+    "seed": 12262026,
+    "amplitude": 2e-05,
+    "mixed_tau": 0.012,
+    "slow_tau": 0.12,
+    "samples": 257,
+    "settings": {
+      "coarse": {
+        "method": "DOP853",
+        "rtol": 2e-05,
+        "atol": 2e-10,
+        "max_step": 0.0012,
+        "max_displacement": 0.001
+      },
+      "medium": {
+        "method": "DOP853",
+        "rtol": 2e-07,
+        "atol": 2e-12,
+        "max_step": 0.0006,
+        "max_displacement": 0.001
+      },
+      "tight": {
+        "method": "DOP853",
+        "rtol": 2e-09,
+        "atol": 2e-13,
+        "max_step": 0.0003,
+        "max_displacement": 0.001
+      },
+      "independent": {
+        "method": "RK45",
+        "rtol": 2e-09,
+        "atol": 2e-13,
+        "max_step": 0.0003,
+        "max_displacement": 0.001
+      }
+    }
+  }
+}

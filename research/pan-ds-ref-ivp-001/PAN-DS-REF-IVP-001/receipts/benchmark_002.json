@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-001\\.venv\\Scripts\\python.exe",
+    "-B",
+    "benchmark.py",
+    "runs/002",
+    "INPUTS-RETRY.json"
+  ],
+  "cwd": "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-REF-IVP-001",
+  "exit": 91,
+  "stop": "wall-time limit",
+  "elapsed_seconds": 300.361,
+  "time_limit_seconds": 300,
+  "memory_limit_bytes": 2147483648,
+  "free_disk_drop_limit_bytes": 536870912,
+  "peak_job_commit_bytes": 829399040,
+  "free_disk_before": 106466557952,
+  "free_disk_after": 106461376512
+}

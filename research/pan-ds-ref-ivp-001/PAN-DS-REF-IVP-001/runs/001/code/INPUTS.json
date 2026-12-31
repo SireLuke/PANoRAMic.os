@@ -1,0 +1,14 @@
+{
+  "upstream_pin": "17e778f1a80e3e3f0ec495c77283360f00e2feb4",
+  "seed": 12262026,
+  "amplitude": 0.00002,
+  "mixed_tau": 0.012,
+  "slow_tau": 0.12,
+  "samples": 257,
+  "settings": {
+    "coarse": {"method": "DOP853", "rtol": 0.00002, "atol": 2e-10, "max_step": 0.0012, "max_displacement": 0.001},
+    "medium": {"method": "DOP853", "rtol": 2e-7, "atol": 2e-12, "max_step": 0.0006, "max_displacement": 0.001},
+    "tight": {"method": "DOP853", "rtol": 2e-9, "atol": 2e-13, "max_step": 0.0003, "max_displacement": 0.001},
+    "independent": {"method": "RK45", "rtol": 2e-9, "atol": 2e-13, "max_step": 0.0003, "max_displacement": 0.001}
+  }
+}

@@ -1,0 +1,11 @@
+split, exponent cutoff, direct and dual counts 1.7 65.0 29424 3467
+stationary and gradient receipts complete; m/H* = [   9.55452332   48.93711903   78.48046665   88.58900668  132.75792849
+  149.30848312 7669.31871775]
+stationary completed; 406 RHS calls
+slow_amplitude completed; 219 RHS calls
+slow_half completed; 250 RHS calls
+slow_velocity completed; 256 RHS calls
+mixed_coarse completed; 1235 RHS calls
+mixed_medium completed; 1631 RHS calls
+mixed_tight completed; 1820 RHS calls
+mixed_algebraic completed; 2012 RHS calls

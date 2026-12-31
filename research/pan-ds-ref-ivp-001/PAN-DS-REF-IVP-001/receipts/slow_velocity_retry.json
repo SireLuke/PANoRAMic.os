@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-001\\.venv\\Scripts\\python.exe",
+    "-B",
+    "slow_refinement.py",
+    "runs/003",
+    "velocity-only"
+  ],
+  "cwd": "C:\\Users\\thouv\\pan stack\\pan.os\\PAN-DS-REF-IVP-001",
+  "exit": 0,
+  "stop": null,
+  "elapsed_seconds": 39.053,
+  "time_limit_seconds": 90,
+  "memory_limit_bytes": 2147483648,
+  "free_disk_drop_limit_bytes": 536870912,
+  "peak_job_commit_bytes": 828948480,
+  "free_disk_before": 106458755072,
+  "free_disk_after": 106458042368
+}

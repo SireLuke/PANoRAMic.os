@@ -1,0 +1,444 @@
+{
+  "schema": "pan.ds.dynamics.feasibility/v1",
+  "record": "PAN-DS-DYNAMICS-001",
+  "status": "PROPOSED",
+  "authority": "Lucas / Janitor",
+  "research_reconciliation": "Val",
+  "permissions": {
+    "merge_authorized": false,
+    "publication_authorized": false,
+    "certification_upgrade_authorized": false
+  },
+  "provenance": {
+    "upstream": "https://github.com/gbdl/ds-frontier",
+    "commit": "17e778f1a80e3e3f0ec495c77283360f00e2feb4",
+    "tree": "e94f7bb021e620842cec51c6432338343f5dde25",
+    "license": "MIT",
+    "arxiv": "2612.30255v1",
+    "manuscript_sha256": "347991647ddc4ccf251e0eb69482d4381e1f4e0aeb31f3e66caeb7f71ce245ef",
+    "certified_record": "PAN-DS-001",
+    "certified_disposition": "PARTIAL",
+    "certified_evidence": "accepted with qualifications",
+    "original_receipt_manifest": "../PAN-DS-001/RECEIPT-SHA256SUMS",
+    "reconciliation_manifest": "../PAN-DS-001/reconciliation/SHA256SUMS",
+    "audit_method": "Inspect pinned source, original certified/reconciliation receipts, and external references for general equations. Verify both upstream evidence manifests and the manuscript digest. Check the leading block analytically. No new trajectory integration."
+  },
+  "sources": {
+    "paper": {
+      "path": "../PAN-DS-001/arxiv/main.tex",
+      "url": "https://arxiv.org/abs/2612.30255v1"
+    },
+    "evaluator": {
+      "path": "../PAN-DS-001/canonical/section5/check_spectrum.py"
+    },
+    "offshell": {
+      "path": "../PAN-DS-001/canonical/section5/Offshell.md"
+    },
+    "modes": {
+      "path": "../PAN-DS-001/canonical/section5/Additional-modes.md"
+    },
+    "assumptions": {
+      "path": "../PAN-DS-001/canonical/section5/Assumptions.md"
+    },
+    "sector": {
+      "path": "../PAN-DS-001/canonical/section5/Sector.md"
+    },
+    "barrier": {
+      "path": "../PAN-DS-001/canonical/VolumeBarrier/README.md"
+    },
+    "certificate": {
+      "path": "../PAN-DS-001/reconciliation/CERTIFICATION.md"
+    },
+    "scales": {
+      "path": "../PAN-DS-001/replay/results/02-physical_scales.txt"
+    },
+    "reconciliation": {
+      "path": "../PAN-DS-001/reconciliation/RECONCILIATION.md"
+    },
+    "observer": {
+      "path": "../PAN-DS-001/reconciliation/observer-holdout.json"
+    },
+    "merger_conditioning": {
+      "path": "../PAN-DS-001/reconciliation/hessian-conditioning.json"
+    },
+    "coverage": {
+      "path": "../PAN-DS-001/receipts/numerical-coverage.json"
+    },
+    "homogeneous_gr": {
+      "url": "https://arxiv.org/abs/0801.1085v2"
+    },
+    "cauchy_gr": {
+      "url": "https://arxiv.org/abs/gr-qc/0703035"
+    },
+    "relativistic_optics": {
+      "url": "https://arxiv.org/abs/1811.10284"
+    },
+    "reciprocity": {
+      "url": "https://arxiv.org/abs/1202.1247v3"
+    }
+  },
+  "fields": {
+    "gravitational": "External Einstein metric with reduced Planck mass M4",
+    "stabilized_reference_coordinates": [
+      "b_X",
+      "b_Y",
+      "b_U",
+      "b_V",
+      "b_F",
+      "b_W",
+      "b_Z",
+      "d_x",
+      "d_y",
+      "d_w",
+      "b_wall_twisted_circle"
+    ],
+    "leading_flat_angles": [
+      "C_yvz zero mode",
+      "4D scalar dual to C_{mu nu z} zero mode",
+      "wall Wilson angle theta_s"
+    ],
+    "separate_gauged_mode": "C_xuz zero mode is eaten by wall U(1); do not add it as an independent scalar",
+    "other_fields": "Internal metric, bulk form and wall gauge profiles and auxiliary warp; possible retained light modes require a separate complete reduced inventory",
+    "flux_labels": [
+      "p1",
+      "p2",
+      "p1_prime",
+      "p2_prime",
+      "p3_prime",
+      "g"
+    ],
+    "flux_tuple": [
+      4,
+      4,
+      -4,
+      -4,
+      "20/3",
+      79968
+    ],
+    "g_effective": 79966
+  },
+  "outcomes": {
+    "fixed_vacuum": {
+      "status": "CONDITIONAL_SOLUTION",
+      "scope": "Positive stationary point, fixed fields, Einstein branch, no rolling history.",
+      "reference_V_over_M4_fourth": 7.018805036712778e-35,
+      "reference_H_over_M4": 4.8369429176952866e-18
+    },
+    "seven_length_ivp": {
+      "status": "LOCALLY_WELL_POSED_REFERENCE_BENCHMARK",
+      "scope": "Scalar-only flat FLRW, K and V smooth near the start, positive energy branch; fixed original alpha,beta,gamma and wall b; leading-flat angles held fixed.",
+      "leading_K_over_M4_squared": "I_7 + ones(7,7)/2",
+      "leading_K_spectrum_over_M4_squared": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4.5
+      ],
+      "consistent_truncation_established": false,
+      "dependencies": [
+        "D01",
+        "D03",
+        "D05",
+        "D09"
+      ]
+    },
+    "full_homogeneous": {
+      "status": "BLOCKED",
+      "dependencies": [
+        "D02",
+        "D04",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ]
+    },
+    "relativistic_observer": {
+      "status": "BLOCKED",
+      "dependencies": [
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ]
+    }
+  },
+  "dependencies": [
+    {
+      "id": "D01",
+      "dependency": "Einstein-frame gravity and Planck normalization",
+      "evidence_status": "DERIVED_STATIC",
+      "available": "Warped metric and I=1",
+      "required": "Time-dependent constraint and compensators",
+      "sources": [
+        "paper:eq:strategy-metric",
+        "paper:eq:strategy-Newton"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "D02",
+      "dependency": "Mean fields and gauge quotient",
+      "evidence_status": "REFERENCE_INVENTORY",
+      "available": "Eleven stabilized coordinates, three leading-flat angles, one separately eaten axion",
+      "required": "Complete dynamic field inventory, gauge and dualization data",
+      "sources": [
+        "paper:eq:minimum-Hessianconvention",
+        "paper:L2052-L2060",
+        "modes:Kinetic energy"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "D03",
+      "dependency": "Seven-length kinetic metric",
+      "evidence_status": "DERIVED_LEADING_SUBBLOCK",
+      "available": "Fixed original shears and wall amplitude. Constant positive restricted metric",
+      "required": "Check consistent restriction and transform gradients along the fixed-original-shear slice",
+      "sources": [
+        "paper:L2313-L2318",
+        "paper:eq:assembledangles"
+      ],
+      "depends_on": [
+        "D01",
+        "D02"
+      ]
+    },
+    {
+      "id": "D04",
+      "dependency": "Full constrained kinetic action",
+      "evidence_status": "CONDITIONAL_BOUND_ONLY",
+      "available": "At-vacuum low-frequency positivity under trace, mixing and interaction assumptions",
+      "required": "Evaluate field-dependent K including shears, wall amplitude, axions, compensators and induced-profile velocities; solve the lapse, shift, form and gauge constraints",
+      "sources": [
+        "paper:L6903-L6919",
+        "modes:Kinetic energy",
+        "assumptions:sections 1–2"
+      ],
+      "depends_on": [
+        "D01",
+        "D02",
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "id": "D05",
+      "dependency": "Reference potential and spectrum",
+      "evidence_status": "EXPLICIT_REFERENCE_APPROXIMATION",
+      "available": "Tree and winding terms, numerical gradient and static coordinate Hessian; reference fit replayed",
+      "required": "Use the potential in consistent energy units and distinguish coordinate eigenvalues from generalized masses",
+      "sources": [
+        "paper:eq:reference-Einstein",
+        "paper:eq:minimum-Hessianconvention",
+        "paper:L2231-L2238",
+        "evaluator:energy and hessian",
+        "scales:line 1"
+      ],
+      "depends_on": [
+        "D01",
+        "D02",
+        "D07"
+      ]
+    },
+    {
+      "id": "D06",
+      "dependency": "Matched relaxed potential and forces",
+      "evidence_status": "DERIVED_STATIC_REDUCTION_AND_CONDITIONAL_ESTIMATES",
+      "available": "Static profile/warp equations and Schur complement; 279 ppm against 405 ppm of local leading Casimir magnitude",
+      "required": "Matched force map or approximation with derivative bounds on a chosen trajectory domain; define angular lifting where relevant",
+      "sources": [
+        "paper:eq:eftwarp",
+        "paper:eq:eftrelaxed",
+        "paper:eq-satisfies-bound",
+        "offshell:section 1"
+      ],
+      "depends_on": [
+        "D05",
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "id": "D07",
+      "dependency": "Flux, Bianchi, gauge and boundary conditions",
+      "evidence_status": "CONSTRUCTED_UNDER_LOCAL_INPUTS",
+      "available": "Fixed quantized sector and specified Hořava–Witten and OM5 link conditions",
+      "required": "Supply moving electric and velocity constraints, wall/source matching and any retained profile evolution",
+      "sources": [
+        "paper:eq:all-six-fluxes",
+        "sector:sections 1–2",
+        "assumptions:section 1"
+      ],
+      "depends_on": [
+        "D01",
+        "D02"
+      ]
+    },
+    {
+      "id": "D08",
+      "dependency": "Effective theory validity and discarded modes",
+      "evidence_status": "ASSUMPTIONS_AND_LOCAL_ESTIMATES",
+      "available": "Vacuum low-frequency and finite-well estimates; mean spin-two scale 4*pi/X with conditional relaxed gap",
+      "required": "Bound actual omitted gaps and couplings, external frequency/gradients, order-reduced remainder, source response and field excursion",
+      "sources": [
+        "paper:L3988-L4016",
+        "paper:L6903-L6919",
+        "assumptions:section 1"
+      ],
+      "depends_on": [
+        "D02",
+        "D03",
+        "D07"
+      ]
+    },
+    {
+      "id": "D09",
+      "dependency": "Homogeneous Cauchy closure",
+      "evidence_status": "TEMPLATE_ONLY_FOR_MATCHED_MODEL",
+      "available": "Constrained scalar FLRW equations and positive leading benchmark; local ODE existence under smoothness",
+      "required": "Demonstrate no sourced omitted equations or derive controlled elimination; give initial data satisfying Friedmann and residual gauge constraints",
+      "sources": [
+        "paper:L2313-L2318",
+        "homogeneous_gr:background equations"
+      ],
+      "depends_on": [
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "id": "D10",
+      "dependency": "External inhomogeneous spacetime and stress energy",
+      "evidence_status": "UNAVAILABLE_FOR_REQUESTED_MODEL",
+      "available": "Internal profile and mode analysis; independent external toy receipt",
+      "required": "Specify retained spatial fields, matter stress and velocity laws, constrained 3+1 initial data, gauge-fixed evolution and exterior/boundary conditions",
+      "sources": [
+        "paper:sec:inhomogeneous",
+        "cauchy_gr:3+1 constraint equations",
+        "reconciliation:Fixed-catalog observer controls"
+      ],
+      "depends_on": [
+        "D09"
+      ]
+    },
+    {
+      "id": "D11",
+      "dependency": "Radiative mode, optical metric, emitters and clocks",
+      "evidence_status": "UNAVAILABLE_FOR_REQUESTED_MODEL",
+      "available": "Wall gauge structure and separate future phenomenology examples",
+      "required": "Match a propagating mode and its dispersion/optical metric, emitter and detector couplings, clock definition, calibration, worldlines and tetrads",
+      "sources": [
+        "paper:sec:future-directions",
+        "relativistic_optics:geometric optics observables"
+      ],
+      "depends_on": [
+        "D02",
+        "D07",
+        "D10"
+      ]
+    },
+    {
+      "id": "D12",
+      "dependency": "Controlled relativistic observables and inference",
+      "evidence_status": "CLASSICAL_TOY_ONLY",
+      "available": "Fixed catalog, held-out comparisons, homogeneous null, paired positions and orientation masks",
+      "required": "Integrate null optics after D10 and D11; validate redshift, Jacobi distances, reciprocity where applicable, estimator and reconstruction against independent truth",
+      "sources": [
+        "observer:catalog and models",
+        "relativistic_optics:distances and redshift",
+        "reciprocity:distance duality"
+      ],
+      "depends_on": [
+        "D10",
+        "D11"
+      ]
+    }
+  ],
+  "minimal_equations": {
+    "scope": "Templates only. Spatially flat scalar-only FLRW in 4D Einstein proper time; optical equations require matched metric geometric optics.",
+    "homogeneous": [
+      "adot = H a",
+      "phidot^A = v^A",
+      "D_t v^A = -3 H v^A - K^{AB} partial_B V",
+      "3 M4^2 H^2 = 0.5 K_AB v^A v^B + V",
+      "Hdot = -K_AB v^A v^B / (2 M4^2)"
+    ],
+    "initial_data": [
+      "a0 > 0",
+      "phi0 and v0 in a smooth reduced field domain",
+      "H0 solves Friedmann on the chosen branch",
+      "satisfy residual gauge/flux constraints for retained fields"
+    ],
+    "discarded_scalar_condition_at_fixed_chi": "Gamma^a_ij qdot^i qdot^j + K^{aB} partial_B V = 0",
+    "static_warp_reduction": "F^red_ab = F_ab - F_ap (F_pp)^(-1) F_pb with F=N/I^2 and F_p=0",
+    "external_constraints": [
+      "R3 + tr(Kext)^2 - Kext_ij Kext^ij = 2 E/M4^2",
+      "D_j(Kext^j_i - delta^j_i tr(Kext)) = J_i/M4^2"
+    ],
+    "optics": [
+      "k.nabla k = 0; k.k = 0",
+      "1+z = (-u_e.k_e)/(-u_o.k_o)",
+      "D_A from the optical Jacobi map",
+      "D_L = (1+z)^2 D_A given photon number conservation and metric null propagation"
+    ]
+  },
+  "negative_results": [
+    {
+      "id": "N01",
+      "result": "No complete matched field-dependent kinetic and velocity reduction located in inspected sources",
+      "blocks": [
+        "D04",
+        "D09"
+      ]
+    },
+    {
+      "id": "N02",
+      "result": "Finite-well value enclosure does not determine the full corrected force law; tested local bounds retain conditional scope",
+      "blocks": [
+        "D06",
+        "D09"
+      ]
+    },
+    {
+      "id": "N03",
+      "result": "No consistent seven-length embedding or uniform elimination-error bound established",
+      "blocks": [
+        "D08",
+        "D09"
+      ]
+    },
+    {
+      "id": "N04",
+      "result": "Internal spatial stability and fixed-flux barrier do not supply external inhomogeneous evolution or a decay time. Merger near-null signs are stencil-sensitive.",
+      "blocks": [
+        "D10"
+      ]
+    },
+    {
+      "id": "N05",
+      "result": "No matched photon/clock/observable matter model for this compactification located; existing observer result is a synthetic frozen Doppler control",
+      "blocks": [
+        "D10",
+        "D11",
+        "D12"
+      ]
+    },
+    {
+      "id": "N06",
+      "result": "Original evidence qualifications retained",
+      "numerical_commands": 30,
+      "nonidentical_transcripts": 12,
+      "canonical_root_manifest": "439/440; .gitignore absent",
+      "formal_suite": "incomplete; five scoped Lean probes",
+      "blocks": []
+    }
+  ]
+}
