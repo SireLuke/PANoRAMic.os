@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 009 · The temporal witness</title>
+<style>
+body{margin:6vw auto;padding:0 5%;max-width:760px;background:#071827;color:#edf6ff;font:17px/1.5 system-ui}
+h1,h2{font-family:Georgia;font-weight:400;line-height:1.1}h1{font-size:clamp(32px,6vw,58px)}
+section{padding:5%;background:#102c40;border-radius:18px;margin:18px 0}small,output{color:#87ead7}b{color:#ffc779}input{width:100%;accent-color:#85e9dc}svg{width:100%;background:#091e30}select{font:inherit;padding:5px;max-width:100%}output{display:block;margin:14px 0}
+</style>
+<small>PAN / JANUS MIRROR &nbsp; 009</small><h1>The temporal witness</h1>
+<section><h2>When do two histories part?</h2>
+<p>Visible energy in 008, from time 0 to 0.8. <b>Amber</b> marks the outward start. Mint marks the inward start. Bands show allowed error.</p>
+<svg viewBox="0 0 600 260" role="img" aria-label="Visible energy samples with error bands and first separating sample"></svg>
+<label>Absolute error per reading <input id="err" type="range" min="0" max="200" value="10"></label><output id="answer"></output>
+Only these two simulated candidates are compared. Lines join samples for display.</section>
+<section><h2>Can three mirrors see every mode?</h2>
+<p>Keep y = 0 and y = x fixed. Slide the second horizontal mirror to y = π/q. The cutoff N limits both frequency indices.</p>
+<label>Cutoff N <input id="cut" type="range" min="1" max="64" value="8"></label>
+<label>Spacing <select id="spacing"><option>q = N + 1 · optimal</option><option>q = N · blind</option><option>q = 9 · fixed</option></select></label>
+<output id="gain"></output>Recovery uses all three folded velocity fields at once. Gain measures worst-case amplification of combined measurement noise.</section>
+<script>
+const [A,B]=[[0.09999999999999999, 0.11120486433725915, 0.12279504158685238, 0.13473311735606194, 0.14698059402524138, 0.15949785865059754, 0.17224415688885705, 0.18517757445570548, 0.19825502774404735, 0.21143226531998616, 0.22466388208237512, 0.23790334791437892, 0.25110305267085525, 0.2642143693308678, 0.2771877370964883, 0.2899727661321838, 0.3025183655072623, 0.31477289571994965, 0.3266843469382384, 0.33820054378274517, 0.34926937709494976, 0.3598390626774728, 0.3698584264622892, 0.3792772149634805, 0.3880464292143184, 0.3961186796909654, 0.4034485590093961, 0.4099930284756578, 0.41571181390303513, 0.42056780551507067, 0.4245274562613314, 0.4275611725096571, 0.4296436908636556, 0.4307544347973306, 0.4308778448989927, 0.4300036767621074, 0.4281272609297842, 0.4252497197635163, 0.4213781366337637, 0.41652567338983365, 0.41071163263537624], [0.09999999999999999, 0.08745021968434553, 0.0757974203995035, 0.06503471045254579, 0.05515311736592325, 0.046141812837772286, 0.0379883211034345, 0.030678711394234427, 0.02419777511601172, 0.018529188299741116, 0.013655659816803422, 0.00955906580650214, 0.006220570735318525, 0.003620735496258155, 0.0017396129610569623, 0.0005568314155465091, 5.1666336104586785e-05, 0.0002031009996126327, 0.0009898764575800164, 0.002390531444269947, 0.004383432826423969, 0.006946797236712716, 0.010058704563065604, 0.013697103990795266, 0.01783981331364054, 0.02246451224360174, 0.027548730458139763, 0.03306983112759093, 0.039004990666294974, 0.04533117544880711, 0.05202511622854386, 0.059063280991135676, 0.06642184696938616, 0.07407667254170279, 0.08200326973165688, 0.09017677802326148, 0.09857194020474283, 0.10716308095292608, 0.11592408887053665, 0.12482840268916927, 0.13384900235059133]];
+const get=id=>document.getElementById(id);
+function draw(){
+ const e=get('err').value/1000,i=A.findIndex((v,j)=>Math.abs(v-B[j])>2*e);
+ const points=(a,d)=>a.map((v,j)=>[10+j*14.5,190-265*(v+d)]);
+ document.querySelector('svg').innerHTML=[A,B].map((a,j)=>{
+ const c=j?'#87ead7':'#ffc779';
+ return '<polygon fill="'+c+'" opacity=".18" points="'+points(a,e).concat(points(a,-e).reverse()).join(' ')+'"/><polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+points(a,0).join(' ')+'"/>'}).join('')+(i<0?'':'<path stroke="white" stroke-dasharray="4 5" d="M'+(10+i*14.5)+' 0v260"/>');
+ get('answer').textContent='±'+e.toFixed(3)+' · '+(i<0?'No guaranteed separation on this grid':'First disjoint readings at t = '+(i/50).toFixed(2));
+ const n=+get('cut').value,q=[n+1,n,9][get('spacing').selectedIndex],l=1-Math.cos(Math.PI/q);
+ get('gain').textContent='N = '+n+' · q = '+q+' · '+(n>=q?'Blind to cos('+q+'x) + cos('+q+'y)': 'Unique · maximum gain '+Math.sqrt((1+l+Math.hypot(1,l))/l).toFixed(2)+'×');
+}
+document.addEventListener('input',draw);draw();
+</script></html>

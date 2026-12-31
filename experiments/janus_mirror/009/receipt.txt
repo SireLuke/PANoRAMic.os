@@ -1,0 +1,17 @@
+Peak half gap 0.54 0.18846159867403345
+Error 0.001 first grid separation 0.02
+Error 0.01 first grid separation 0.02
+Error 0.02 first grid separation 0.04
+Error 0.05 first grid separation 0.1
+Error 0.1 first grid separation 0.2
+Error 0.2 first grid separation None
+Conditional interval 0.4102432168629575 0.8102432168629575
+Conditional interval -0.7774890157827234 -0.3774890157827235
+N 1 pair nullities [2, 2, 2] triple 0 sigma_min 0.5411961 resonant nullity 2
+N 2 pair nullities [4, 5, 5] triple 0 sigma_min 0.43701602 resonant nullity 2
+N 3 pair nullities [6, 9, 9] triple 0 sigma_min 0.35417683 resonant nullity 2
+N 4 pair nullities [8, 14, 14] triple 0 sigma_min 0.29403153 resonant nullity 2
+N 5 pair nullities [10, 20, 20] triple 0 sigma_min 0.25003991 resonant nullity 2
+N 6 pair nullities [12, 27, 27] triple 0 sigma_min 0.21695566 resonant nullity 2
+N 7 pair nullities [14, 35, 35] triple 0 sigma_min 0.19134718 resonant nullity 2
+N 8 pair nullities [16, 44, 44] triple 0 sigma_min 0.17101248 resonant nullity 2
