@@ -12,6 +12,7 @@
 | [009](009/README.md) | When do time or three mirrors resolve a hidden flow? | [Temporal witness](009/Janus-009.html) |
 | [010](010/README.md) | Which view should the observer take next? | [Three mirrors](010/Janus-010.html) |
 | [011](011/README.md) | Can triplets recover a directional signal? | [The second look](011/Janus-011.html) |
+| [012](012/README.md) | How far does a conclusion survive recursion? | [Depth and dissent](012/Janus-012.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 

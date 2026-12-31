@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 012 · How far does certainty travel?</title>
+<style>
+*{box-sizing:border-box}body{background:#071925;color:#edf5fb;font:17px/1.5 system-ui;margin:4vh auto;padding:0 4%;max-width:840px}
+h1,h2{font:normal clamp(28px,5vw,46px) Georgia;margin:10px 0}h2{font-size:28px}
+section{background:#102c40;border-radius:18px;padding:clamp(14px,4vw,30px);margin:18px 0}
+small,output,strong{color:#80ead1}b{color:#ffd18d}label{display:block;margin:12px 0}select,button{color:#f7fbff;background:#16405b;border:1px solid #45728d;border-radius:8px;padding:7px;font:inherit;max-width:100%}
+input[type=range],svg{width:100%}input{accent-color:#80ead1}svg{background:#091f30;border-radius:10px}
+output{display:block;font-size:1.1em;margin:10px 0}p{margin:9px 0}#dots{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+#dots span{text-align:center;font-weight:bold;background:#254b5e;color:#80ead1;border-radius:7px}#dots span:last-child{color:#ffd18d}
+</style>
+<small>PAN / JANUS MIRROR &nbsp; 012</small>
+<h1>How far does certainty travel?</h1>
+<section><h2>01 &nbsp; The sign at depth d</h2>
+<p>Start at 1 ± 1/16. Each step multiplies the deviation from 1 by the selected gain, then adds an unknown error within ±1/64. Is the result strictly positive?</p>
+<label>Gain <select id="g"><option value=".5">½ · contract</option><option value="1">1 · accumulate</option><option selected value="2">2 · amplify</option></select></label>
+<label>Depth <strong id="dlabel"></strong><input id="d" type="range" min="0" max="70" value="4"></label>
+<svg id="plot" viewBox="0 0 600 205" role="img" aria-label="Error radius through step 70, with a horizontal decision threshold and a vertical selected step"></svg>
+<small>Radius on a log scale from step 0 to 70. The amber line marks radius 1. The curve clips above 4.</small>
+<p id="limit"></p>
+<label>Extra observation at selected depth <select id="obs"><option>None</option><option>Near 1 [0.875, 1.125]</option><option>Nonpositive [−0.125, 0]</option><option>High [3, 4]</option></select></label>
+<output id="answer" aria-live="polite"></output>
+<p>Only the intersection of the two intervals remains feasible. A contradiction calls for a calibration check.</p></section>
+<section><h2>02 &nbsp; Twenty-three against one</h2>
+<div id="dots"></div>
+<p>The original tally stays fixed. There are three possible true labels A, B and C. Each faulty source can emit an arbitrary label. A copy inherits its source.</p>
+<label>Provenance of the original reports <select id="source"><option>23 copies of A, one B</option><option>24 distinct sources</option></select></label>
+<label>Maximum faulty sources <select id="budget"><option>0</option><option selected>1</option><option>2</option></select></label>
+<label>Additional distinct sources <select id="new"><option>None</option><option>One A</option><option>One B</option><option>Three C</option></select></label>
+<output id="decision" aria-live="polite"></output><div id="cost"></div>
+<p>Each candidate needs one fault for each distinct source that disagrees with it. This rule assumes the stated source map and fault budget are correct.</p></section>
+<script>
+const get=id=>document.getElementById(id);
+get('dots').innerHTML=[...'A'.repeat(23)+'B'].map(x=>'<span>'+x+'</span>').join('');
+function draw(){
+ const g=+get('g').value,d=+get('d').value,r=[1/16];
+ for(let i=0;i<70;i++) r.push(g*r[i]+1/64);
+ const x=i=>15+i*570/70,y=a=>15+25*(2-Math.min(2,Math.log2(a)));
+ const first=r.findIndex(a=>a>=1);
+ get('dlabel').textContent=d;
+ get('limit').textContent=first<0?'Always positive under this recurrence.':'First unresolved step without extra data · '+first;
+ get('plot').innerHTML='<path stroke="#ffd18d" stroke-dasharray="5 4" d="M15 65 H585"/><polyline stroke="#80ead1" fill="none" stroke-width="3" points="'+r.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/><path stroke="#aecadd" d="M'+x(d)+' 10 v180"/><circle r="6" fill="white" cx="'+x(d)+'" cy="'+y(r[d])+'"/>';
+ const [a,b]=[[-Infinity,Infinity],[.875,1.125],[-.125,0],[3,4]][get('obs').selectedIndex];
+ const lo=Math.max(1-r[d],a),hi=Math.min(1+r[d],b),fmt=v=>Number(v.toPrecision(6));
+ get('answer').textContent=lo>hi?'INCONSISTENT · no overlap':(lo>0?'TRUE':hi<=0?'FALSE':'UNRESOLVED')+' · ['+fmt(lo)+', '+fmt(hi)+']';
+ const roots=(get('source').selectedIndex?'A'.repeat(23)+'B':'AB')+['','A','B','CCC'][get('new').selectedIndex];
+ const cost=[...'ABC'].map(x=>[x,[...roots].filter(v=>v!==x).length]);
+ const feasible=cost.filter(t=>t[1]<=+get('budget').value).map(t=>t[0]);
+ get('decision').textContent=feasible.length?(feasible.length===1?'UNIQUE':'UNRESOLVED')+' · '+feasible.join(' or '):'INCONSISTENT';
+ get('cost').textContent='Faults required · '+cost.map(t=>t.join(' ')).join(' / ');
+}
+document.addEventListener('input',draw);draw();
+</script></html>

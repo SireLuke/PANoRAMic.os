@@ -1,0 +1,3 @@
+Six additional cubic witnesses checked at radius 10
+Six additional cubic witnesses checked at radius 15
+Six additional cubic witnesses checked at radius 20

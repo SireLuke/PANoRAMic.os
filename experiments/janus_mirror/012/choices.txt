@@ -1,0 +1,9 @@
+Menus 52 full rank options 1248
+Roll 30 median and max gain ratios 25.449 948.9802
+Roll 60 median and max gain ratios 8.7169 1295.576
+Largest selected gain 85.91827
+Largest available gain 133105.3
+Station 0 roll 60 gain 102.738272 first unresolved depth 6
+Station 9 roll 60 gain 133105.257 first unresolved depth 0
+Input error 0.0001 best revisit, range of first unresolved depths 6 6
+Input error 0.001 best revisit, range of first unresolved depths 4 6
