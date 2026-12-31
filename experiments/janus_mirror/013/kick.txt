@@ -1,0 +1,32 @@
+Resolution 1000
+t 0.000 pi crossings [] max fields / 2pi [0. 0. 0.]
+t 0.010 pi crossings [0.832149 0.846   ] max fields / 2pi [0.6057 0.2803 0.5402]
+t 0.020 pi crossings [0.811943 0.843977] max fields / 2pi [0.8487 0.2429 0.3525]
+t 0.040 pi crossings [0.775589 0.834826] max fields / 2pi [0.9901 0.0469 0.0757]
+t 0.080 pi crossings [0.69942  0.815058] max fields / 2pi [0.9983 0.1853 0.2875]
+t 0.120 pi crossings [0.617411 0.793391] max fields / 2pi [1.0079 0.0656 0.1409]
+t 0.140 pi crossings [0.574243 0.78181 ] max fields / 2pi [1.006  0.1282 0.2625]
+post-launch >pi samples, controls included [67  0  3]
+Midpoint range / 2pi 0.988338 1.008570
+Resolution 2000
+t 0.000 pi crossings [] max fields / 2pi [0. 0. 0.]
+t 0.010 pi crossings [0.832137 0.845997] max fields / 2pi [0.6057 0.2803 0.5402]
+t 0.020 pi crossings [0.811934 0.843976] max fields / 2pi [0.8488 0.2429 0.3526]
+t 0.040 pi crossings [0.775569 0.834823] max fields / 2pi [0.9902 0.0473 0.076 ]
+t 0.080 pi crossings [0.699345 0.815049] max fields / 2pi [0.9983 0.1853 0.2876]
+t 0.120 pi crossings [0.617246 0.793371] max fields / 2pi [1.0081 0.0658 0.1418]
+t 0.140 pi crossings [0.574017 0.781781] max fields / 2pi [1.0066 0.1282 0.2625]
+post-launch >pi samples, controls included [67  0  3]
+Midpoint range / 2pi 0.988379 1.008554
+Successive field difference 0.1028908
+Resolution 4000
+t 0.000 pi crossings [] max fields / 2pi [0. 0. 0.]
+t 0.010 pi crossings [0.832135 0.845997] max fields / 2pi [0.6057 0.2803 0.5402]
+t 0.020 pi crossings [0.811932 0.843975] max fields / 2pi [0.8488 0.2429 0.3526]
+t 0.040 pi crossings [0.775566 0.834822] max fields / 2pi [0.9902 0.0473 0.076 ]
+t 0.080 pi crossings [0.699335 0.815048] max fields / 2pi [0.9983 0.1853 0.2876]
+t 0.120 pi crossings [0.617225 0.793368] max fields / 2pi [1.0081 0.0659 0.1419]
+t 0.140 pi crossings [0.573988 0.781777] max fields / 2pi [1.0067 0.1282 0.2625]
+post-launch >pi samples, controls included [67  0  3]
+Midpoint range / 2pi 0.988385 1.008552
+Successive field difference 0.01302083

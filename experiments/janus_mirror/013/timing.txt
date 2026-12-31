@@ -1,0 +1,5 @@
+Single path: scale unbounded when epoch is free
+2 paths: scale half-width range 0.0009560998 to 0.00115251
+3 paths: scale half-width range 0.0005367473 to 0.0005938357
+4 paths: scale half-width range 0.0003732338 to 0.0003999716
+100 copies of the first arrival: no additional constraint

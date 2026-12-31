@@ -1,0 +1,23 @@
+Interior stencil control passed
+N 1000 flat max 0.019776 constraint/mu 0.090957
+Single peaks first below 1 0.13 0.178
+Control force peak t 0.254 r 0.846000 norm 2.588420 max exterior 0.028190
+At t=.25 max field difference 3.003063 at 0.857000
+t 0.20 peaks > 2 [0.916 0.955] [ 4.2357 22.1012]
+t 0.25 peaks > 2 [0.854 0.865] [35.3743  2.1419]
+t 0.30 peaks > 2 [0.751 0.798] [37.9027  3.8613]
+N 2000 flat max 0.00247866 constraint/mu 0.040812
+Single peaks first below 1 0.13 0.178
+Control force peak t 0.278 r 0.800000 norm 2.589146 max exterior 0.028414
+At t=.25 max field difference 2.998749 at 0.856000
+t 0.20 peaks > 2 [0.9155 0.9545] [ 4.237 23.984]
+t 0.25 peaks > 2 [0.8535 0.8645] [43.0136  2.1885]
+t 0.30 peaks > 2 [0.7495 0.797 ] [48.4956  3.8518]
+N 4000 flat max 0.000309745 constraint/mu 0.012696
+Single peaks first below 1 0.13 0.178
+Control force peak t 0.278 r 0.800000 norm 2.592298 max exterior 0.028409
+At t=.25 max field difference 2.999818 at 0.855750
+t 0.20 peaks > 2 [0.9155 0.9545] [ 4.2374 24.2678]
+t 0.25 peaks > 2 [0.8535 0.8645] [45.0021  2.1995]
+t 0.30 peaks > 2 [0.74925 0.797  ] [51.3829  3.8488]
+Successive paired field differences 0.913477 0.153207

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 013 · Inside the horizon</title>
+<style>
+body{background:#071924;color:#ecf5f9;font:17px/1.55 system-ui;max-width:780px;padding:5%;margin:auto}
+h1{font:clamp(30px,6vw,52px) Georgia;margin:.3em 0}small,b,output{color:#7fe0cc}
+svg{width:100%;background:#102938;border-radius:12px}input{width:100%;accent-color:#7fe0cc}button{background:#174255;color:white;border:1px solid #78a0a7;border-radius:8px;font:inherit;padding:8px;margin:5px 0}
+</style>
+<small>PAN / JANUS MIRROR &nbsp; 013</small><h1>Inside the horizon</h1>
+A localized velocity pulse starts at radius 0.85 with a flat field. Follow the two edges of the plateau as both travel toward smaller radii.
+<p><b>Full pulse</b> · <span style="color:#f1b6e4">Half strength</span> · <span style="color:#acbbff">Linear control</span></p>
+<svg viewBox="0 0 620 340" role="img" aria-label="Radial field in turns versus radius with horizon and three numerical profiles">
+<g fill="#cedde4" font-size="15"><path d="M45 235H595 M45 85H595 M45 160H595" stroke="#49606a"/>
+<text x="9" y="90">2π</text><text x="16" y="165">π</text><text x="16" y="240">0</text>
+<text x="40" y="320">0.5</text><text x="232" y="320">0.7</text><text x="434" y="320">0.9</text>
+<text x="523" y="320">1.0</text><text x="455" y="24" fill="#ffc16b">Horizon</text></g>
+<path d="M545 10V298" stroke="#ffc16b" stroke-width="2" stroke-dasharray="6"/>
+<g id="lines"></g></svg>
+<label>Time <output id="time"></output><input id="slider" type="range" min="0" max="70" value="55"></label>
+<button id="reset">Start</button> <button id="mid">Pair at 0.04</button> <button id="end">End at 0.14</button>
+<p>Radius increases to the right in horizon units. One time unit equals the horizon radius divided by light speed. The profile at an instant is a simulation slice. A distant camera cannot see this interior.</p>
+<small>Fixed Schwarzschild geometry · Radial sine-Gordon model · 2,000 intervals per horizon radius · Display resolution 0.004 in radius and 0.01 turns</small>
+<script>
+const bytes=atob('BASE64'),get=id=>document.getElementById(id);
+function show(t){
+ get('slider').value=t;get('time').textContent=(t*.002).toFixed(3);
+ get('lines').innerHTML=[2,1,0].map(k=>{
+ const pts=Array.from({length:138},(_,i)=>[45+4*i,235-1.5*(bytes.charCodeAt((3*t+k)*138+i)-60)]);
+ return '<polyline fill="none" stroke="'+['#7fe0cc','#f1b6e4','#acbbff'][k]+'" stroke-width="'+(k?2:4)+'" points="'+pts.join(' ')+'"/>';
+ }).join('');
+}
+get('slider').oninput=e=>show(+e.target.value);
+get('reset').onclick=()=>show(0);get('mid').onclick=()=>show(20);get('end').onclick=()=>show(70);show(55);
+</script></html>
