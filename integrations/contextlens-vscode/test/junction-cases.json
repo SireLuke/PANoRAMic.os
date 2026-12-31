@@ -1,0 +1,16 @@
+[
+  {"id":"e8","text":"E₈ lattice","conceptId":"e8","classification":"Curated reference"},
+  {"id":"leech","text":"Leech lattice","conceptId":"leech","classification":"Curated reference"},
+  {"id":"golay","text":"Extended binary Golay code","conceptId":"golay","classification":"Curated reference"},
+  {"id":"theta","text":"ΘΛ(q) = E₄³ − 720Δ(q)","conceptId":"formula","classification":"Curated reference"},
+  {"id":"sign","text":"ΘΛ(q) = E₄³ + 720Δ(q)","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"latex","text":"\\Theta_{\\Lambda}(q)=E_{4}^{3}-720\\Delta(q)","conceptId":"formula","classification":"Curated reference"},
+  {"id":"coefficient","text":"ΘΛ(q) = E₄³ − 721Δ(q)","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"grouping","text":"ΘΛ(q) = (E₄³ − 720)Δ(q)","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"exponent","text":"ΘΛ(q) = E₄² − 720Δ(q)","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"quantifier","text":"∀ x ∈ ℝ, x ≥ 0 ⇒ x² ≥ 0","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"domain","text":"∃ x ∈ ℂ, x ≥ 0","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"assumption","text":"x² ≥ 0; x ∈ ℝ","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"lambda","text":"λ","conceptId":null,"classification":"Unresolved expression"},
+  {"id":"lambda-context","text":"λ","context":"The eigenvalue λ in a matrix","conceptId":"eigenvalue","classification":"Inferred interpretation"}
+]

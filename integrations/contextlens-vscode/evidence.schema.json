@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pan:contextlens:evidence:v1",
+  "title": "ContextLens selection evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "provider", "conceptId", "privacy", "original", "normalized", "interpretation", "assumptions", "source", "classification", "verification", "uncertainty", "limitations", "relationships", "receiptHash"],
+  "properties": {
+    "schema": { "const": "pan.contextlens.evidence/v1" },
+    "provider": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version", "runtime"],
+      "properties": {"id":{"type":"string"},"version":{"type":"string"},"runtime":{"type":"string"}}
+    },
+    "conceptId": {"type":["string","null"]},
+    "privacy": {"enum":["redacted","included"]},
+    "original": {"type":["string","null"],"maxLength":500},
+    "normalized": {"type":["object","string","null"]},
+    "interpretation": {"type":["string","null"]},
+    "assumptions": {"type":"array","items":{"type":"string"}},
+    "source": {
+      "type":["object","null"],"additionalProperties":false,"required":["id","revision"],
+      "properties":{"id":{"type":"string"},"revision":{"type":"string"}}
+    },
+    "classification": {
+      "enum":["Curated reference","Retrieved knowledge","Inferred interpretation","Computationally checked result","Formally checked declaration","Unverified conjecture","Unresolved expression"]
+    },
+    "verification": {
+      "type":"object","additionalProperties":false,"required":["method","status"],
+      "properties":{"method":{"type":"string"},"status":{"enum":["unverified","computationally-checked","formally-checked"]}}
+    },
+    "uncertainty": {
+      "type":"object","additionalProperties":false,"required":["abstention","alternatives"],
+      "properties":{"abstention":{"type":["string","null"]},"alternatives":{"type":"array","items":{"type":"string"}}}
+    },
+    "limitations": {"type":"array","items":{"type":"string"}},
+    "relationships": {
+      "type":"object","additionalProperties":false,"required":["parent","children"],
+      "properties":{"parent":{"type":["string","null"]},"children":{"type":"array","maxItems":3,"uniqueItems":true,"items":{"type":"string"}}}
+    },
+    "receiptHash":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+  },
+  "allOf":[
+    {"if":{"properties":{"privacy":{"const":"redacted"}}},"then":{"properties":{"original":{"type":"null"},"normalized":{"type":["string","null"]}}}},
+    {"if":{"properties":{"classification":{"const":"Formally checked declaration"}}},"then":{"properties":{"verification":{"properties":{"status":{"const":"formally-checked"}}}}}},
+    {"if":{"properties":{"classification":{"const":"Computationally checked result"}}},"then":{"properties":{"verification":{"properties":{"status":{"const":"computationally-checked"}}}}}}
+  ]
+}

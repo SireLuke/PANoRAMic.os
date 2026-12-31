@@ -1,0 +1,119 @@
+{
+  "name": "pan-contextlens",
+  "displayName": "PAN ContextLens — Powered by Lemma Vera",
+  "description": "An offline, evidence-aware selection reader for source files and mathematical notes.",
+  "version": "0.1.1",
+  "publisher": "sireluke",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The offline catalog works in Restricted Mode. Local evidence indexes and symbol providers are disabled.",
+      "restrictedConfigurations": [
+        "panContextLens.kiwixIndex",
+        "panContextLens.leanIndex",
+        "panContextLens.symbolDefinitions"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "panContextLens.explain",
+        "title": "Explain Selection",
+        "category": "PAN ContextLens"
+      },
+      {
+        "command": "panContextLens.open",
+        "title": "Open ContextLens Blades",
+        "category": "PAN ContextLens"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "panContextLens.explain",
+        "key": "ctrl+alt+shift+c",
+        "mac": "cmd+alt+shift+c",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "panContextLens.explain",
+          "when": "editorHasSelection",
+          "group": "navigation@80"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "panContextLens",
+          "title": "PAN ContextLens",
+          "icon": "media/contextlens.svg"
+        }
+      ]
+    },
+    "views": {
+      "panContextLens": [
+        {
+          "id": "panContextLens.blades",
+          "name": "ContextLens Blades",
+          "type": "webview",
+          "icon": "media/contextlens.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PAN ContextLens",
+      "properties": {
+        "panContextLens.hover": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable local catalog suggestions in the native editor hover."
+        },
+        "panContextLens.opacity": {
+          "type": "number",
+          "minimum": 55,
+          "maximum": 100,
+          "default": 88,
+          "description": "Webview panel background opacity as a percentage."
+        },
+        "panContextLens.kiwixIndex": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to a trusted local ContextLens Kiwix export."
+        },
+        "panContextLens.leanIndex": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to a trusted local checked declaration index."
+        },
+        "panContextLens.symbolDefinitions": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": false,
+          "description": "Ask installed language services for definitions during explicit Explain requests in trusted workspaces."
+        }
+      }
+    }
+  }
+}
