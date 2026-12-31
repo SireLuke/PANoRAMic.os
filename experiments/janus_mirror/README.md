@@ -11,6 +11,7 @@
 | [008](008/README.md) | Can an observer distinguish hidden energy from unresolved motion? | [Energy transfer](008/Janus-008.html) |
 | [009](009/README.md) | When do time or three mirrors resolve a hidden flow? | [Temporal witness](009/Janus-009.html) |
 | [010](010/README.md) | Which view should the observer take next? | [Three mirrors](010/Janus-010.html) |
+| [011](011/README.md) | Can triplets recover a directional signal? | [Replay](011/README.md#replay) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 

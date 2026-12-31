@@ -1,0 +1,19 @@
+Initial rank 22/25
+Tilt in degrees 1.9487319079217091
+All 24 remeasured after z turn: rank 24/25
+Triplet 1 rank 25/25, condition number 14869.6
+Triplet 2 rank 25/25, condition number 9540.9
+Triplet 3 rank 25/25, condition number 3859.6
+Triplet 4 rank 25/25, condition number 5443.4
+Triplet 5 rank 25/25, condition number 5443.4
+Triplet 6 rank 25/25, condition number 3859.6
+Triplet 7 rank 25/25, condition number 9540.9
+Triplet 8 rank 25/25, condition number 14869.6
+radius 0 roll 0 ranks for 25 and 64 coefficients (22, 24)
+radius 15 roll 0 ranks for 25 and 64 coefficients (25, 62)
+radius 15 roll 60 ranks for 25 and 64 coefficients (25, 64)
+lost 0 cases 1 worst condition 3.308 worst relative error 2.34e-15
+lost 1 cases 24 worst condition 35.193 worst relative error 3.95e-15
+lost 2 cases 276 worst condition 380.662 worst relative error 3.97e-14
+With unknown station offsets, all 24 nonconstant degree <=4 coefficients recovered.
+An absolute reference is needed to identify the constant.
