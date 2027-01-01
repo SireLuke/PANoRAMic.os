@@ -1,0 +1,16 @@
+away, first five sites 4 0 1 2 3
+away, first five sites 4 1 0 3 2
+away, first five sites 4 2 3 0 1
+away, first five sites 4 3 2 1 0
+eight-round subpanels 45 min max exact rank 71 71
+all 45 signed coefficient contrasts have absolute weight sum 4
+bad 0 unaffected estimates 12 of 18
+bad 1 unaffected estimates 12 of 18
+bad 2 unaffected estimates 12 of 18
+bad 3 unaffected estimates 12 of 18
+bad 4 unaffected estimates 12 of 18
+bad 5 unaffected estimates 12 of 18
+bad 6 unaffected estimates 9 of 18
+bad 7 unaffected estimates 9 of 18
+bad 8 unaffected estimates 9 of 18
+bad 9 unaffected estimates 9 of 18

@@ -1,0 +1,4 @@
+exact four-round cancellations 69 coefficient gain 2, absolute weight sum 8
+ten-round subpanels 66 min max exact rank 71 71
+indistinguishable +/-4 worlds at unit radius, sign/device checks 48
+single bad round trials 2400 largest median error 4

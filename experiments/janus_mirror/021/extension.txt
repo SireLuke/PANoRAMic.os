@@ -1,0 +1,10 @@
+16 away layouts, valid pair contrasts 120
+bad rounds, minimum rounds at radius 5, minimum at radius 4, removal sets covered at radius 4
+0 3 4 1
+1 9 10 45
+2 15 16 1820
+3 21 22 74613
+4 27 28 3108105
+5 33 34 131128140
+6 39 40 5586853480
+7 45 46 239877544005
