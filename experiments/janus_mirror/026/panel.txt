@@ -1,0 +1,43 @@
+start 10 total 17
+shared allocation 15 12 4 4 4 3 3 3
+quota 0 to 6 17 17 17 17 17 17 17
+oracle 17 17 17 17 17 17 17
+start 100 total 29
+shared allocation 6 9 9 6 9 3 4 2
+quota 0 to 6 29 29 29 29 29 29 29
+oracle 29 29 29 29 29 29 29
+start 1000 total 48
+shared allocation 23 1 0 8 0 0 8 8
+quota 0 to 6 48 48 48 48 48 48 48
+oracle 48 48 48 48 48 48 48
+start 10000 total 72
+shared allocation 2 2 11 13 7 2 8 3
+quota 0 to 6 70 70 70 70 70 72 72
+oracle 72 72 72 72 72 72 72
+start 10060 total 69
+shared allocation 6 8 5 6 4 7 4 8
+quota 0 to 6 65 65 65 65 65 65 63
+oracle 69 69 69 69 69 67 63
+start 10120 total 72
+shared allocation 2 10 1 12 4 11 2 6
+quota 0 to 6 66 66 66 66 66 66 62
+oracle 68 68 68 68 68 66 62
+start 10180 total 70
+shared allocation 12 7 3 2 3 8 10 3
+quota 0 to 6 70 70 70 70 70 70 70
+oracle 70 70 70 70 70 70 70
+start 10240 total 71
+shared allocation 3 17 2 12 5 3 3 3
+quota 0 to 6 69 69 69 69 69 67 65
+oracle 69 69 69 69 69 67 65
+totals 434 434 434 434 434 434 426
+displaced requests across windows 0 3 8 21 46 78 112
+48 phase totals by quota (min / sum / max)
+0 434 20864 438
+1 434 20864 438
+2 434 20864 438
+3 434 20864 436
+4 432 20862 438
+5 430 20794 436
+6 422 20434 428
+overlap checks 2688

@@ -1,0 +1,12 @@
+10 17 index bits / slot bits / min product bits / corrupted / invalid 115 9 122 104976 6561
+100 29 index bits / slot bits / min product bits / corrupted / invalid 175 13 182 104976 6561
+1000 48 index bits / slot bits / min product bits / corrupted / invalid 255 19 266 104976 6561
+10000 72 index bits / slot bits / min product bits / corrupted / invalid 341 25 350 104976 6561
+10060 69 index bits / slot bits / min product bits / corrupted / invalid 331 24 336 104976 6561
+10120 72 index bits / slot bits / min product bits / corrupted / invalid 341 25 350 104976 6561
+10180 70 index bits / slot bits / min product bits / corrupted / invalid 334 24 336 104976 6561
+10240 71 index bits / slot bits / min product bits / corrupted / invalid 338 25 350 104976 6561
+clean 52488 substitutions 839808 invalid 52488
+two changed survivors can mimic one change to another map: confirmed
+common pre-storage error: count preserved, first occupied bin 0 -> 1, reader accepts
+wrong total rejected

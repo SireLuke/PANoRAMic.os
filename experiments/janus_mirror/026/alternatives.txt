@@ -1,0 +1,8 @@
+10 positions 112 individual alternatives 24 moves 2 4
+100 positions 106 individual alternatives 24 moves 4 6
+1000 positions 120 individual alternatives 24 moves 7 8
+10000 positions 112 individual alternatives 24 moves 7 11
+10060 positions 102 individual alternatives 24 moves 8 10
+10120 positions 112 individual alternatives 24 moves 7 12
+10180 positions 110 individual alternatives 24 moves 6 10
+10240 positions 114 individual alternatives 24 moves 8 12

@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The distributed witness · JANUS 026</title>
+<style>
+:root{color-scheme:dark;background:#071b29;color:#e4f2f1;font:16px/1.55 system-ui}
+body{max-width:870px;margin:auto;padding:28px 16px 60px}
+small,output{color:#7ce6cb;font-weight:650;letter-spacing:.04em}
+h1,h2{font:normal clamp(2.1rem,6vw,3.4rem)/1.12 Georgia;margin:14px 0}
+h2{font-size:1.65rem}section{padding:clamp(14px,3vw,26px);background:#103042;border:1px solid #345467;border-radius:18px;margin:20px 0}
+p{color:#c5d6de}label{display:block;margin:10px 0}input{accent-color:#7ce6cb;width:100%;margin:8px 0 0}
+strong{font-size:1.5rem;color:#ffd294}#map{width:100%;background:#071e2a;border-radius:8px;margin-top:12px}
+.metric,.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric div,.slots span{background:#071e2a;text-align:center;padding:10px 2px;border-radius:8px}
+.slots{grid-template-columns:repeat(8,1fr);gap:5px}.slots span{padding:6px 0}
+.slots .bad{background:#924624;color:white}.slots .lost{background:#233846;color:#97a7af}
+.good{color:#7ce6cb}.warm{color:#ffd294}#result,#same{color:#ffda95}
+@media(max-width:520px){.slots{grid-template-columns:repeat(4,1fr)}.metric{font-size:.82rem}}
+</style></head><body><small>PAN &nbsp; / &nbsp; JANUS MIRROR 026 &nbsp; · &nbsp; SAPADAL</small>
+<h1>The distributed witness</h1>
+<p>What can a group recover when each observer sees only a part? This lab uses 72 occupied bins in the height window 10,000–10,060. The query experiment and the archive use different amounts of information.</p>
+<section><h2>01 &nbsp; Protect local choices</h2>
+<p>Eight triplets share 48 new requests after 49 starting samples. The coordinator reserves a minimum for each team. The chart replays the filed left-first runs.</p>
+<label>Requests reserved per triplet &nbsp; <output id="n"></output><input type="range" id="quota" min="0" max="6" value="5"></label>
+<div class="metric"><div><strong id="score"></strong><br>Brackets</div><div><strong id="prefix"></strong><br>Shared prefix</div><div><strong id="kept"></strong><br>Shared points kept</div></div>
+<p id="explain"></p><div id="teams" class="slots"></div>
+<p>Each tile shows the triplet number and its total new requests. In the window starting at 10,240 the same move from zero to five reserved requests instead drops the bracket count from 69 to 67.</p></section>
+<section><h2>02 &nbsp; Look through one observer</h2>
+<p>Now assume every sector was fully measured. Choose an observer. The two maps below have identical data in its sector, all regional counts, all seven public query histories and its own stored word.</p>
+<label>Observer &nbsp; <output id="who"></output><input type="range" id="slot" min="0" max="23" value="0"></label>
+<svg id="map" viewBox="0 0 768 272" role="img" aria-label="One row per sector, with filed and alternative maps compared"></svg>
+<p><span class="good">Upper marks</span> show the filed bins. <span class="warm">Lower marks</span> show a different abstract map. A shaded row marks the observer’s sector.</p><p id="same"></p>
+</section><section><h2>03 &nbsp; Recover together</h2>
+<p>The reader gets 16 words. One word per triplet is missing. One survivor reports a wrong value. The calculation below uses only the remaining words, their labels, and the public count and grid.</p>
+<label>Erasure pattern &nbsp; <output id="mask"></output><input id="pattern" type="range" min="0" max="6560" value="1024"></label>
+<label>Change survivor &nbsp; <output id="which"></output><input id="fault" type="range" min="0" max="15" value="5"></label>
+<div id="slots" class="slots"></div><p id="result" aria-live="polite"></p>
+<p>The gray labels mark erased slots. Orange marks the altered word. Two altered survivors or a shared sensing error can defeat this guarantee.</p></section>
+<p>Finite experiment · The alternative maps illustrate missing information. They make no claim about alternative zeros of the actual zeta function.</p>
+<script>
+const D={"ids":[0,8,11,29,38,51,59,67,77,94,102,116,133,138,147,154,166,177,192,199,213,228,235,244,260,266,280,289,298,308,314,339,349,354,366,376,389,393,409,416,433,439,452,465,476,488,500,506,516,523,539,547,564,576,586,597,605,609,632,639,646,657,667,682,695,706,718,724,737,746,752,766],"primes":[33554009,33554011,33554021,33554051,33554077,33554083,33554093,33554123,33554137,33554159,33554167,33554201,33554221,33554239,33554249,33554267,33554273,33554291,33554317,33554341,33554347,33554371,33554383,33554393],"words":[19829938,8205662,23274393,2776658,28127395,2998691,1476970,20269126,9075153,26503116,32424812,5779923,29209342,20337652,21017171,18704711,24839839,5831454,20206231,33323271,14658864,30561296,8097068,28352594],"twins":[[[102,116,133,138,147,154,166,177,192,213],[96,112,129,137,151,159,163,180,193,220]],[[102,116,133,138,147,154,166,177,199,213],[96,112,129,139,144,158,167,181,198,210]],[[102,116,133,138,147,154,166,177,192,199,213],[96,112,128,137,144,157,169,183,193,196,221]],[[0,11,29,38,59,67,77,94,192,199],[1,10,17,35,62,68,79,84,194,198]],[[11,29,38,67,77,94,192],[10,16,47,66,72,84,195]],[[0,11,29,38,51,59,67,77,94],[1,10,16,37,52,60,70,75,95]],[[0,11,29,38,51,59,67,77,94,102],[2,10,16,36,55,60,71,72,90,98]],[[0,11,29,38,51,59,77,94,102],[1,10,18,42,52,60,78,88,101]],[[11,29,38,59,67,77,94,102],[10,17,32,56,69,72,86,103]],[[11,29,38,51,59,67,77,94,102],[10,17,46,48,61,69,78,92,98]],[[0,11,29,38,51,59,67,77,94,102],[1,10,20,33,49,63,70,79,91,96]],[[0,11,29,38,67,77,94,102],[2,10,19,34,70,79,86,99]],[[11,29,38,51,59,67,77,94,102],[10,16,34,48,63,66,79,92,100]],[[0,11,29,38,51,59,67,94,102],[1,10,17,43,55,61,71,81,101]],[[0,11,29,38,51,59,77,94,102],[2,10,16,36,53,60,76,86,97]],[[11,29,38,51,59,67,77,94,102],[10,16,34,53,62,70,79,85,96]],[[0,11,29,38,51,77,94,102],[2,10,16,39,48,78,81,100]],[[0,11,29,38,51,59,67,77,94,102],[1,10,16,42,54,61,70,72,84,98]],[[0,11,29,38,59,67,77,94,102],[1,10,17,47,56,69,72,92,101]],[[11,29,38,51,67,77,94,102],[10,16,32,54,65,73,93,100]],[[11,29,38,51,59,67,77,94,102],[10,16,36,54,57,70,73,85,101]],[[0,11,29,38,59,67,77],[2,10,16,32,60,66,79]],[[0,11,29,38,67,77,94,102],[1,10,16,35,68,76,86,98]],[[0,11,29,38,51,59,67,77,94,102],[2,10,16,35,53,57,68,76,84,103]]],"q":[[70,[2,2,11,13,7,2,8,3],48],[70,[2,2,11,13,7,2,8,3],48],[70,[2,2,11,13,7,2,8,3],48],[70,[3,3,10,11,7,3,8,3],45],[70,[4,4,7,11,7,4,7,4],41],[72,[5,5,7,10,5,5,6,5],37],[72,[6,6,6,6,6,6,6,6],27]]};
+const el=id=>document.getElementById(id);
+function choose(n,k){
+ if(n<k)return 0n;
+ let r=1n;
+ for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);
+ return r;
+}
+const M=choose(768,72);
+function rank(ids){return ids.reduce((r,x,i)=>r+choose(x,i+1),0n)}
+function unpack(r){
+ let ids=[],top=768;
+ for(let k=72;k>=1;k--){
+  let a=k-1,b=top;
+  while(b-a>1){const j=Math.floor((a+b)/2);if(choose(j,k)<=r)a=j;else b=j}
+  ids.push(a);r-=choose(a,k);top=a;
+ }
+ return ids.reverse();
+}
+function mod(x,p){return (x%p+p)%p}
+function inv(a,b){
+ const m=b;let x=1n,y=0n;
+ while(b){const k=a/b;[a,b]=[b,a-k*b];[x,y]=[y,x-k*y]}
+ if(a!==1n)throw Error('moduli');
+ return mod(x,m);
+}
+function read(group){
+ let r=0n,L=1n;
+ for(const [i,w] of group){
+  const p=BigInt(D.primes[i]);
+  r+=L*mod((BigInt(w)-r)*inv(L,p),p);L*=p;
+ }
+ for(const [i] of group){
+  const x=r%(L/BigInt(D.primes[i]));
+  if(x<M)return {x,i};
+ }
+ throw Error('incompatible');
+}
+function scenario(mask,k){
+ let keep=[],lost=[];
+ for(let g=0;g<8;g++){
+  const l=mask%3;mask=Math.floor(mask/3);
+  for(let j=0;j<3;j++){
+   const i=g*3+j;if(j===l)lost.push(i);else keep.push([i,D.words[i]]);
+  }
+ }
+ const changed=keep[k][0];keep[k][1]=(keep[k][1]+1)%D.primes[changed];
+ return {lost,changed,answer:read(keep)};
+}
+function render(){
+ const q=+el('quota').value,[n,g,p]=D.q[q];
+ el('n').textContent=q;el('score').textContent=n+' / 72';el('prefix').textContent=p;
+ el('kept').textContent=48-D.q[0][1].reduce((v,x)=>v+Math.max(0,q-x),0);
+ el('teams').innerHTML=g.map((x,i)=>'<span>T'+i+'<br><b>'+x+'</b></span>').join('');
+ el('explain').textContent=n===72?'The first team split the hidden triple into three brackets.':'The first team still sees one bracket where the fine grid has three.';
+ const i=+el('slot').value,home=Math.floor(i/3),[remove,add]=D.twins[i];
+ el('who').textContent=i+' · T'+home;
+ const alt=D.ids.filter(x=>!remove.includes(x)).concat(add).sort((a,b)=>a-b);
+ const r=rank(alt)%BigInt(D.primes[i]);
+ let svg='<rect x="0" width="768" y="'+(34*home)+'" height="34" fill="#34586a"/>';
+ for(let j=0;j<8;j++)svg+='<line x1="0" x2="768" y1="'+(j*34)+'" y2="'+(j*34)+'" stroke="#214454"/>';
+ for(const [a,ids] of [D.ids,alt].entries())for(const x of ids){
+  svg+='<rect x="'+(8*(x%96)+1)+'" y="'+(34*Math.floor(x/96)+3+a*15)+'" width="6" height="12" fill="'+(a?'#ffd294':'#7ce6cb')+'"/>';
+ }
+ el('map').innerHTML=svg;
+ el('same').textContent=remove.length+' crossings move elsewhere. Both stored words equal '+r+'.';
+ const pat=+el('pattern').value,k=+el('fault').value,{lost,changed,answer}=scenario(pat,k);
+ el('mask').textContent=pat+' / 6560';el('which').textContent='slot '+changed;
+ el('slots').innerHTML=D.words.map((_,j)=>'<span class="'+(lost.includes(j)?'lost':j===changed?'bad':'good')+'">'+j+(lost.includes(j)?' ×':'')+'</span>').join('');
+ const recovered=unpack(answer.x);
+ if(r!==BigInt(D.words[i])||answer.i!==changed||String(recovered)!==String(D.ids))throw Error('check failed');
+ el('result').textContent='The reader located slot '+answer.i+' and recovered all '+recovered.length+' occupied bins.';
+}
+for(const id of ['slot','pattern','quota','fault'])el(id).oninput=render;
+render();
+</script></body></html>

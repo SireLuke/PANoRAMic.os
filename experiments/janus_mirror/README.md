@@ -26,6 +26,7 @@
 | [023](023/README.md) | Which disagreement should the mirror revisit? | [Choose the next reading](023/Janus-023.html) |
 | [024](024/README.md) | How does observer spacing change which sign crossings survive? | [Explore the critical line](024/Janus-024.html) |
 | [025](025/README.md) | When can a relative-sign observer certify a window is complete? | [Stop and recover the map](025/Janus-025.html) |
+| [026](026/README.md) | Can a group recover a map that no member can determine alone? | [The distributed witness](026/Janus-026.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -54,6 +55,7 @@ python -B 022/replay.py
 python -B 023/replay.py
 python -B 024/replay.py
 python -B 025/replay.py
+python -B 026/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.
