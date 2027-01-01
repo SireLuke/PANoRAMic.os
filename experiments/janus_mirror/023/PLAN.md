@@ -1,0 +1,3 @@
+# 023 · Author plan
+
+Lucas authorized adaptive testing of the mirror's limits and the Sapadal connection. Freeze the [022 scalar model](../022/PROOFS.md). Compare fixed, pilot-only and target-aware scheduling. Focus on one scalar target, f=1 and a known allowance h of unintended deliveries. Test whether two matches per critical cell followed by a requested repeat of the largest disagreement attain 9+h visits. Try to defeat every shorter deterministic rule using a last under-sampled cell. Separately test relative calibration, missing anchors, copied measurements and shared error. Use a second implementation from 022 to challenge the target projection. These tests do not cover a simultaneous guarantee for every target in a panel.

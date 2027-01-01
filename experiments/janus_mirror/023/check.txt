@@ -1,0 +1,7 @@
+prefix count profiles 3432 profiles times reduced suffixes 102960
+last-hit twins covered by 022 16 response gap 5/2
+h 0 padded fault scripts 27 stops [(5, 10), (6, 2), (7, 2), (8, 7), (9, 6)]
+h 1 padded fault scripts 300 stops [(6, 60), (7, 24), (8, 43), (9, 98), (10, 75)]
+h 2 padded fault scripts 1848 stops [(7, 210), (8, 165), (9, 350), (10, 710), (11, 413)]
+h 3 padded fault scripts 8352 stops [(8, 655), (9, 901), (10, 1869), (11, 3270), (12, 1657)]
+spread grid early stops 133 compatible third-value tests 1720
