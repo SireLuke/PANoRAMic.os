@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The amnesiac observer · 025</title>
+<style>
+:root{color-scheme:dark;background:#061925;color:#ebf5f1;font:16px/1.55 system-ui}
+body{max-width:920px;padding:24px 16px 56px;margin:auto}small,output{color:#91efd6;font-weight:600}
+h1,h2{font:normal clamp(2rem,6vw,3.1rem)/1.07 Georgia;margin:16px 0}h2{font-size:1.7rem}p{color:#cbdae3}
+section{padding:clamp(14px,3vw,27px);background:#102d3e;border:1px solid #285267;border-radius:18px;margin-top:20px}
+select,button{padding:9px 10px;border-radius:8px;border:1px solid #507385;font:inherit;background:#113244;color:#edf7f2}
+button{cursor:pointer;background:#7ee2cb;color:#09252f;font-weight:650}
+select{width:100%;margin:6px 0}input{accent-color:#74e2bc}input[type=range]{width:100%}
+.pair,.cells{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cells{grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.cells div{padding:10px;background:#081f2e;text-align:center;border-radius:10px;font-size:.9rem}
+strong{display:block;font-size:1.55rem;color:#ffd083}
+#plot{display:block;width:100%;background:#061b28;border-radius:8px;margin:12px 0}
+#status,#memory{color:#ffdc99}label{display:block;margin:6px 0}
+@media(max-width:540px){.pair{grid-template-columns:1fr;gap:0}.cells div{font-size:.78rem;padding:7px 1px}}
+</style></head><body>
+<small>PAN &nbsp; / &nbsp; JANUS MIRROR 025 &nbsp; · &nbsp; SAPADAL</small>
+<h1>When can the mirror stop?</h1>
+<p>The observers remember where neighboring signs differ. A separate count gives the total number of zeros in this height window. When the counts agree, every bracket contains exactly one zero.</p>
+<section>
+<div class="pair"><label>Height window<select id="start"><option value="10">10 – 70</option><option value="100">100 – 160</option><option value="1000">1000 – 1060</option><option value="10000" selected>10000 – 10060</option><option value="10060">10060 – 10120</option><option value="10120">10120 – 10180</option><option value="10180">10180 – 10240</option><option value="10240">10240 – 10300</option></select></label>
+<label>Observers<select id="teams"><option value="1">24 sharing one queue</option><option value="8">8 independent triplet queues</option></select></label></div>
+<label>Maximum resolution<select id="depth"><option value="1">768 intervals</option><option value="2">384 intervals</option><option value="4">192 intervals</option><option value="8">96 intervals</option></select></label>
+<label>Sample positions &nbsp; <output id="positions"></output><input type="range" min="49" max="769" value="97" id="budget"></label>
+<div class="cells"><div>Brackets<strong id="found"></strong></div><div>Strip count<strong id="total"></strong></div><div>Missing<strong id="gap"></strong></div></div>
+<svg id="plot" role="img" aria-label="Eight strips in height order. Teal intervals are sign changes. Gold dots mark all the fine brackets." viewBox="0 0 768 288"></svg>
+<p>Read each row from left to right. Green spans show observed sign changes. Gold dots mark the full set for review. The scheduler never sees the dots.</p>
+<p id="status" aria-live="polite"></p><button id="stop">Advance until counts agree</button>
+<label><input type="checkbox" id="flip"> Forget the initial polarity and invert the signs</label>
+</section>
+<section><h2>What if eight observers forget?</h2>
+<p>Archive the complete fine-grid map above with its count already known. Each of eight triplets stores two data blocks and their bitwise parity. The slider erases one member of each affected triplet.</p>
+<label>Observers erased &nbsp; <output id="lost"></output><input type="range" id="loss" min="0" max="8" value="8"></label>
+<label><input type="checkbox" id="extra"> Also erase a second member of the first triplet</label>
+<p id="memory"></p><p>The memory cost excludes the grid, count, identifiers and proof. The simulation reconstructs the subset index. It cannot replace the original enclosure calculation.</p></section>
+<p>Offline experiment · 8 finite windows · 1 January 2027. No inference about every height follows.</p>
+<script>
+const table={
+ "10": {
+  "total": 17,
+  "signs": "-----------------------------------------------------+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------------------------------------------------+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--------------------------------++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------------------------------------------+++++++++++++++++++++++++++++++------------------------------------------------------------+++++++++++++++++++++++-----------------------------------------++++++++++++++++++++++++++++++++++++++++++++-------------------------------------+++++++++++++++++++-------------------------------------------------------+++++++++++++++++++++++++--------------------------------++++++"
+ },
+ "100": {
+  "total": 29,
+  "signs": "+++++++++++++++++-------------------------------++++++++++++++++++++++----------------------++++++++++++++++++++++++++++++++++++++++++++++++++----------++++++++++++++++++++++++++++++++------------------------+++++++++++++++++++++++++++++++++---------------------------------++++++++++++++++++++-----------------++++++++++++++++++++++++++++++++++++++++++--------------------------+++++++++++++++++++-------------------------------++++++++++++++++-------------------------------------------+++++++++++++++++++++------------------+++++++++++++++++++++++++-------------------------------------+++++++++++++++++++---------------------------------+++++++++++---------------------------++++++++++++++++++++++++++++++++++++++++-------------------++++++++++++++++---------------"
+ },
+ "1000": {
+  "total": 48,
+  "signs": "++++++++++++++++++-------------+++++++++++------------------+++++++++++--------------------------------++++++++++-------------++++++++++-----------------------+++++++++---------------------+++++++++++++++++----------------+++++++++++++++++----------------+++++++++++++--------+++++++++++++++++-------------------------------++++++----------------------+++++++++--------------+++++++++++++++++++++------------+++++++++++++-----------------------++++++++++++++++++++----------++++++++++++++-------------+++++++++++++++-----------------++++++++++++++++++++++++++-----------++++++++-------------------------++++++++++++------------+++++++++++++---------------------+++++++++++++++++++++--------------------+++---------------------+++++--------------------------++++++++++++"
+ },
+ "10000": {
+  "total": 72,
+  "signs": "-++++++++---++++++++++++++++++---------+++++++++++++--------++++++++----------+++++++++++++++++--------++++++++++++++-----------------+++++---------+++++++------------+++++++++++---------------+++++++--------------+++++++++++++++-------+++++++++----------------++++++--------------+++++++++---------++++++++++------+++++++++++++++++++++++++----------+++++------------++++++++++-------------++++----------------+++++++-----------------++++++-------------+++++++++++++-----------++++++++++++------------++++++----------+++++++----------------++++++++-----------------++++++++++++----------+++++++++++--------++++-----------------------+++++++-------+++++++++++----------+++++++++++++++-------------+++++++++++------------++++++-------------+++++++++------++++++++++++++--"
+ },
+ "10060": {
+  "total": 69,
+  "signs": "----------++++++++++++++++++++----+++++++++++-----------+++++++++++++-------------++++------------++++++++++++++-------+++++++-----------------++++++++++++++++--------------++------------+++++++++-----------+++++++++----------------++++++++++-----+++++++++++++++++++++--------++++++++-----------++++++++++++++++++----+++++++++++++-------+++++-----------------++++++++++++++++----------+++++++++++++----------++++++------------+++++++++++----------+++++++++++++---------+++++++++++-----------++++++++++--------------------+++++-------------++++++---------+++++++++++++++-------+++++++--------------------+++++++++++++++-----+++++++++++-----------++++++++----------------+++++++++------------++----------------+++++++++--------------------++++++++--------++++++++++++++++"
+ },
+ "10120": {
+  "total": 72,
+  "signs": "++++---+++++++----------++++++++++++++---------------+++++++-------------++++++++++++-----------+++++++++++---------+++++++++++++----------+++++++------------+++++++++---------++++++++++++++++++++++-----------+++++++++-----+++++++++++------------+++++++++++++-------+++++++++++------------+++++++++++++-------------++++-------------------+++++++++++++---++++++++++++-----------+++++------------++++++++++++++++++----------+++++++++++++---------+++++++++++++-----++++++++++++-----------++++++++++++++++------++++++++++-----+++++++++++++++++++++++++---++++++++++++++++++++--++++++++++++-------------+++++-----------+++++++++++++-----------++++++++++++++++----------+++++++++++-----++++++++++++++----------------+++++++-----+++++++++++++------------+++++++++-------------+"
+ },
+ "10180": {
+  "total": 70,
+  "signs": "++++++++++++++++++--------++++++++++++----++++++++++++++----+++++++++++++++++++---------+++++++++----------------+++++-----------------+++++++++-----------++++++++-----------------+++++---------+++++++++----------+++++++++++++++++++++++---------++++++------------+++++++++++++------+++++++++++--------------++++++++++-------++++++++++++++-----------+++++++++++---------------+++++++++++-----------+++++--------+++++++++++++-----------++++++++++++-----------++++++++++++++++-------------+++++------+++++++++++++++++-----------++++++++++----------+++++++----------++++++++++++++------------------+++++++++---------++++++++++++------++++++++++++++++---+++++++++----------------------++++++-----------+++++++++++++---------++++++++++++++----------++++++++------------++++++"
+ },
+ "10240": {
+  "total": 71,
+  "signs": "+++++-----------++++-----------------+++++++++++++++++---------++++++++++++--------++++++-----------+++++++++++++++++--------++++++++++++---+++++++++++++++++++++--------+++++++++++-----------+++++++++++++++--------+++++++++-------++++++++++-------------++++++++++++-------------------++++++---------+++++++++++++-----------+++++-----------------++++++-------------++++++++++++---++++++++++++++++----------------------+++++-------++++++++++++-----------++++++++---------++++++++++++++---------++++++++++++++++++--------++++++++++------------++++++------------------++++++++++------+++++++++++------++++++++++++++++---------------+++++++++----------------+++++++---------+++++++++++---+++++++++++++++++++----------++++++++++++------++++++++++++++++------------++++++++---"
+ }
+};
+const e=id=>document.getElementById(id);
+function schedule(signs,k,size,cap,stop){
+ const ids=Array.from({length:49},(_,i)=>16*i);
+ let found=ids.slice(1).filter((x,i)=>signs[x]!==signs[ids[i]]).length;
+ while(ids.length<cap&&found!==stop){
+  const group=(ids.length-49)%k;
+  let best=Infinity,pick=-1;
+  for(let i=0;i<ids.length-1;i++){
+   const x=ids[i],y=ids[i+1];
+   if(y-x<2*size||Math.floor(x*k/768)!==group)continue;
+   const cost=(signs[x]!==signs[y]?1e6:0)-(y-x)*1000+x;
+   if(cost<best){best=cost;pick=i}
+  }
+  if(pick<0)throw Error('no eligible gap');
+  const x=ids[pick],y=ids[pick+1],z=(x+y)/2;
+  if(signs[x]===signs[y]&&signs[z]!==signs[x])found+=2;
+  ids.splice(pick+1,0,z);
+ }
+ return {ids,found};
+}
+function choose(n,k){
+ if(n<k)return 0n;
+ let v=1n;for(let i=1;i<=k;i++)v=v*BigInt(n-i+1)/BigInt(i);
+ return v;
+}
+function restore(s,loss,extra){
+ const ix=[];for(let i=0;i<768;i++)if(s[i]!==s[i+1])ix.push(i);
+ const b=Math.ceil((choose(768,ix.length)-1n).toString(2).length/16);
+ const rank=ix.reduce((r,x,i)=>r+choose(x,i+1),0n),bits=BigInt(b),mask=(1n<<bits)-1n;
+ let r=0n;
+ for(let j=0;j<8;j++){
+  const shift=BigInt(j*2)*bits,x=(rank>>shift)&mask,y=(rank>>(shift+bits))&mask;
+  const row=[x,y,x^y];if(j<loss)row[j%3]=null;
+  if(j===0&&extra)row[1]=null;
+  if(row.filter(x=>x===null).length>1)return {ok:false,b};
+  const a=row[0]??(row[1]^row[2]),d=row[1]??(row[0]^row[2]);
+  r|=(a|(d<<bits))<<shift;
+ }
+ return {ok:r===rank,b};
+}
+function update(auto=false){
+ const {total,signs}=table[e('start').value],k=+e('teams').value,size=+e('depth').value;
+ const s=e('flip').checked?[...signs].map(x=>x==='+'?'-':'+').join(''):signs;
+ const max=768/size+1;e('budget').max=max;
+ const {ids,found}=schedule(s,k,size,auto?max:Math.min(max,+e('budget').value),auto?total:-1);
+ e('budget').value=ids.length;e('positions').textContent=ids.length;e('found').textContent=found;
+ e('total').textContent=total;e('gap').textContent=total-found;
+ let svg='';
+ for(let j=1;j<ids.length;j++){
+  const x=ids[j-1],y=ids[j],top=36*Math.floor(x/96);
+  svg+='<rect x="'+(8*(x%96))+'" y="'+(top+3)+'" width="'+(8*(y-x)-1)+'" height="19" fill="'+(s[x]!==s[y]?'#79dfc5':'#204459')+'"/>';
+ }
+ for(let i=0;i<768;i++)if(s[i]!==s[i+1])svg+='<circle cx="'+(4+8*(i%96))+'" cy="'+(28+36*Math.floor(i/96))+'" r="3" fill="#ffd287"/>';
+ e('plot').innerHTML=svg;e('status').textContent=found===total?'Complete within this window.':ids.length===max?'Resolution limit reached with a deficit. Try a finer grid.':'More zeros remain possible than the current brackets account for.';
+ let loss=+e('loss').value;e('lost').textContent=loss;
+ const m=restore(s,loss,e('extra').checked);
+ e('memory').textContent=m.ok?'Recovered the exact map index with '+m.b+' bits per observer and '+24*m.b+' stored bits overall.':'Two erasures in one triplet exceed this recovery rule. The map is unresolved.';
+}
+for(const id of ['start','teams','budget','flip','loss','extra','depth'])e(id).oninput=()=>update();
+e('stop').onclick=()=>update(true);
+update();
+</script></body></html>

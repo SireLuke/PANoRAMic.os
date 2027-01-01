@@ -1,0 +1,25 @@
+10 total 17 fixed 96 17 scaled budgets 18 36 54 71 changes 9 17 17 17
+ queues 8 at 97 17 first exhaustion samples 49 tie range 17 17 saturations 48
+ queues 1 at 97 17 first exhaustion samples 49 tie range 17 17 saturations 48
+100 total 29 fixed 96 29 scaled budgets 29 58 87 116 changes 15 29 29 29
+ queues 8 at 97 29 first exhaustion samples 72 tie range 29 29 saturations 48
+ queues 1 at 97 29 first exhaustion samples 67 tie range 29 29 saturations 48
+1000 total 48 fixed 96 48 scaled budgets 49 98 147 195 changes 26 46 46 46
+ queues 8 at 97 48 first exhaustion samples 61 tie range 48 48 saturations 48
+ queues 1 at 97 48 first exhaustion samples 58 tie range 48 48 saturations 48
+10000 total 72 fixed 96 64 scaled budgets 71 141 212 282 changes 48 70 72 72
+ queues 8 at 97 72 first exhaustion samples 96 tie range 70 72 saturations 43
+ queues 1 at 97 70 first exhaustion samples 114 tie range 70 70 saturations 0
+10060 total 69 fixed 96 51 scaled budgets 71 141 212 282 changes 49 67 67 67
+ queues 8 at 97 63 first exhaustion samples 121 tie range 63 63 saturations 0
+ queues 1 at 97 65 first exhaustion samples 111 tie range 65 67 saturations 0
+10120 total 72 fixed 96 56 scaled budgets 71 142 212 283 changes 48 66 70 72
+ queues 8 at 97 62 first exhaustion samples 207 tie range 60 64 saturations 0
+ queues 1 at 97 66 first exhaustion samples 221 tie range 66 68 saturations 0
+10180 total 70 fixed 96 66 scaled budgets 71 142 212 283 changes 50 68 70 70
+ queues 8 at 97 70 first exhaustion samples 87 tie range 70 70 saturations 48
+ queues 1 at 97 70 first exhaustion samples 80 tie range 70 70 saturations 48
+10240 total 71 fixed 96 63 scaled budgets 71 142 212 283 changes 51 65 71 71
+ queues 8 at 97 65 first exhaustion samples 254 tie range 65 65 saturations 0
+ queues 1 at 97 69 first exhaustion samples 220 tie range 67 69 saturations 0
+complete fine grid 448

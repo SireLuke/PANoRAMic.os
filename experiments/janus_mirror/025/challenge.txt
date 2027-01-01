@@ -1,0 +1,9 @@
+10 count and 385 signs matched
+100 count and 385 signs matched
+1000 count and 385 signs matched
+10000 count and 385 signs matched
+10060 count and 385 signs matched
+10120 count and 385 signs matched
+10180 count and 385 signs matched
+10240 count and 385 signs matched
+36 Hardy values and phases inside enclosures

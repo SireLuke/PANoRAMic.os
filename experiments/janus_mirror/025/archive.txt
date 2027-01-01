@@ -1,0 +1,15 @@
+binary completion checks 130
+start 10 total / copies / parity / raw min max first 17 17 17 7 16 11
+start 100 total / copies / parity / raw min max first 29 29 29 14 25 19
+start 1000 total / copies / parity / raw min max first 48 48 48 28 36 32
+start 10000 total / copies / parity / raw min max first 72 72 72 43 52 47
+start 10060 total / copies / parity / raw min max first 69 69 69 42 51 46
+start 10120 total / copies / parity / raw min max first 72 72 72 42 54 47
+start 10180 total / copies / parity / raw min max first 70 70 70 43 50 47
+start 10240 total / copies / parity / raw min max first 71 71 71 44 51 49
+column sums 448 448 448 263 335 298
+loss cases per design 52488
+missing 32, remaining multiplicity 0 edge completions 1
+missing 32, remaining multiplicity 1 edge completions 32
+missing 32, remaining multiplicity 2 edge completions 497
+missing 32, remaining multiplicity 3 edge completions 4992
