@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANUS 031 · The untrustworthy mirror</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:770px;background:#0e202c;color:#f8f5ec;padding:28px clamp(16px,5vw,36px) 48px;font:16px/1.48 system-ui}header,small{color:#92e5ce;letter-spacing:.09em;font:600 12px/1.6 monospace}h1{font:normal clamp(34px,6vw,48px)/1.05 Georgia;margin:15px 0}p{margin:.65em 0}button{background:#203d4f;color:#f9f5e9;padding:9px 12px;border:1px solid #5e8295;border-radius:8px;cursor:pointer;font:inherit}button:focus-visible,button:hover{border-color:#ffc982}strong,output{color:#ffcd83}label{display:block;margin:12px 0}input{display:block;width:100%;accent-color:#9ae5cc}output{float:right;font-weight:600}.line{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.panel{padding:16px;border:1px solid #385968;border-radius:12px;margin:16px 0}.reading{display:flex;justify-content:space-around;background:#1b3545;border-radius:7px;padding:10px;font:600 17px monospace}table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1px solid #3e5b67;padding:8px 0}td:first-child,th:first-child{text-align:left}code{font-size:16px;color:#a0e3d0}.result{font:normal 22px/1.4 Georgia;color:#a0ebd8}.detail,footer{font-size:14px;color:#aec7d3}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{background:#193741;padding:12px;border-radius:8px}.summary b{display:block;color:#9ee7d4;font:normal 30px Georgia}summary{cursor:pointer}
+</style>
+<header>JANUS MIRROR / 031 &nbsp; · &nbsp; EXPERIMENT LAB</header>
+<h1>The untrustworthy mirror</h1>
+<p>A reader can change the very signal it measures. Can the measurements reveal how much?</p>
+<div class="line"><button id="clean">No interference</button><button id="leak">Disturb the next reading</button><button id="trap">Fool every test</button></div>
+<div class="panel"><small>SIMULATOR SETTINGS · HIDDEN FROM THE ESTIMATOR</small>
+<label>Hidden A offset <output id="av"></output><input id="a" type="range" min="-6" max="6" value="3"></label>
+<label>Disturbance from reading C <output id="sv"></output><input id="s" type="range" min="-4" max="4" value="2"></label>
+<label>Extra shift during transfer e <output id="tv"></output><input id="t" type="range" min="-4" max="4" value="0"></label>
+<label>Common drift each tick <output id="dv"></output><input id="d" type="range" min="-5" max="5" value="3"></label></div>
+<small>01 &nbsp; / &nbsp; FOUR SHORT EXPERIMENTS</small>
+<p>Each seven-action test assumes a reading leaves the neighboring channel alone.</p>
+<table><thead><tr><th>Actions</th><th>Estimated A</th></tr></thead><tbody id="short"></tbody></table>
+<p id="agree"></p>
+<div class="panel" aria-live="polite">
+<small>02 &nbsp; / &nbsp; ONE CONTINUOUS EXPERIMENT</small>
+<p><code>c f c e c f c f c</code> &nbsp; · &nbsp; five readings from C</p>
+<div class="reading" id="sequence"></div>
+<p class="detail">The two estimates use only these five values.</p>
+<div class="summary"><div>Estimated A<b id="alpha"></b></div><div>Disturbance<b id="sigma"></b></div></div>
+<p class="result" id="verdict"></p>
+<details><summary>Show the arithmetic</summary><p id="math"></p><p>Number readings from 1 to 5. The weights for A are (1, −1, −3, 5, −2). The weights for the disturbance are (0, 0, 1, −2, 1).</p></details>
+</div>
+<details open><summary>What the three actions do</summary>
+<p><strong>c</strong> reads the current level plus C’s offset, then raises C by 5 and B by the selected disturbance. <strong>e</strong> adds A and the extra transfer shift to B. <strong>f</strong> adds B to C. All steps advance the common drift.</p>
+<p>The transfer only exposes the sum of A and its extra shift. Moving one up and the other down by the same amount preserves every C reading. Only the simulator knows when this happens.</p></details>
+<footer>Continuous, noiseless toy trajectories. The short tests are separate runs. The nine-action decoder assumes the transfer has no extra shift. Try the third preset to violate that assumption.</footer>
+<script>
+const el=id=>document.getElementById(id);
+function measure(actions,A,S,T,D){
+ let x=11,B=-5,C=9,y=[];
+ for(const key of actions){
+   if(key==='c'){y.push(x+C);C+=5;B+=S;}
+   if(key==='e')B+=A+T;
+   if(key==='f')C+=B;
+   x+=D;
+ }
+ return y;
+}
+function infer(y){
+ const [a,b,c,d,e]=y;
+ return [a-b-3*c+5*d-2*e,c-2*d+e];
+}
+function update(){
+ const [A,S,T,D]=['a','s','t','d'].map(id=>{el(id+'v').textContent=el(id).value;return +el(id).value;});
+ const tests=[['cefcefc',[1,-2,1]],['cfcecfc',[1,-1,-1,1]],['cfecefc',[.5,-1,.5]],['cfecfec',[1,-2,1]]];
+ const values=tests.map(([w,k])=>measure(w,A,S,T,D).reduce((v,r,i)=>v+k[i]*r,0));
+ el('short').innerHTML=tests.map(([w,k],i)=>'<tr><td><code>'+w+'</code></td><td>'+values[i]+'</td></tr>').join('');
+ el('agree').textContent=new Set(values).size===1?'All four agree. They share a transfer assumption.':'The tests disagree. Check whether C changes B.';
+ const y=measure('cfcecfcfc',A,S,T,D),[h,l]=infer(y);
+ el('sequence').innerHTML=y.map(r=>'<span>'+r+'</span>').join('');
+ el('alpha').textContent=h;el('sigma').textContent=l;
+ el('verdict').textContent=h===A?'Both values recovered.':'Transfer bias is hidden. The estimate is A plus the extra shift.';
+ el('math').textContent='A estimate = '+h+'. Disturbance estimate = '+l+'.';
+}
+for(const id of 'astd')el(id).oninput=update;
+for(const [id,values] of [['clean',[3,0,0,3]],['leak',[3,2,0,3]],['trap',[3,0,2,3]]]){
+ el(id).onclick=()=>{[...('astd')].forEach((k,i)=>el(k).value=values[i]);update();};
+}
+update();
+</script></html>

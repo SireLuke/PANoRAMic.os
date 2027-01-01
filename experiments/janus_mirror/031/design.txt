@@ -1,0 +1,14 @@
+minimum actions 7 implementations 4
+cefcefc 1,-2,1 noise multiplier 4
+cfcecfc 1,-1,-1,1 noise multiplier 4
+cfecefc 1/2,-1,1/2 noise multiplier 2
+cfecfec 1,-2,1 noise multiplier 4
+changed starting states and disturbances, successful tests 26244
+example cefcefc [20, 32, 47] result 3
+C also changes B by two cefcefc 5
+example cfcecfc [20, 26, 37, 46] result 3
+C also changes B by two cfcecfc 7
+example cfecefc [20, 29, 44] result 3
+C also changes B by two cfecefc 4
+example cfecfec [20, 29, 41] result 3
+C also changes B by two cfecfec 5

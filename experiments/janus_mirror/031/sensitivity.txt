@@ -1,0 +1,4 @@
+A radius / epsilon 74/3 diameter 148/3 common channel B omissions 1-based 8 11
+B radius / epsilon 93/4 diameter 93/2 common channel C omissions 1-based 6 14
+C radius / epsilon 104/3 diameter 208/3 common channel B omissions 1-based 1 9
+1377 interpolation bounds, three exact attaining pairs PASS

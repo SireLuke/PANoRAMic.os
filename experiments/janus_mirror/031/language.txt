@@ -1,0 +1,13 @@
+echo False basis 8 definitions I,a,b,c,d,e,g,h
+training words 5923 max length 4 exact right products 72
+512 unseen words of lengths 13..72 PASS
+six additional generator orders PASS
+echo True basis 11 definitions I,a,b,c,d,e,f,g,h,i,ef
+training words 8110 max length 5 exact right products 99
+512 unseen words of lengths 13..72 PASS
+six additional generator orders PASS
+new composite symbols [('ef', (0, 0, 3))]
+order contrast after empty (0, 0, 3)
+order contrast after a (0, 0, 10)
+order contrast after d (0, 0, 0)
+delayed exception invisible in training, disagrees at 6 idle commands
