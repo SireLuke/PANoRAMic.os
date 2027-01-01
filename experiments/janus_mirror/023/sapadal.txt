@@ -1,0 +1,6 @@
+signed origins resolved 48/48, five slots only 16 relative signatures
+24 reported paths, recovered origin sizes 22 1 1
+two labels with identical upstream challenge trace remain indistinguishable
+ring: single erasures tolerated 24, single inversions detected 24
+double erasures yield four worlds, double inversions undetected 276
+anchored path recoveries 4368

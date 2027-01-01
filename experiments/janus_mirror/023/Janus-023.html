@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which reading next? · 023</title><style>
+body{margin:6vh auto;padding:0 18px;max-width:650px;background:#091e2b;color:#e6f2f1;font:17px/1.55 system-ui}
+h1{font:normal 2.35rem Georgia}section{background:#123347;padding:20px;border-radius:16px}
+small,output{color:#94f2cf}label{display:block;margin:12px 0}input{display:block;width:100%;accent-color:#92efc8}strong{color:#ffc67a}
+</style><small>PAN &nbsp; / &nbsp; JANUS MIRROR 023</small><h1>Which reading next?</h1>
+<p>Four cells report two matching visits each. The first value is zero. Change the second value in each cell. Ordinary errors are at most one and one whole visit may be wrong.</p>
+<section><label>Cell A &nbsp; <output id="a"></output><input id="A" type="range" min="0" max="4" value="0"></label>
+<label>Cell B &nbsp; <output id="b"></output><input id="B" type="range" min="0" max="4" value="2"></label>
+<label>Cell C &nbsp; <output id="c"></output><input id="C" type="range" min="0" max="4" value="0"></label>
+<label>Cell D &nbsp; <output id="d"></output><input id="D" type="range" min="0" max="4" value="0"></label></section>
+<p id="action" aria-live="polite"></p><label>Extra reading &nbsp; <output id="y"></output><input id="Y" type="range" min="-4" max="6" value="1"></label>
+<p id="result"></p><p>The reported interval covers the outer extremes. A gap between feasible values may lie inside it. Missed deliveries are excluded from this illustration.</p>
+<script>
+const el=id=>document.getElementById(id);
+function bounds(groups){
+ const ranges=[];
+ for(let k=0;k<groups.length;k++)for(let j=0;j<groups[k].length;j++){
+  let low=0,high=0,ok=true;
+  groups.forEach((g,i)=>{
+   const v=g.filter((x,t)=>i!==k||t!==j),l=Math.max(...v)-1,h=Math.min(...v)+1;
+   low+=l/4;high+=h/4;if(l>h)ok=false;
+  });
+  if(ok)ranges.push([low,high]);
+ }
+ if(!ranges.length)return null;
+ return [Math.min(...ranges.map(r=>r[0])),Math.max(...ranges.map(r=>r[1]))];
+}
+function render(){
+ const ids=['A','B','C','D','Y'];
+ const v=ids.map(id=>{const n=+el(id).value;el(id.toLowerCase()).textContent=n;return n});
+ const y=v.pop(),g=v.map(z=>[0,z]),i=v.indexOf(Math.max(...v)),r=bounds(g);
+ const more=r&&r[1]-r[0]>2;
+ el('action').textContent=!r?'No compatible history.':('After eight matches ['+r.join(', ')+']. '+(more?'Ask cell '+ids[i]+' again.':'The requested accuracy is met.'));
+ el('Y').disabled=!more;
+ g[i].push(y);const t=bounds(g);
+ el('result').textContent=!more?'':!t?'Incompatible with the error budget.':'After nine matches ['+t.join(', ')+']. Worst error at the midpoint is '+(t[1]-t[0])/2+'.';
+ return [more,t];
+}
+for(const id of 'ABCDY')el(id).oninput=render;
+render();
+</script></html>
