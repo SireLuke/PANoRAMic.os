@@ -1,0 +1,3 @@
+independent unranking and distance checks 1872
+forced local inequalities 176 slot graphs 128
+omission sizes by direct reconstruction 104

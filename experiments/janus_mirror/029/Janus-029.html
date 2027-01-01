@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANUS 029 · Unknown²</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:785px;background:#101f2d;color:#f4f1e5;padding:28px 5vw 45px;font:16px/1.48 system-ui}header,small{color:#91dcd0;letter-spacing:.1em;font:600 12px/1.6 monospace}h1{font:normal 55px/1 Georgia;margin:14px 0}p{margin:.65em 0}select,button{font:inherit;padding:10px;border:1px solid #537282;background:#233c4a;color:#fffbec;border-radius:6px;max-width:100%}select{display:block;width:100%;margin-top:5px}label{display:block;color:#b9cdd7;margin:14px 0}input{display:block;width:100%;accent-color:#99e0ce}button{padding:6px 12px;cursor:pointer}button:hover{border-color:#ffe4b3}section{border-top:1px solid #40606d;padding:14px 0;margin-top:16px}strong,output{color:#ffcc82}#tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:8px 0}#tiles div{text-align:center;background:#233847;border-radius:5px;padding:4px 0;color:#bacfda}#tiles .hit{background:#235352;color:#cafff2}#tiles .miss{background:#ffcd89;color:#102432}#tiles b{display:block;font:600 17px/1.4 monospace}#answer{font:normal 24px/1.35 Georgia;color:#a8efdd}footer{color:#adc4d1;font-size:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #3d5765;font-size:14px;padding:6px 2px}td:last-child,th:last-child{text-align:right}
+</style>
+<header>JANUS MIRROR / 029 &nbsp; · &nbsp; ARCHIVE LAB</header>
+<h1>Unknown²</h1>
+<p>The observer was offered A or B. One report may be wrong. Slide to four reports, then switch between C and D. Watch what changes in the raw record and what survives in the verdicts.</p>
+<label>Source window<select id="sample"><option value="0">10</option><option value="1">100</option><option value="2">1,000</option><option value="3" selected>10,000</option><option value="4">10,060</option><option value="5">10,120</option><option value="6">10,180</option><option value="7">10,240</option></select></label>
+<label>Simulated world<select id="source"><option value="c">C · original trap from 028</option><option value="d">D · alternate exact fit</option><option value="a">A · one faulty opening report</option></select></label>
+<label>Reports opened &nbsp; <output id="n"></output><input type="range" id="slider" min="3" max="16" value="3"></label>
+<button id="first">First 3</button> <button id="four">Fourth</button> <button id="last">All 16</button>
+<section><small>AGREEMENT WITH A AND B</small>
+<div id="tiles"></div>
+<footer>Top number = original slot. A = A alone. + = both. × = neither. A dash means unopened.</footer></section>
+<div aria-live="polite"><small>DO THE TWO OPTIONS SUFFICE?</small><div id="answer"></div>
+<p id="full"></p></div>
+<section><small>MOST RECENT RAW REPORT</small>
+<table><thead><tr><th>Reading</th><th>Value</th></tr></thead><tbody id="values"></tbody></table>
+<p id="predict"></p></section>
+<footer>Uses the observed opening to choose the order. All three worlds begin with the identical raw triplet. The identity statements apply to these filed paths, using the one-error proof and archived checks. C and D are constructed alternatives. These are simulated archive reports.</footer>
+<script>
+const data=[{"start":10,"a":"85105997300170853359708640159076","b":"101541644587728946195966259710874336439375512555202269541725184152018208626387429040526908676214","c":"819056340352532","d":"9144597229747896454426","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[2,3,4,5,6,7,8,9,10,11,12,13,1],"sizes":[1,1,2,1,1,1,2,1,1,1,1,1,1],"marks":[[0,17,98,112,193,221,274,451],[0,12,35,222,232,242,294,324,329,335,383,429]]},{"start":100,"a":"193569053124132401945759607936622832441611362965125","b":"101541644587728946195966259710874336439375512748771322665857586012671819262839408122429631482263","c":"272847804176692","d":"13716894888885138329533","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[2,3,4,5,6,7,8,9,10,11,12,13,1],"sizes":[1,1,2,1,2,2,2,1,1,1,1,1,2],"marks":[[0,4,95,151,180,214,225,366],[0,47,97,125,129,203,220,260,311,383,422,478]]},{"start":1000,"a":"552666489810412133928854777646247384644963491091615360409954408138723176274","b":"101541644587728946196518926200684748573304367332848516926370147558003826686626530088956991693412","c":"246589699593423","d":"9144596657281255695317","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[2,3,4,5,6,7,8,9,10,11,12,13,1],"sizes":[1,1,1,1,2,1,1,1,2,1,1,1,1],"marks":[[0,9,25,43,123,157,163,357],[0,8,69,128,234,238,294,308,321,335,383,429]]},{"start":10000,"a":"36071533701844621753088793766116284654090277058272172692472317020154912284014647285013278204195267021","b":"11870424514662908131212111032461280260353786817155619777192492194881556625774880047668883287397972616","c":"248540911786063","d":"13716894864578245938904","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[2,3,4,5,6,7,8,9,10,11,12,13,1],"sizes":[1,1,1,1,2,1,2,1,1,1,2,1,1],"marks":[[0,18,79,138,224,326,338,357],[0,17,101,113,197,265,267,300,310,383,422,478]]},{"start":10060,"a":"37373674210443057186735324045612684889619968180397137996077365027268756375040322251672269421638624","b":"10820534150751937756490147131219045910723271647211744510916229393771213113234687711138292204407037","c":"699603405736012","d":"9144597110294961837906","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[2,3,4,5,6,7,8,9,10,11,12,13,1],"sizes":[1,3,2,4,2,1,1,1,1,3,1,1,1],"marks":[[0,46,54,268,301,325,377,439],[0,39,169,201,213,224,250,279,328,335,383,429]]},{"start":10120,"a":"36661142252556415073954750013241469113910234945642347892151052263494839951685640822576297973278076241","b":"11870409747152213098359861485519620555423559496121322598290869787254658485763484277846443033564194938","c":"44594969497779","d":"9144596455286525599673","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[2,3,4,5,6,7,8,9,10,11,12,13,1],"sizes":[1,1,1,1,2,1,1,1,2,1,2,1,1],"marks":[[0,87,160,307,333,468,565],[0,32,70,78,80,95,191,288,318,335,383,429]]},{"start":10180,"a":"430493570039613969772480567299230176811138758127058416985459491933263313842016530048891550196977517","b":"109817803456952548475176550113738245597273791226832849610581237422521199601586997150604542629247346","c":"383661004725551","d":"9144596794352560827445","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[1,2,4,5,6,7,8,9,10,11,12,13,3],"sizes":[2,2,1,2,1,1,3,1,1,1,1,1,2],"marks":[[0,1,29,36,173,201,253,394],[0,25,32,128,151,172,281,315,323,335,383,429]]},{"start":10240,"a":"4574615713262681407653814143248900312903341631966038360506085976573979363279071052633817922531037012","b":"1195890019352134815087462541555064535266292434200650843126281709021809040121590365837219193529353732","c":"617151427643568","d":"13716895233188761796409","tags":[16597267,16597271,16597291,16597297,16597331,16597337,16597387,16597391,16597453,16597459,16597489,16597501,16597549,16597561,16597591,16597597],"order":[1,3,4,5,6,7,8,9,10,11,12,13,2],"sizes":[2,1,1,1,1,2,1,1,1,1,1,1,1],"marks":[[0,38,46,54,94,278,300,430],[0,13,105,111,197,214,271,294,317,383,422,478]]}];
+const el=id=>document.getElementById(id);
+function update(){
+ const w=data[+el('sample').value],src=el('source').value,k=+el('slider').value;
+ const slots=[14,15,16,...w.order];
+ const rem=(z,i)=>Number(BigInt(w[z])%BigInt(w.tags[i-1]));
+ const word=i=>rem(src==='a'&&i===16?'c':src,i);
+ let badA=0,badB=0,hits=0,html='';
+ slots.forEach((slot,j)=>{
+    if(j>=k){html+='<div>'+slot+'<b>–</b></div>';return;}
+    const r=word(slot),a=r===rem('a',slot),b=r===rem('b',slot);
+    if(!a)badA++;if(!b)badB++;
+    if(j>=3&&r===rem('c',slot))hits++;
+    html+='<div class="'+(a||b?'hit':'miss')+'">'+slot+'<b>'+(a&&b?'+':a?'A':b?'B':'×')+'</b></div>';
+ });
+ el('n').textContent=k+' / 16';el('tiles').innerHTML=html;
+ const outside=Math.min(badA,badB)>1;
+ el('answer').textContent=outside?'Both A and B are ruled out.':k<15?'A fits. An outsider also fits.':'Only A fits.';
+ el('full').textContent=k<15?'The raw reports still allow multiple patterns.':('The raw reports identify '+src.toUpperCase()+'. '+(outside?'The agreement labels still cannot separate C and D.':'A used its one allowed error in slot 16.'));
+ const i=slots[k-1];
+ el('values').innerHTML=[['Observed · slot '+i,word(i)],['Prediction from C',rem('c',i)],['Prediction from D',rem('d',i)]].map(([label,value])=>'<tr><td>'+label+'</td><td>'+value.toLocaleString('en-US')+'</td></tr>').join('');
+ el('predict').textContent=k===3?'Both C and D predict all three opening reports exactly.':'C correctly predicts '+hits+' of '+(k-3)+' reports after the opening.';
+}
+el('sample').onchange=el('source').onchange=el('slider').oninput=update;
+for(const [id,v] of [['first',3],['four',4],['last',16]])el(id).onclick=()=>{el('slider').value=v;update();};
+update();
+</script></html>

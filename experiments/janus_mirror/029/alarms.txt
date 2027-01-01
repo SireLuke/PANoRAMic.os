@@ -1,0 +1,9 @@
+10 13 binary and 3 ternary lower bounds witnessed
+100 13 binary and 3 ternary lower bounds witnessed
+1000 13 binary and 3 ternary lower bounds witnessed
+10000 13 binary and 3 ternary lower bounds witnessed
+10060 13 binary and 3 ternary lower bounds witnessed
+10120 13 binary and 3 ternary lower bounds witnessed
+10180 13 binary and 3 ternary lower bounds witnessed
+10240 13 binary and 3 ternary lower bounds witnessed
+forced inequalities 176 alphabet product 221184
