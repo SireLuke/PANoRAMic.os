@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The vanishing difference · Janus 019</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#142f39;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:28px 4vw 40px}header,.row,.labels{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid #acbbb9;padding-bottom:14px}small,header,.tag{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.tag{color:#12645c}h1,h2,h3{font:normal clamp(38px,6vw,68px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:26px 0 14px}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:25px;margin:8px 0 12px;letter-spacing:-.02em}
+p{margin:8px 0 18px;max-width:72ch}section{border-top:1px solid #acbbb9;margin-top:32px;padding-top:24px}
+.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:24px;align-items:start}figure{background:#102f3e;color:#e2f2ec;padding:18px 16px 16px;margin:0;border-radius:12px;min-width:0}
+svg{display:block;width:100%;margin:10px 0}figcaption,.note{font-size:14px}figcaption{color:#c2d6de}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.teal{color:#80ead1}.amber{color:#ffcf80}
+label{display:block;font-weight:600}output,.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}output{color:#12645c}
+input{width:100%;accent-color:#116f64;min-height:30px;margin:5px 0 14px}button{background:transparent;border:1px solid #93a7a5;color:inherit;padding:8px 11px;border-radius:18px;cursor:pointer;font:inherit;font-size:14px}button:hover{background:#d7e6df}.buttons{display:flex;flex-wrap:wrap;gap:6px}
+.verdict{padding:16px 18px;background:#dcede5;border-radius:10px;margin-top:16px}.verdict p{margin:0}.foot{color:#465f67;font-size:14px}
+.track{background:#dce4df;height:10px;margin:5px 0 16px;border-radius:10px;overflow:hidden}.bar{background:#0f7668;height:100%}#prod{background:#a76018}#seq{background:#355570}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.metrics div{border-left:2px solid #91a9a4;padding-left:12px}.metrics b{display:block;font-size:20px;font-weight:500}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:18px}main{padding:18px 5vw}figure{padding:14px 10px}.metrics b{font-size:16px}header{font-size:10px}h1{max-width:13ch}.note{font-size:14px}}
+</style>
+<main>
+<header><span>◐ &nbsp; PAN / Janus Mirror &nbsp; 019</span><span>Observer lab</span></header>
+<h1>The vanishing difference</h1>
+<p>Could two paths look identical once the receiver starts drifting? Slide the gap toward zero. Watch when a straight line can pass through all four error bars.</p>
+<div class="grid">
+<div><figure>
+<div class="legend"><span class="teal">● Four readings ± error</span><span class="amber">– – Best equal-path fit</span></div>
+<svg id="chart" role="img" aria-label="Residual difference after subtracting the chord between first and last interior readings" viewBox="0 0 480 278"></svg>
+<figcaption>First-path position runs left to right. Heights are differences in thousandths after subtracting the line through the two outer readings. The error bars move with that same fixed line.</figcaption>
+</figure>
+<div class="metrics"><div><small>Clean record limit</small><b id="limit" class="mono"></b></div><div><small>Two noisy worlds</small><b id="half" class="mono"></b></div></div>
+</div>
+<div>
+<label for="gap" class="row">Path gap <output id="gv"></output></label><input id="gap" type="range" min="-50" max="50" value="10">
+<label for="err" class="row">Error per difference <output id="ev"></output></label><input id="err" type="range" min="0" max="2500" step="10" value="300">
+<div class="buttons"><button id="merge">Merge paths</button><button id="hide">Hide the gap</button><button id="reset">Reset</button></div>
+<div class="verdict" id="status" aria-live="polite"><small>What survives?</small><h3 id="answer"></h3><p id="why" class="note"></p></div>
+<p class="note" id="interval"></p>
+</div></div>
+<p class="foot">Synthetic 017 reference schedule. The first position is exact. Unknown offset and slope act on the interior differences. The first limit applies to the displayed centers. At half that limit, one new record can already fit two worlds if both may move toward each other.</p>
+<section><span class="tag">02 / Four phase probes</span><h2>Where the signal comes back</h2>
+<p>Distinguish +θ from −θ on four equally spaced sites. Each sensor shares a random offset and slope. Try θ = π, where even the ideal probes lose the distinction.</p>
+<div class="grid"><div id="bars">
+<div class="row">Entangled <output id="entv"></output></div><div class="track"><div class="bar" id="ent"></div></div>
+<div class="row">Best separable <output id="prodv"></output></div><div class="track"><div class="bar" id="prod"></div></div>
+<div class="row">Coherent sequence <output id="seqv"></output></div><div class="track"><div class="bar" id="seq"></div></div>
+<div class="labels foot"><span>50% · Guessing</span><span>100% · Perfect</span></div></div>
+<div><label class="row" for="angle">Phase θ <output id="av"></output></label><input id="angle" type="range" min="0" max="360" step="0.125" value="90">
+<label class="row" for="eta">Local visibility <output id="tv"></output></label><input id="eta" type="range" min="0" max="100" value="100">
+<div class="buttons"><button id="wrap">Phase wrap</button><button id="ideal">Ideal setting</button></div></div></div>
+<p class="foot">Equal prior probabilities and four phase uses. The sequential control requires coherent memory. The phase and timing experiments use separate units. Neither measures a physical passage.</p></section>
+</main>
+<script>
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const u=[324663907,354940806,391355547,407614026].map(v=>(v-304323795)/(444642936-304323795));
+const h=u.map(t=>t*(1-t)), x=u.map((t,i)=>t-.25*h[i]);
+const residual=h.map((v,i)=>v-h[0]-(x[i]-x[0])*(h[3]-h[0])/(x[3]-x[0]));
+const peak=Math.max(...residual);
+function draw(){
+ const g=+el('gap').value/1000, e=+el('err').value/1e6, r=Math.abs(g)*peak/2;
+ put('gv',g.toFixed(3));put('ev',e.toFixed(5));put('limit',r.toFixed(8));put('half',(r/2).toFixed(8));
+ const fits=e>=r;
+ put('answer',fits?'Equal paths fit':g>0?'Positive gap':'Negative gap');
+ put('why',fits?'A straight line fits every error bar. These readings cannot rule out equal paths.':'No straight line fits. The bend fixes the sign under the affine error model.');
+ el('status').style.background=fits?'#f9eacb':'#dcede5';
+ put('interval','With the first shape fixed at 0.25, the compatible gap ranges from '+(g-2*e/peak).toFixed(6)+' to '+(g+2*e/peak).toFixed(6)+'.');
+ const X=v=>50+404*(v-.05)/.7, scale=Math.max(.001,Math.abs(g)*peak+e)*1.16, Y=v=>132-108*v/scale;
+ let s='';
+ for(let k=-1;k<=1;k++){
+  const y=Y(k*scale/1.16);
+  s+='<path stroke="#41606e" d="M46 '+y+'H464"/><text x="40" y="'+(y+4)+'" font-size="13" fill="#d0dfe5" text-anchor="end">'+(k*scale/1.16*1000).toFixed(1)+'</text>';
+ }
+ const L=Y(g*peak/2);
+ s+='<path d="M46 '+L+'H464" stroke="#ffcf80" stroke-dasharray="7 5" stroke-width="2"/>';
+ x.forEach((v,i)=>{
+ const p=X(v),d=g*residual[i],y=Y(d),a=Y(d-e),b=Y(d+e);
+ s+='<path stroke="#80ead1" stroke-width="2" d="M'+p+' '+a+'V'+b+'m-8 0h16M'+(p-8)+' '+a+'h16"/><circle cx="'+p+'" cy="'+y+'" r="5" fill="#80ead1"/><text text-anchor="middle" x="'+p+'" y="263" font-size="15" fill="#d0dfe5">'+v.toFixed(3)+'</text>';
+ });
+ el('chart').innerHTML=s;
+}
+function phase(){
+ const a=+el('angle').value,t=+el('eta').value/100,gain=Math.abs(Math.sin(a*Math.PI/180))*t**4/2;
+ put('av',a+'°');put('tv',t.toFixed(2));
+ for(const id of ['ent','prod','seq']){
+ const g=id==='prod'?gain/8:gain;put(id+'v',((.5+g)*100).toFixed(2)+'%');el(id).style.width=(200*g)+'%';
+ }
+}
+for(const id of ['gap','err'])el(id).oninput=draw;
+for(const id of ['angle','eta'])el(id).oninput=phase;
+el('merge').onclick=()=>{el('gap').value=0;draw()};
+el('hide').onclick=()=>{el('err').value=Math.ceil(Math.abs(+el('gap').value)*peak*50)*10;draw()};
+el('reset').onclick=()=>{el('gap').value=10;el('err').value=300;draw()};
+el('wrap').onclick=()=>{el('angle').value=180;phase()};
+el('ideal').onclick=()=>{el('angle').value=90;el('eta').value=100;phase()};
+draw();phase();
+</script></html>
