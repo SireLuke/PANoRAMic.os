@@ -1,0 +1,5 @@
+15 5 3 classes 110 unique lists by size {2: 70} pair/triple incidences 140 0
+17 6 3 classes 391 unique lists by size {2: 1590, 3: 150, 4: 1} pair/triple incidences 3248 154
+18 6 4 classes 524 unique lists by size {2: 2902, 3: 545, 4: 2} pair/triple incidences 6358 553
+bounded compositions and worst 13-tag product PASS
+rectangle comparisons 119168

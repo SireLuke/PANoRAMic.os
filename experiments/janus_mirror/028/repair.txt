@@ -1,0 +1,11 @@
+10 both truth assignments repaired, outside example 819056340352532
+100 both truth assignments repaired, outside example 272847804176692
+1000 both truth assignments repaired, outside example 246589699593423
+10000 both truth assignments repaired, outside example 248540911786063
+10060 both truth assignments repaired, outside example 699603405736012
+10120 both truth assignments repaired, outside example 44594969497779
+10180 both truth assignments repaired, outside example 383661004725551
+10240 both truth assignments repaired, outside example 617151427643568
+wrong worlds corrected 16 receiver calls 6144
+two-way splits unresolved 48 triplets corrected 48 shared pairs unresolved 48
+full family corrections 256 out-of-pair failures 8
