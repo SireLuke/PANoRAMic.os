@@ -1,0 +1,6 @@
+radius 0 trials per design 3600 max errors nine ten 0 0
+ten positive negative unresolved 1661 1738 201
+radius 1 trials per design 3600 max errors nine ten 5 3
+ten positive negative unresolved 1383 1324 893
+all zero reports, outer interval [-4,4] at unit radius
+two conflicting joint failures, no surviving interval

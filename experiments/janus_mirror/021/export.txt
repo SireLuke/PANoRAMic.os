@@ -1,0 +1,5 @@
+POSITIVE conditional on the model
+outer interval [8/5, 229/100]
+midpoint 389/200
+possible omissions under these checks
+7 [8/5, 229/100]

@@ -1,0 +1,18 @@
+one elevated device for each pure explanation at initial identity
+0 +0 +0 +0 +0 +0
+1 +0 +17 +23 flat flat
+2 +0 +12 -0 +0 -0
+device route ranges 2 2 2 2 2 2
+device site ranges 2 2 2 2 2 2
+device contact ranges 1 0 1 0 1 0
+device response ranges 1 2 1 2 1 2
+route site ranges 2 1 2 1 2 1
+route contact ranges 1 2 1 2 1 2
+route response ranges 1 1 1 1 1 1
+site contact ranges 1 2 1 2 1 2
+site response ranges 1 0 1 0 1 0
+contact response ranges 0 2 0 2 0 2
+unit gap, error 1/8, replacement and corner scenarios 2400
+at error 1/4 a common record admits device contact
+outside-model control has no candidate
+switch-sensitive contact twin matches all 216 readings

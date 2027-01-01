@@ -1,0 +1,19 @@
+order PAJPAJPAJ seed 210024
+round device holding line 0, device at site 0
+0 0 0
+1 17 23
+2 12 0
+3 21 0
+4 20 9
+5 21 0
+6 8 0
+7 1 17
+8 22 0
+seven-round subpanels 36 minimum and maximum exact rank 71 71
+all P removed, exact rank 70 null device0 contact signed 0 1 1
+all A removed, exact rank 69 null device0 contact signed 1 -1 0
+all J removed, exact rank 70 null device0 contact signed 0 1 -1
+unchanged exact rank 23
+line tied to device exact rank 48
+no reversal exact rank 70
+all rounds, contrast variables 71 raw readings 216

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The dissenting observer · Janus 021</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#193747;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1000px,92%);margin:22px auto 44px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #a2b6ba;padding:8px 0 17px}
+header,small{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+h1,h2,h3{font:normal clamp(38px,6vw,68px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:26px 0 14px}
+h2{font-size:clamp(29px,4vw,40px);margin-top:8px}h3{font-size:25px;margin:8px 0 12px}p{margin:10px 0 18px;max-width:75ch}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+figure{margin:0;background:#102f40;color:#e7f4fa;border-radius:14px;padding:18px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.high{color:#ffd27a}.low{color:#70e1d1}
+.panel{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}
+.tile{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#28495b;color:#d6e6ed;font:600 15px ui-monospace,monospace}
+.pos{background:#ffd27a;color:#162f3e}.neg{background:#70e1d1;color:#152f3e}
+figcaption,.note{font-size:14px}figcaption{color:#d2e0ec;min-height:3em}
+nav{justify-content:flex-start;margin:14px 0}button,select{cursor:pointer;min-height:42px;border:1px solid #90a7ab;padding:8px 10px;color:inherit;background:transparent;border-radius:9px;font:inherit;max-width:100%}
+button[aria-pressed=true]{color:white;background:#14384a;border-color:#14384a}button:focus-visible,select:focus-visible{outline:3px solid #c28621}select{width:100%;margin:6px 0 10px;background:#fffcf4}
+.verdict{background:#dbebe6;padding:16px;border-radius:10px;margin:14px 0}.verdict p{margin:4px 0}
+label{font-weight:600}input[type=checkbox]{accent-color:#126a5b;width:18px;height:18px;vertical-align:middle}input[type=range]{width:100%;height:28px;accent-color:#126a5b}output{color:#106456;font:600 17px ui-monospace,monospace}
+section{border-top:1px solid #a2b6ba;margin:30px 0 18px;padding-top:24px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.card{border-left:2px solid #87aba6;padding:0 12px}.card b{display:block;font:normal 32px Georgia,serif;margin:6px 0}
+.note{color:#45606c}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}header,small{font-size:11px}.panel{grid-template-columns:repeat(6,1fr);gap:7px}figure{padding:14px}button{font-size:14px;padding:7px 9px}h1{max-width:13ch}.card{padding:0 8px}}
+</style></head>
+<body><main>
+<header><span>◐ &nbsp; PAN / JANUS MIRROR &nbsp; 021</span><span>Observer lab</span></header>
+<h1>The dissenting observer</h1>
+<p>One device reads high. The other 23 agree. Follow the reading as the panel changes the equipment assignments and reverses the source.</p>
+<div class="grid"><div>
+<figure>
+<div class="key"><span class="high">● High</span><span>● Baseline</span><span class="low">● Low</span></div>
+<div class="panel" id="panel" aria-label="24 devices"></div><figcaption id="caption"></figcaption>
+</figure>
+<nav aria-label="Evidence through selected step"><button id="step0">1 · Initial</button><button id="step1">2 · Move</button><button id="step2">3 · Reverse</button></nav>
+<p class="note">Each circle is a device number. Step 2 moves site 0 to device 23 and route 0 to device 17. Step 3 reunites device 0 and site 0, moves route 0 to device 12 and reverses the source.</p>
+</div><div>
+<label for="cause">Simulated cause</label>
+<select id="cause"><option value="0">Device bias</option><option value="1">Shared route error</option><option value="2">Feature at site 0</option><option value="3">Contact fault</option><option value="4" selected>Rare response</option></select>
+<label><input id="twin" type="checkbox"> Allow a fault that reverses too</label>
+<div class="verdict" aria-live="polite"><small>Compatible with the record so far</small><h3 id="answer"></h3><p id="names"></p></div>
+<p class="note" id="reason"></p>
+<p class="note">This first exercise uses exact readings, one unit of contrast and one cause at a time. Every round may have a different common baseline.</p>
+</div></div>
+<section><small>02 / When causes overlap</small>
+<h2>How many rounds can go wrong?</h2>
+<p>Allow simultaneous device, route, site and contact effects. The target is the part specific to device 0 at site 0 that reverses with the source. Compare two fixed plans for 24 devices.</p>
+<div class="grid"><div>
+<label class="row" for="bad">Arbitrary bad rounds <output id="bv"></output></label>
+<input id="bad" type="range" min="0" max="7" value="1">
+<label class="row" for="eps">Good reading error, ±ε <output id="ev"></output></label>
+<input id="eps" type="range" min="0" max="100" value="10">
+<p id="less" class="note"></p></div>
+<div class="cards" aria-live="polite"><div class="card"><small>First finite bound</small><b id="first"></b><span id="err5"></span></div><div class="card"><small>Best bound</small><b id="best"></b><span id="err4"></span></div></div></div>
+<p class="note">Worst-case absolute error for the signed coefficient under the stated model. An extra switching fault with exactly the same response makes physical attribution unresolved at every depth. The checkbox above affects only the first exercise.</p>
+</section><footer class="note">Synthetic observations · 31 December 2026 · Independent review pending</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+const names=['Device bias','Shared route error','Site feature','Contact fault','Rare response','Reversing fault'];
+// A signed one-based index denotes the exceptional device. Zero means flat.
+const signals=[[1,1,1,1,1,1],[1,18,24,0,0,0],[1,13,-1,1,-1,-1]];
+let stage=0;
+function show(n){
+ stage=n;
+ const c=+el('cause').value,active=signals[n][c],idx=Math.abs(active)-1;
+ for(let i=0;i<3;i++)el('step'+i).setAttribute('aria-pressed',String(n===i));
+ el('panel').innerHTML=Array.from({length:24},(_,i)=>'<div class="tile '+(i===idx?(active>0?'pos':'neg'):'')+'">'+i+'</div>').join('');
+ put('caption',active?'Device '+idx+' reads one unit '+(active>0?'above':'below')+' the other 23.':'All 24 readings coincide after the move.');
+ const choices=names.filter((_,j)=>(j<5||el('twin').checked)&&signals.slice(0,n+1).every(row=>row[c]===row[j]));
+ put('answer',choices.length+(choices.length===1?' explanation':' explanations'));
+ put('names',choices.join(' · '));
+ put('reason',n===0?'All causes predict the same initial disagreement.':n===1&&active===0?'The contact was broken. Both a localized fault and a selective response can disappear.':n===2&&choices.length>1?'Both causes follow the same switch. Another intervention with a different response is needed.':'Only one listed explanation fits under the current assumptions.');
+}
+function plan(){
+ const f=+el('bad').value,e=+el('eps').value/100,T=6*f+3;
+ put('bv',f);put('ev',e.toFixed(2));put('first',T+' rounds');put('best',(T+1)+' rounds');
+ put('err5','±'+(5*e).toFixed(2));put('err4','±'+(4*e).toFixed(2));
+ put('less','With '+(T-1)+' or fewer rounds, the signed coefficient can be arbitrarily ambiguous.'+(e===0?' At zero error both displayed plans recover it exactly.':''));
+}
+for(let i=0;i<3;i++)el('step'+i).onclick=()=>show(i);
+el('cause').onchange=()=>show(stage);el('twin').onchange=()=>show(stage);
+el('bad').oninput=plan;el('eps').oninput=plan;show(0);plan();
+</script></body></html>
