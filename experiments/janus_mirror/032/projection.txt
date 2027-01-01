@@ -1,0 +1,5 @@
+3356 projected out 49444160 evaluated 64910080 full 114354240
+3446 projected out 71744080 evaluated 71198720 full 142942800
+3455 projected out 79171040 evaluated 92360320 full 171531360
+4445 projected out 116386760 evaluated 98027440 full 214414200
+candidates after projection 326496560 hits 0

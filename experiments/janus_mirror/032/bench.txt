@@ -1,0 +1,21 @@
+continuation training [9, 347] rank 4 maps 1
+alignment [['ce', 31, 4], ['cf', 28, 1]]
+repair [['cf', 26, 28, 2], ['ef', 21, 24, 3], ['ref', 28, 32, 4]]
+masked training [9, 347] rank 4 maps 1
+alignment [['cef', 34, 2], ['cf', 28, 1]]
+repair [['cf', 26, 28, 2], ['ef', 26, 29, 3], ['ref', 32, 36, 4]]
+tie training [10, 347] rank 4 maps 1
+alignment [['cef', 33, 2], ['rcf', 31, 1]]
+repair [['cf', 26, 28, 2], ['ef', 26, 28, 2], ['ref', 31, 35, 4]]
+symmetry training [8, 345] rank 3 maps 2
+alignment [['cef', 33, 2]]
+repair [['cf', 26, 28, 2], ['ef', 26, 28, 2]]
+silent training [5, 343] rank 2 maps 24
+alignment []
+repair []
+125 equal-cost systems. rank census {2: 1, 3: 24, 4: 100}
+surviving dictionaries {1: 112, 2: 12, 24: 1}
+alignment queries {0: 1, 1: 4, 2: 52, 3: 40, 4: 24, 22: 4}
+total distinct short queries {5: 1, 8: 16, 9: 40, 10: 54, 11: 10, 27: 4}
+125 x 24 = 3000 translation checks. 8000 held-out grid trials PASS
+5 named runs x 64 = 320 further held-out trials PASS

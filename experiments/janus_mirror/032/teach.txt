@@ -1,0 +1,6 @@
+continuation 1365 lesson-only translations PASS
+masked 1365 lesson-only translations PASS
+tie 1365 lesson-only translations PASS
+symmetry 2730 lesson-only translations PASS
+silent 32760 lesson-only translations PASS
+total 39585

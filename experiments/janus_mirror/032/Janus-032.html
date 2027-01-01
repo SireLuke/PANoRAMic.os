@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANUS 032 · Two languages</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf7ef;color:#102e39;font:17px/1.5 system-ui;max-width:55rem;padding:clamp(1rem,4vw,3rem)}h1{font:clamp(2.2rem,6vw,4rem)/1.06 Georgia,serif;margin:.5em 0}
+h2{font-size:1.3rem}header,b{color:#08695f}header{text-transform:uppercase;font-size:.8em;font-weight:750;letter-spacing:.16em}
+section{color:#fcf7eb;background:#10313d;padding:1.2rem;border-radius:16px;margin:1em 0}section b{color:#8fe8ca}
+select,button{font:inherit;border:1px solid #738d8c;background:white;color:#123644;border-radius:7px;padding:.4rem}
+button{cursor:pointer;background:#08695f;color:white}label{display:inline-block;margin:0 .8rem .5rem 0}
+input{vertical-align:middle;accent-color:#087766}code{font:1.1rem monospace;letter-spacing:.04em}
+ul{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.4rem;list-style:none}
+li{background:#ece9dc;padding:.4rem;text-align:center;border-radius:.4rem}li.match{background:#00685f;color:white}
+small{display:block;color:#485e63}#result{font-size:1.2rem}footer{border-top:1px solid #bdc7c2;padding-top:1em}
+</style>
+<header>JANUS / Mirror 032</header>
+<h1>Two languages,<br>one experiment</h1>
+<p>Four keys have scrambled names. Three of them matter in a particular order. The hidden order <code>ref</code> earns one gain for every r before an e before an f. They needn't be adjacent.</p>
+<label>Hidden order <select id="order"></select></label>
+<label>Gain <input id="gain" type="range" min="-5" max="5" value="2"> <output id="g"></output></label>
+<div><button id="twins">Order ref, gain 2</button> <button id="alt">Order rfc, gain 1</button> <button id="zero">Zero gain</button></div>
+<section><b>One run · 18 actions</b><p><code>eccfeffcrfeferrece</code></p>
+<div id="one"></div><p id="unknown"></p>
+<b>Two runs · 11 actions each</b>
+<p><code>cefefrfcerf</code> &nbsp; <code>rfcferfcrce</code></p>
+<div id="two"></div><p id="result" aria-live="polite"></p></section>
+<h2>All 24 possible translations</h2>
+<p>Each pair counts the chosen order on the two short runs. Green marks every translation compatible with those readings when the gain is unknown.</p>
+<ul id="grid"></ul>
+<footer><small>Exact synthetic model. Each run restarts at 20 with +3 per action. We subtract that known baseline. The same gain applies throughout. With nonzero gain the two readings specify a unique direction. At zero the effect disappears.</small></footer>
+<script>
+const el=id=>document.getElementById(id);
+const patterns=[];
+for(const a of 'cefr')for(const b of 'cefr')for(const c of 'cefr')if(new Set(a+b+c).size===3)patterns.push(a+b+c);
+function count(w,p){
+ let x=0,y=0,z=0;
+ for(const t of w){
+  if(t===p[2])z+=y;
+  if(t===p[1])y+=x;
+  if(t===p[0])x++;
+ }
+ return z;
+}
+const keys=['eccfeffcrfeferrece','cefefrfcerf','rfcferfcrce'];
+const table=patterns.map(p=>keys.map(w=>count(w,p)));
+function solve(i,g){
+ const [x,y,z]=table[i].map(n=>g*n);
+ const known=patterns.filter((p,j)=>g*table[j][0]===x);
+ const unknown=patterns.filter((p,j)=>x===0||table[j][0]!==0);
+ const both=patterns.filter((p,j)=>y*table[j][2]===z*table[j][1]);
+ const row=table[patterns.indexOf(both[0])];
+ const recovered=row[1]?y/row[1]:z/row[2];
+ return {x,y,z,known,unknown,both,recovered};
+}
+function draw(){
+ const g=Number(el('gain').value),i=patterns.indexOf(el('order').value);
+ const {x,y,z,known,unknown,both,recovered}=solve(i,g);
+ el('g').textContent=g;
+ el('one').textContent='Reading '+(74+x)+' − 74 = '+x+'. Known gain gives '+(known.length===1?known[0]:'24 candidates')+'.';
+ el('unknown').textContent='Allow any real gain, including zero, and '+unknown.length+' candidates remain.';
+ el('two').textContent='Subtract 53 from each reading. The pair becomes ('+y+', '+z+').';
+ el('result').textContent=both.length===1?'Order '+both[0]+' · gain '+recovered:'All 24 orders fit. Gain is zero.';
+ el('grid').innerHTML=patterns.map((p,j)=>'<li class="'+(both.includes(p)?'match':'')+'"><code>'+p+'</code><br>'+table[j].slice(1).join(', ')+'</li>').join('');
+}
+el('order').innerHTML=patterns.map(p=>'<option>'+p+'</option>').join('');
+el('gain').oninput=draw;el('order').onchange=draw;
+el('twins').onclick=()=>{el('order').value='ref';el('gain').value=2;draw();};
+el('alt').onclick=()=>{el('order').value='rfc';el('gain').value=1;draw();};
+el('zero').onclick=()=>{el('gain').value=0;draw();};
+el('twins').onclick();
+</script></html>
