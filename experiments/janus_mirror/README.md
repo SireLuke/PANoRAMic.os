@@ -22,6 +22,7 @@
 | [019](019/README.md) | Which distinctions survive receiver drift? | [The vanishing difference](019/Janus-019.html) |
 | [020](020/README.md) | Can clocks reject their own reference? | [The untrustworthy anchor](020/Janus-020.html) |
 | [021](021/README.md) | What would distinguish a lone observation from a fault? | [The dissenting observer](021/Janus-021.html) |
+| [022](022/README.md) | Can a mirror observe its own reversal and ask for another reading? | [The observing mirror](022/Janus-022.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -46,6 +47,7 @@ python -B 018/replay.py
 python -B 019/replay.py
 python -B 020/replay.py
 python -B 021/replay.py
+python -B 022/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.

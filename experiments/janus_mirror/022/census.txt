@@ -1,0 +1,21 @@
+rounds 8 nominal deletion margins (1, 2)
+f 0 radii 1 / 2 / unbounded 110 128 18
+f 1 radii 1 / 2 / unbounded 0 0 256
+f 2 radii 1 / 2 / unbounded 0 0 256
+single delivery flip f=1 0 0 8 direct cross-checks 512
+rounds 16 nominal deletion margins (2, 4)
+f 0 radii 1 / 2 / unbounded 65390 128 18
+f 1 radii 1 / 2 / unbounded 57702 5520 2314
+f 2 radii 1 / 2 / unbounded 24768 11456 29312
+single delivery flip f=1 8 8 0 direct cross-checks 130
+f 0 minimum finite / sharp rounds 4 4
+f 1 minimum finite / sharp rounds 10 12
+f 2 minimum finite / sharp rounds 16 20
+f 3 minimum finite / sharp rounds 22 28
+f 4 minimum finite / sharp rounds 28 36
+sharp f=1 h= 0 rounds 12 patterns 1
+sharp f=1 h= 1 rounds 16 patterns 17
+sharp f=1 h= 2 rounds 20 patterns 211
+minimum rounds 10 margins (1, 3) radius 2
+sharp rounds 12 margins (3, 3) radius 1
+all settings rounds 16 margins (3, 5) radius 1

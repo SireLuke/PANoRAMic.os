@@ -1,0 +1,14 @@
+pulse endpoint cases at .99 2304
+at unit noise both signs permit (3, 3, -2, -2)
+origins 1 g=1 ambiguous binary records 2
+origins 2 g=1 ambiguous binary records 2
+origins 3 g=1 ambiguous binary records 0
+origins 4 g=1 ambiguous binary records 0
+origins 5 g=1 ambiguous binary records 0
+mirror wrong, 21 relays and two new taps: negative / positive 22 2
+origin votes [-1, 1, 1] corrected 1
+pickup control naive live coefficient 7 paired [0, 0]
+global inversion, observed / logged [3, 3] [-3, -3]
+shared output polarity twin matches pulses and response 16
+split-path and sign-sensitive pickup twins match 16
+single-cell dissent [-2, -2] U [2, 2] zero excluded, sign unknown
