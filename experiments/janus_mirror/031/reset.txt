@@ -1,0 +1,3 @@
+cases 181 active 147 worlds per case 8
+all-word indistinguishable 2716 separated 2352
+active class sizes 4 + 4, each has two body and two reader worlds

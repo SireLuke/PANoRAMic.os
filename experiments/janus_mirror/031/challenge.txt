@@ -1,0 +1,6 @@
+shortest robust A 9 tapes 2 example cfcecfcfc
+shortest joint A and leakage 9 tapes 2
+joint example cfcecfcfc A 1,-1,-3,5,-2 leakage 0,0,1,-2,1
+readings [20, 28, 39, 54, 71] decoded 3 2
+joint recovery tests 19683
+if e adds A plus an arbitrary unknown offset, only their sum survives
