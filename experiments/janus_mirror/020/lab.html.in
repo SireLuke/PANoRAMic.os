@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The untrustworthy anchor · Janus 020</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4eb;color:#192f3a;font:16px/1.52 system-ui,sans-serif}
+main{width:min(1020px,92%);margin:22px auto 56px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{border-bottom:1px solid #a5b8b9;padding:8px 0 15px}header,small,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font:normal clamp(38px,6vw,65px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:25px 0 14px}h2{font-size:clamp(28px,4.6vw,40px);margin-top:10px}h3{font-size:26px;margin:7px 0;letter-spacing:-.02em}
+p{max-width:74ch;margin:10px 0 20px}section{margin-top:32px;padding-top:26px;border-top:1px solid #a5b8b9}
+nav{justify-content:flex-start}button,select{font:inherit;background:none;color:inherit;border:1px solid #8fa6aa;border-radius:8px;cursor:pointer;padding:8px 13px;min-height:42px}button[aria-pressed=true]{background:#163849;border-color:#163849;color:#fff}button:hover,select:hover{box-shadow:0 0 0 2px #699b9d}button:focus-visible,select:focus-visible{outline:3px solid #da8618}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;align-items:start;gap:26px}figure{margin:0;background:#102e3e;color:#d4e6ef;padding:17px;border-radius:14px;min-width:0}svg{width:100%;display:block}figcaption,.note{font-size:14px}.note{color:#435c65}.key{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;font-weight:600}.a{color:#6de1c9}.b{color:#ffd282}.c{color:#d5b4ff}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #c4cfcb;padding:5px 3px}td:first-child,th:first-child{text-align:left}th{font-size:13px}output,.digit{font:600 16px ui-monospace,monospace;color:#09675e}
+.verdict{background:#d9ebe4;padding:14px 16px;border-radius:10px;margin:16px 0}.verdict p{margin:6px 0}.label{color:#086458}input{width:100%;accent-color:#156c62;margin:5px 0 16px;height:28px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:18px}.stat div{border-left:2px solid #83aaa6;padding:0 12px}.stat b{display:block;font:normal 29px Georgia,serif}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:17px}header,small{font-size:11px}.key{font-size:13px}figure{padding:13px}button{padding:8px 11px}section{margin-top:22px}h1{max-width:14ch}.stat div{padding:0 7px}}
+</style></head>
+<body><main>
+<header><span>◐ &nbsp; PAN / Janus Mirror &nbsp; 020</span><span>Observer lab</span></header>
+<h1>The untrustworthy anchor</h1>
+<p>Three clocks recorded the same four events. Each clock has an unknown rate and offset, and every reading can be wrong. Can one timeline explain all three?</p>
+<div class="grid"><div>
+<figure><div class="key"><span class="a">● A</span><span class="b">● B</span><span class="c">● C</span><span>◇ Shared fit</span></div>
+<svg id="map" viewBox="0 0 450 352" role="img" aria-label="Possible pairs of interior event times for each selected observer"></svg>
+<figcaption>Each point is a timeline. The horizontal and vertical axes give the first and second interior times as fractions of the full duration. White marks the common region.</figcaption></figure>
+<table><thead><tr><th>Clock</th><th>Start</th><th>First</th><th>Second</th><th>End</th></tr></thead><tbody>
+<tr><td>A</td><td>−1</td><td>11</td><td>19</td><td>30</td></tr>
+<tr><td>B</td><td>−1</td><td>10</td><td>21</td><td>29</td></tr>
+<tr><td>C</td><td>1</td><td>9</td><td>20</td><td>31</td></tr>
+</tbody></table></div><div>
+<div class="line"><label for="err">Error per reading</label><select id="err"><option value="90">±0.90</option><option value="95" selected>±0.95</option><option value="99">±0.99</option><option value="100">±1.00</option></select></div>
+<p class="note">Start at ±0.95. Try each pair, then bring all three together.</p>
+<nav aria-label="Clocks in review"><button id="AB">AB</button><button id="AC">AC</button><button id="BC">BC</button><button id="ABC">All three</button></nav>
+<div id="status" class="verdict" aria-live="polite"><small id="group"></small><h3 id="answer"></h3><p id="why"></p></div>
+<p class="note">A conflict rules out the combined assumptions. It cannot by itself tell us which clock failed. A shared fit leaves open the possibility of a common distortion.</p>
+</div></div>
+<section><span class="label">02 / A clock checking itself</span><h2>Who chose the midpoint?</h2>
+<p>Every display shares a warp that slows its early readings. Choose how the middle event gets triggered. The hidden time is visible here only because we built the simulation.</p>
+<nav aria-label="Midpoint source"><button id="self">Same clocks</button><button id="external">Independent equal durations</button></nav>
+<div class="stat"><div><small>Hidden time</small><b id="truth"></b></div><div><small>Display fraction</small><b id="display"></b></div></div>
+<p id="midnote"></p></section>
+<section><span class="label">03 / Recursive review</span><h2>How far can small errors travel?</h2>
+<p>Both designs check every new midpoint once. The local check uses its nearest older neighbors. The long check reaches one endpoint. The chart shows the worst deviation from the endpoint line at each event.</p>
+<div class="grid"><figure><div class="key"><span class="a">━ Local</span><span class="b">┄ Long</span></div><svg id="curve" viewBox="0 0 450 270" role="img" aria-label="Worst error at dyadic event positions for local and long checks"></svg>
+<figcaption>Horizontal position is event time. Height measures error in multiples of the allowance for a full interval. Coincident curves alternate colors.</figcaption></figure>
+<div><label for="depth" class="line">Depth <output id="dv"></output></label>
+<input id="depth" type="range" min="1" max="12" value="6">
+<label for="power" class="line">Allowance <select id="power"><option value="0">Fixed</option><option value="1">∝ Length</option><option value="2">∝ Length²</option></select></label>
+<div class="stat"><div><small>Local peak</small><b id="lp"></b></div><div><small>Long peak</small><b id="rp"></b></div></div><p id="comment"></p>
+<p class="note">This experiment assumes the midpoint relation is independently justified. Each check bounds a difference from the parent average. That budget differs from the reading tolerance above.</p></div></div></section>
+<footer class="note">Synthetic records · 31 December 2026 · Independent review pending</footer></main>
+<script>
+const data=REGION_TABLE;
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v, pressed=(id,val)=>el(id).setAttribute('aria-pressed',String(val));
+const line=(x1,y1,x2,y2)=>'<line stroke="#375465" x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'"/>';
+const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#d6e4ec" font-size="14" text-anchor="middle">'+s+'</text>';
+let key='ABC';
+const panels=['AB','AC','BC','ABC'];
+function show(k){
+ key=k;panels.forEach(a=>pressed(a,a===k));
+ const r=data[el('err').value],pt=r[k],X=x=>45+(x-.18)*1320,Y=y=>304-(y-.53)*985,xy=p=>X(p[0])+','+Y(p[1]);
+ let s='';
+ for(const x of [.2,.25,.3,.35,.4,.45])s+=line(X(x),16,X(x),304)+label(X(x),323,x.toFixed(2));
+ for(const y of [.55,.6,.65,.7,.75,.8])s+=line(45,Y(y),430,Y(y))+label(21,Y(y)+5,y.toFixed(2));
+ for(const a of k){
+  const c={A:'#6de1c9',B:'#ffd282',C:'#d5b4ff'}[a];
+  s+='<polygon points="'+r[a].map(xy).join(' ')+'" fill="'+c+'" fill-opacity=".18" stroke="'+c+'" stroke-width="2.2"/>';
+ }
+ if(pt.length>1)s+='<polygon points="'+pt.map(xy).join(' ')+'" fill="white" fill-opacity=".68" stroke="white" stroke-width="2"/>';
+ if(pt.length)s+='<circle cx="'+X(pt[0][0])+'" cy="'+Y(pt[0][1])+'" r="5" fill="white" stroke="#173649" stroke-width="1.5"/>';
+ el('map').innerHTML=s+label(235,346,'First interior time');
+ put('group','Clocks '+k.split('').join(' + '));
+ put('answer',pt.length===1?'One timeline':pt.length?'Shared timelines':'No common timeline');
+ put('why',pt.length?'One fit places the two events at '+pt[0][0].toFixed(5)+' and '+pt[0][1].toFixed(5)+'.':k==='ABC'&&r.AC.length?'Every pair fits. Their three regions have no point in common.':'A and C already disagree at this allowance.');
+ el('status').style.background=pt.length?'#d9ebe4':'#f7e6ce';
+}
+for(const p of panels)el(p).onclick=()=>show(p);
+el('err').onchange=()=>show(key);
+function mid(external){
+ pressed('self',!external);pressed('external',external);
+ const t=external ? .5 : Math.sqrt(2.5)-1;
+ put('truth',t.toFixed(6));put('display',(t-t*(1-t)/3).toFixed(6));
+ put('midnote',external?'Equal durations expose a discrepancy of 1/12 of the display span.':'The check passes by construction. The event occurred late even though the display says halfway.');
+}
+el('self').onclick=()=>mid(false);el('external').onclick=()=>mid(true);
+function envelope(n,p,long){
+ const a=Array(n+1).fill(0);
+ for(let stride=n/2;stride>=1;stride/=2)for(let i=stride;i<n;i+=2*stride){
+  const j=long?Math.min(i,n-i):stride;
+  a[i]=(a[i-j]+a[i+j])/2+(2*j/n)**p;
+ }
+ return a;
+}
+function plot(){
+ const d=+el('depth').value,n=2**d,p=+el('power').value;
+ const a=envelope(n,p,false),b=envelope(n,p,true),l=Math.max(...a),r=Math.max(...b),m=Math.max(l,r);
+ put('dv',d);put('lp',l.toFixed(4)+'×');put('rp',r.toFixed(4)+'×');
+ put('comment',(n-1).toLocaleString('en-US')+' checks per design. '+(a.every((v,i)=>v===b[i])?'Every point has the same worst-case error.':'The long checks give a smaller peak error.'));
+ let s='';
+ for(const t of [0,.25,.5,.75,1])s+=line(50,230-200*t,430,230-200*t)+label(22,235-200*t,(m*t).toFixed(2))+label(50+380*t,254,t);
+ const path=(v,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'" points="'+v.map((z,i)=>(50+380*i/n).toFixed(3)+','+(230-200*z/m).toFixed(3)).join(' ')+'"/>';
+ el('curve').innerHTML=s+path(a,'#6de1c9','none')+path(b,'#ffd282','7 5');
+}
+el('depth').oninput=plot;el('power').onchange=plot;
+show('ABC');mid(false);plot();
+</script></body></html>
