@@ -1,0 +1,13 @@
+16 max triple sum 256 eligible []
+17 max triple sum 304 eligible [(3, 3, 5, 6), (3, 4, 4, 6), (3, 4, 5, 5), (4, 4, 4, 5)]
+single tape eccfeffcrfeferrece
+rcf=0 ref=1 rfc=2 rce=3 erf=4 rec=5 crf=6 rfe=7 fcr=9 erc=10 cef=11 ecr=12 frc=13 ecf=14 efc=15 fec=16 fce=17 cer=18 fer=21 cre=24 efr=25 cfr=30 fre=32 cfe=47
+all 24 translations at four known nonzero gains PASS
+unknown gain collision 2 x ref = 1 x rfc
+both training interfaces blind to prefix efre predicted 35 actual 36
+physical twins 5461 through length six PASS
+trusted zero of A with free level and B changes 2401 PASS
+pair cefefrfcerf rfcferfcrce
+cef=9,1 cer=6,2 cfe=4,3 cfr=5,3 cre=1,3 crf=4,1 ecf=2,0 ecr=2,1 efc=5,2 efr=8,1 erc=2,3 erf=7,1 fce=3,8 fcr=3,5 fec=1,4 fer=5,4 frc=2,7 fre=2,5 rce=1,7 rcf=1,2 rec=0,2 ref=1,1 rfc=1,9 rfe=1,6
+24 different rays. Minimum combined mass 133
+unknown nonzero gain at four values x 24 translations PASS

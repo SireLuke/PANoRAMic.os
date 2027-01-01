@@ -32,6 +32,7 @@
 | [029](029/README.md) | Can an observer discover an omitted answer? | [Unknown²](029/Janus-029.html) |
 | [030](030/README.md) | Can an observer learn a missing variable and redesign its sensor? | [Unknown³](030/Janus-030.html) |
 | [031](031/README.md) | Can an observer measure the disturbance it causes? | [The untrustworthy mirror](031/Janus-031.html) |
+| [032](032/README.md) | Can observers translate models learned in different languages? | [Two languages, one experiment](032/Janus-032.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -66,6 +67,7 @@ python -B 028/replay.py
 python -B 029/replay.py
 python -B 030/replay.py
 python -B 031/replay.py
+python -B 032/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.

@@ -1,0 +1,2 @@
+candidates 248 x 87936
+tested 21808128 hits 0
