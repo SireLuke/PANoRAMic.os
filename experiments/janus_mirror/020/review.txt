@@ -1,0 +1,13 @@
+AB timeline 11/30 67/100
+  A offset rate -23087/18200 56181/1820
+  B offset rate -1/20 30
+AC timeline 33/100 19/30
+  A offset rate -197/1340 68320/2211
+  C offset rate 1/20 30
+BC timeline 33/100 209/300
+  B offset rate -21833/25460 420410/14003
+  C offset rate 1/20 30
+24 observers (8, 8, 8) conflicting triples 512 feasible subsets 195841 min deletions 8 remove C or B or A
+24 observers (7, 8, 9) conflicting triples 504 feasible subsets 228481 min deletions 7 remove A
+24 observers (1, 11, 12) conflicting triples 132 feasible subsets 8394751 min deletions 1 remove A
+same three rows, any one family may be the faulty family

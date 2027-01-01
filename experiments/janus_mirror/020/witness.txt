@@ -1,0 +1,15 @@
+regular 3..25 events, removals 299 reading checks 89700
+24-clock critical radius 1/100 all 23-clock panels fit at 18431/1843200
+drop 1 t1 t12 t23 19199/460800 1601/3200 441623/460800
+drop 12 t1 t12 t23 19199/460800 1599/3200 441623/460800
+drop 24 t1 t12 t23 19223/460800 1601/3200 441623/460800
+500 117 5 clocks, any 4 fit at 0.0099920471
+500 120 5 clocks, any 4 fit at 0.0099909418
+500 123 5 clocks, any 4 fit at 0.0099899894
+1000 117 5 clocks, any 4 fit at 0.0099920456
+1000 120 5 clocks, any 4 fit at 0.0099909404
+1000 123 5 clocks, any 4 fit at 0.0099899880
+2000 117 5 clocks, any 4 fit at 0.0099920455
+2000 120 5 clocks, any 4 fit at 0.0099909402
+2000 123 5 clocks, any 4 fit at 0.0099899879
+field 6 events, removals 45 reading checks 1080

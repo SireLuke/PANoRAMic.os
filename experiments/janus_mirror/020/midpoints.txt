@@ -1,0 +1,25 @@
+500 117 matching readings 144 largest normalized displacement 0.080596411
+500 120 matching readings 144 largest normalized displacement 0.078516213
+500 123 matching readings 144 largest normalized displacement 0.077697981
+1000 117 matching readings 144 largest normalized displacement 0.080594646
+1000 120 matching readings 144 largest normalized displacement 0.078514153
+1000 123 matching readings 144 largest normalized displacement 0.077699010
+2000 117 matching readings 144 largest normalized displacement 0.080594506
+2000 120 matching readings 144 largest normalized displacement 0.078513995
+2000 123 matching readings 144 largest normalized displacement 0.077699092
+independent midpoint displays 5/12 identity discrepancy 1/12
+per-reading radius for an affine display at known midpoint 1/24
+self-timed midpoint displays 1/2, true fraction sqrt(5/2)-1 0.581138830
+depth 1 midpoints 1 factor 1 witness 1/2 error 0.0001220703
+depth 2 midpoints 3 factor 3/2 witness 1/4 error 0.0001831055
+depth 3 midpoints 7 factor 9/4 witness 3/8 error 0.0002746582
+depth 4 midpoints 15 factor 23/8 witness 5/16 error 0.0003509521
+depth 5 midpoints 31 factor 57/16 witness 11/32 error 0.0004348755
+depth 6 midpoints 63 factor 135/32 witness 21/64 error 0.0005149841
+depth 7 midpoints 127 factor 313/64 witness 43/128 error 0.0005970001
+depth 8 midpoints 255 factor 711/128 witness 85/256 error 0.0006780624
+depth 9 midpoints 511 factor 1593/256 witness 171/512 error 0.0007596016
+depth 10 midpoints 1023 factor 3527/512 witness 341/1024 error 0.0008409023
+depth 11 midpoints 2047 factor 7737/1024 witness 683/2048 error 0.0009223223
+depth 12 midpoints 4095 factor 16839/2048 witness 1365/4096 error 0.0010036826
+exhaustive signed midpoint trees through depth 4 32906
