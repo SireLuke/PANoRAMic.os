@@ -1,0 +1,9 @@
+f h 1 0 padded binary scripts 13 stops [(5, 5), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1), (11, 1), (12, 2)]
+f h 1 1 padded binary scripts 92 stops [(6, 15), (7, 6), (8, 7), (9, 8), (10, 9), (11, 10), (12, 13), (13, 24)]
+f h 1 2 padded binary scripts 470 stops [(7, 35), (8, 21), (9, 28), (10, 36), (11, 45), (12, 59), (13, 90), (14, 156)]
+f h 2 2 padded binary scripts 9109 stops [(8, 70), (9, 56), (10, 84), (11, 120), (12, 165), (13, 220), (14, 286), (15, 4004), (16, 735), (17, 720), (18, 680), (19, 612), (20, 517), (21, 420), (22, 420)]
+f h 3 1 padded binary scripts 27841 stops [(8, 70), (9, 56), (10, 84), (11, 120), (12, 165), (13, 220), (14, 286), (15, 7189), (16, 1470), (17, 1560), (18, 1632), (19, 1683), (20, 1710), (21, 1710), (22, 8379), (23, 484), (24, 368), (25, 264), (26, 175), (27, 104), (28, 56), (29, 56)]
+relative vote -1 misses [2, 7, 10] remaining budget 0 kept 7 response [2, 4]
+relative vote 0 misses [2, 7, 10] remaining budget 0 kept 7 response [2, 4]
+relative vote 1 misses [2, 10] remaining budget 1 kept 12 response [2, 4]
+four blanks: model rejected

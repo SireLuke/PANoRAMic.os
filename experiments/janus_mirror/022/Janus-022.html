@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The observing mirror · JANUS 022</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#081822;color:#e8f2ee;font:16px/1.55 system-ui;max-width:860px;padding:24px 16px 60px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}h1{font-size:clamp(2.3rem,7vw,4rem);margin:.3em 0}h2{font-size:1.6rem;margin:0 0 1rem}
+section{margin-top:20px;padding:clamp(14px,3vw,28px);background:#102b38;border:1px solid #305261;border-radius:16px}
+small,.key{color:#81e2c9;letter-spacing:.09em}p{color:#c4d8df}select,input{width:100%;accent-color:#74e2bf}
+select{margin:8px 0;background:#16222d;color:white;font:inherit;padding:12px;border:1px solid #598190;border-radius:8px}
+output{font-variant-numeric:tabular-nums;color:#ffce87}#taps,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.tile{background:#0a1f2b;border-radius:9px;padding:12px 6px;text-align:center;font-size:.89rem}.tile b{font-size:1.6rem;display:block}
+.yes{color:#7de5c2}.no{color:#ffc18f}#line{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0}
+.tick{width:36px;background:#0a1e28;border-bottom:3px solid;text-align:center;padding:6px 0;border-radius:5px}
+summary{cursor:pointer}label{display:block;margin-top:12px}strong{color:#fff}#note{min-height:3em}
+</style></head><body><small>PAN &nbsp; / &nbsp; JANUS MIRROR &nbsp; 022</small><h1>The observing mirror</h1>
+<p>Send two opposite test pulses through a mirror. Its own sensor M and two outside taps U and V each compare the input and output. Here the requested sign is positive.</p>
+<section><h2>Whose reading is it?</h2>
+<label for="case">Simulated intervention</label><select id="case">
+<option value="flip">The switch reverses unexpectedly</option><option value="bad">Only the mirror reads backward</option>
+<option value="wire">All output taps share a polarity error</option><option value="split">Pilot misses the target path</option></select>
+<div id="taps"></div><label for="copies">Copies of M’s report &nbsp; <output id="copy"></output></label>
+<input type="range" min="0" max="21" value="21" id="copies">
+<div id="vote" aria-live="polite"></div><p id="note"></p>
+<details><summary>Pulse calculation</summary><p>In these examples the input is (+1, −1). Each output is either (+1, −1) or (−1, +1). Multiply the input difference by the output difference and read its sign. A common offset in either pair cancels.</p></details></section>
+<section><h2>Let the mirror ask for a retry</h2>
+<p>Four settings need enough matching pilot readings to tolerate one corrupted round. The switch may also miss up to two deliveries. The scheduler visits the setting with fewest matches.</p>
+<label for="miss">Ordinary misses</label><select id="miss"><option value="2">Rounds 2 and 10</option><option value="1">Round 2</option><option value="0">None</option></select>
+<label for="lie">Corrupted round 7</label><select id="lie"><option value="0">Looks like a match</option><option value="1">Reports a mismatch</option></select>
+<div id="line"></div><p>Each tile gives the round and setting A–D. <span class="yes">✓ retained</span> · <span class="no">× set aside</span></p>
+<div class="grid"><div class="tile">This run<b id="used"></b></div><div class="tile">Rule cap<b>14</b></div><div class="tile">Fixed minimum<b>20</b></div></div>
+<p id="why" aria-live="polite"></p>
+<details><summary>Settings and scope</summary><p>A and B denote bypass and live with both commands negative. C and D denote bypass and live with the first command positive and the second negative. The two panels are separate examples. The scheduler presumes two trustworthy origins on each good round. It cannot protect against shared polarity errors.</p></details></section>
+<p>Synthetic measurements · Author demonstration · See PROOFS.md for the assumptions behind the counts.</p>
+<script>
+const el=id=>document.getElementById(id);
+function experiment(key,n){
+ const s=key==='flip'||key==='split'?-1:1;
+ const p=key==='split'?1:key==='wire'?-s:s;
+ const v=[key==='bad'?-s:p,p,p];
+ return {v,s,roots:Math.sign(v[0]+2*p),all:Math.sign((1+n)*v[0]+2*p)};
+}
+function schedule(n,lie){
+ const counts=[0,0,0,0],rows=[];let misses=0,left=1;
+ for(let i=1;i<=14;i++){
+  const j=counts.indexOf(Math.min(...counts));
+  const skip=(i===2&&n>0)||(i===10&&n===2)||(i===7&&lie);
+  if(skip)misses++;else counts[j]++;
+  rows.push({i,j,skip});left=1-Math.max(0,misses-2);
+  if(Math.min(...counts)>=2*left+1)break;
+ }
+ return {rows,counts,left,misses};
+}
+function render(){
+ const sign=v=>v>0?'+':v<0?'−':'tie';
+ let n=Number(el('copies').value),r=experiment(el('case').value,n);
+ el('copy').textContent=n;
+ el('taps').innerHTML=r.v.map((v,i)=>'<div class="tile">'+['Mirror M','Tap U','Tap V'][i]+'<b>'+sign(v)+'</b></div>').join('');
+ el('vote').textContent='All reports '+sign(r.all)+'  ·  Three origins '+sign(r.roots)+'  ·  Actual target '+sign(r.s);
+ el('note').textContent=r.roots!==r.s?'The origins agree and still miss the target. This case breaks a shared measurement assumption.':r.all!==r.s?'Copies have changed the vote. Counting origins recovers the delivered sign.':r.s<0?'The mirror detects a reversal that the command log misses.':'The two separate taps correct the mirror’s error.';
+ let t=schedule(+el('miss').value,+el('lie').value);
+ el('line').innerHTML=t.rows.map(r=>'<div class="tick '+(r.skip?'no':'yes')+'">'+r.i+'<br>'+'ABCD'[r.j]+(r.skip?' ×':' ✓')+'</div>').join('');
+ el('used').textContent=t.rows.length;
+ el('why').textContent='Matches by setting · '+t.counts.join(' / ')+'. '+(t.left?'A corrupted row may still be among the matches. We need three per setting.':'Three mismatches exceed the two allowed delivery failures. The corrupted row must be among the mismatches. One match per setting now suffices.');
+}
+for(const id of ['case','copies','miss','lie'])el(id).oninput=render;
+render();
+</script></body></html>

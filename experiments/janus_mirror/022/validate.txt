@@ -1,0 +1,6 @@
+fixed response feasibility comparisons 5880
+rounds 10 trials 400 positive negative zero unresolved 150 151 0 99 radius 1/2/unbounded 92 153 155
+rounds 12 trials 400 positive negative zero unresolved 172 181 3 44 radius 1/2/unbounded 283 117 0
+rounds 16 trials 400 positive negative zero unresolved 176 174 2 48 radius 1/2/unbounded 224 165 11
+budgeted fixed checks 120
+coverage failures 0, false decisions 0

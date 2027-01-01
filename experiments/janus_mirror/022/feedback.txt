@@ -1,0 +1,7 @@
+h 0 fixed optimum 12 adaptive cap 13 padded scripts 39 stop counts [(12, 15), (13, 24)]
+h 1 fixed optimum 16 adaptive cap 14 padded scripts 588 stop counts [(12, 48), (13, 228), (14, 312)]
+h 2 fixed optimum 20 adaptive cap 15 padded scripts 4770 stop counts [(12, 120), (13, 672), (14, 1794), (15, 2184)]
+round 7 relative vote -1 kept [1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15] response [5/2, 15/4]
+round 7 relative vote 0 kept [1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15] response [5/2, 15/4]
+round 7 relative vote 1 kept [1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14] response [3, 13/4]
+persistent failed switch: timeout
