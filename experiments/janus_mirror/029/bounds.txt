@@ -1,0 +1,13 @@
+10 78 membership ambiguities, 312 last-query forks
+100 78 membership ambiguities, 312 last-query forks
+1000 78 membership ambiguities, 312 last-query forks
+10000 78 membership ambiguities, 312 last-query forks
+10060 78 membership ambiguities, 312 last-query forks
+10120 78 membership ambiguities, 312 last-query forks
+10180 78 membership ambiguities, 312 last-query forks
+10240 78 membership ambiguities, 312 last-query forks
+14-report certificates 1872 adversarial 15-report forks 2496
+all-neither lower bound > 0.970 * 2^330 in every case
+full family upper bound 2125359926032534727024383144730991426524860784106957524620592517520164951065897032978419941707116931
+clean pooled fixed-width supplement exactly 330 bits
+one-error distributed supplement at least 24 bits per slot, 24 suffice
