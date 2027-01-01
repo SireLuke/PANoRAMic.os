@@ -1,0 +1,9 @@
+10 q5 17 erased 8, corrected slot 0 rebuilt 17 occupied bins, re-encoded 24 words
+100 q5 29 erased 8, corrected slot 3 rebuilt 29 occupied bins, re-encoded 24 words
+1000 q5 48 erased 8, corrected slot 7 rebuilt 48 occupied bins, re-encoded 24 words
+10000 q5 72 erased 8, corrected slot 9 rebuilt 72 occupied bins, re-encoded 24 words
+10060 q5 65 erased 8, corrected slot 12 rebuilt 69 occupied bins, re-encoded 24 words
+10120 q5 66 erased 8, corrected slot 16 rebuilt 72 occupied bins, re-encoded 24 words
+10180 q5 70 erased 8, corrected slot 18 rebuilt 70 occupied bins, re-encoded 24 words
+10240 q5 67 erased 8, corrected slot 21 rebuilt 71 occupied bins, re-encoded 24 words
+025 schedule checks 768 single-bit origin patterns 52488
