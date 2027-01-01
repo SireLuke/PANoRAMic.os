@@ -1,0 +1,3 @@
+# 024 · Observer scaling on the critical line
+
+Lucas proposed connecting Riemann critical-line measurements with observer scaling and Sapadal. Val's design uses Hardy Z on four length-60 windows starting at 10, 100, 1000 and 10000. Use nested grids from 3 through 384 intervals. Compare replicated and interleaved samples for 24 observers. Compare equal-cost adaptive scans starting from 48 intervals. Retain relative signs only in the Sapadal arm. Compare with numerical endpoint counts. Recheck signs at another precision. Test the limits of what even perfect finite samples can establish using a distinct symmetric entire function. No claim to prove RH. This is an author plan.

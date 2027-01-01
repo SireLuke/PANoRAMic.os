@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapadal on the critical line · 024</title>
+<style>
+body{font:16px/1.5 system-ui;margin:4vh auto;max-width:820px;padding:0 18px;background:#081d2b;color:#eff7f5}
+h1{font:normal clamp(2rem,6vw,3.2rem) Georgia;margin:20px 0}small,output{color:#81e1c9}
+input,select{accent-color:#76dcbe}select{font:inherit;border:1px solid #457087;border-radius:6px;background:#112e3e;color:white;padding:7px}
+input[type=range]{width:100%}label{display:block;margin:.8em 0}section{background:#123345;border-radius:16px;padding:18px}
+#score{font-size:1.3em;color:#ffce89}svg{width:100%;background:#0b2736;border-radius:8px}p{color:#c6dce4}
+</style><small>PAN &nbsp; / &nbsp; JANUS MIRROR 024</small>
+<h1>What falls between samples?</h1>
+<p>On the critical line, opposite signs of Hardy Z bracket a zero. Two crossings can disappear inside one interval whose endpoints agree.</p>
+<section><label>Height window &nbsp;<select id="window"><option value="3">10,000–10,060</option><option value="2">1,000–1,060</option><option value="1">100–160</option><option value="0">10–70</option></select></label>
+<label>Sampling &nbsp;<select id="mode"><option value="0">Uniform</option><option value="1">Adaptive · 97 samples</option></select></label>
+<label id="title">Intervals &nbsp; <output id="count"></output></label><input aria-label="Uniform resolution or adaptive tie order" id="step" min="0" max="7" value="5" type="range">
+<label><input id="invert" type="checkbox"> Reverse every sampled sign</label>
+<p id="score" aria-live="polite"></p>
+<svg id="plot" role="img" aria-label="Selected brackets in green and fine-grid sign changes in gold" viewBox="0 0 768 132"></svg>
+<p>Green bands show sign-changing intervals at the selected resolution. Gold marks show the 384-interval comparison. They mark brackets, not exact roots.</p>
+</section><p>Adaptive sampling starts with 48 intervals and splits equal-sign gaps first, then wider gaps. Moving the tie order changes which equally ranked interval is chosen first. The observer sees no fine-grid answers before requesting them.</p>
+<p>Numerical comparison only. No conclusion about all zeros follows from this display.</p>
+<script>
+const data=[[10,17,"---------------------------++++++++++++++++++++++++++++++++++++++++++++--------------------------++++++++++++++++++++++++++++++++++----------------++++++++++++++++++++++++++++++---------------------++++++++++++++++------------------------------+++++++++++---------------------++++++++++++++++++++++------------------++++++++++---------------------------+++++++++++++----------------+++"],[100,29,"+++++++++---------------+++++++++++-----------+++++++++++++++++++++++++-----++++++++++++++++------------+++++++++++++++++----------------++++++++++---------+++++++++++++++++++++-------------+++++++++----------------++++++++---------------------+++++++++++---------++++++++++++-------------------+++++++++-----------------+++++--------------++++++++++++++++++++---------++++++++--------"],[1000,48,"+++++++++-------+++++---------++++++----------------+++++------+++++------------++++-----------++++++++--------+++++++++--------++++++----+++++++++---------------+++-----------+++++-------++++++++++------+++++++-----------++++++++++-----+++++++-------+++++++---------+++++++++++++-----++++-------------++++++------++++++-----------++++++++++----------++----------+++-------------++++++"],[10000,72,"-++++-+++++++++-----++++++----++++-----+++++++++----+++++++--------+++----++++------+++++--------+++-------++++++++---+++++--------+++-------++++-----+++++---++++++++++++-----+++------+++++------++--------++++--------+++-------++++++------++++++------+++-----+++--------++++---------++++++-----+++++----++------------+++----+++++-----++++++++------++++++------+++------+++++---+++++++-"]];
+const el=id=>document.getElementById(id);
+function run(k,mode,t,invert){
+ const [start,ref,s]=data[k],val=i=>(s[i]==='+'?1:-1)*(invert?-1:1);
+ const n=mode?48:3*(2**t),ids=Array.from({length:n+1},(_,i)=>i*384/n);
+ while(mode&&ids.length<97){
+  let pick,best=Infinity;
+  for(let j=0;j<ids.length-1;j++){
+   const a=ids[j],b=ids[j+1];
+   if(b-a<2)continue;
+   const cost=(val(a)!==val(b)?10000:0)-(b-a)*400+(a-8*t+384)%384;
+   if(cost<best){pick=j;best=cost}
+  }
+  ids.splice(pick+1,0,(ids[pick]+ids[pick+1])/2);
+ }
+ let bars='',num=0;
+ for(let j=1;j<ids.length;j++){
+  const a=ids[j-1],b=ids[j];
+  if(val(a)!==val(b)){
+   num++;bars+='<rect x="'+(2*a)+'" y="12" width="'+(2*(b-a)-.55)+'" height="58" fill="#73daca"/>';
+  }
+ }
+ for(let i=0;i<384;i++)if(val(i)!==val(i+1))bars+='<rect x="'+2*i+'" y="83" width="1.7" height="37" fill="#ffcb80"/>';
+ el('plot').innerHTML=bars;
+ el('score').textContent=num+' sign changes · '+ref+' reference zeros · '+ids.length+' samples';
+ el('count').textContent=mode?'Tie order '+(t+1)+' of 48':n+' uniform intervals';
+ return num;
+}
+function render(){
+ const m=+el('mode').value;
+ el('step').max=m?47:7;
+ run(+el('window').value,m,+el('step').value,el('invert').checked);
+}
+el('mode').oninput=()=>{el('step').value=el('mode').value==='1'?0:5;render()};
+for(const id of ['window','step','invert'])el(id).oninput=render;
+render();
+</script></html>

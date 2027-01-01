@@ -1,0 +1,4 @@
+10060 reference 69 uniform 51 adaptive 65 shared 72
+10120 reference 72 uniform 56 adaptive 66 shared 75
+10180 reference 70 uniform 66 adaptive 70 shared 76
+10240 reference 71 uniform 63 adaptive 69 shared 74
