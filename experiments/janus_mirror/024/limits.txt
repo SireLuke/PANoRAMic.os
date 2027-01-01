@@ -1,0 +1,4 @@
+distinct positive samples 1540 scaled by 32
+Q(w) real/imag bit lengths 52930 52937
+P(w)=P(conjugate w)=0 exactly, common denominator bits 105893
+P=1 on sampled squares, P>=1 on real arguments by construction
