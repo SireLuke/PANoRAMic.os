@@ -1,0 +1,5 @@
+1000 A against 2 B, one shared A origin, only B fits
+3 paths sharing one domain, unanimous A, both fit
+six paths on four domains, cover 3, no three disjoint paths
+any single lost path drops cover to 2
+ordered designs 19607 guaranteed 1968 binary views 579194

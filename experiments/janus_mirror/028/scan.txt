@@ -1,0 +1,1 @@
+455 triples, 2326682030 shifts scanned, sum 17485840 PASS
