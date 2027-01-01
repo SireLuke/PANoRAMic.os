@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANUS 030 · Unknown³</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:830px;background:#10222b;color:#fff7e4;font:16px/1.5 system-ui;padding:30px clamp(15px,4vw,36px)}header,small{color:#94ddcc;font:600 12px/1.6 monospace;letter-spacing:.08em}h1{font:normal 52px/1 Georgia;margin:12px 0}p{margin:.6em 0}button,select{color:#fcf7e7;background:#213c49;border:1px solid #537582;border-radius:7px;padding:9px 12px;font:inherit;cursor:pointer;max-width:100%}button:hover,button:focus-visible{border-color:#ffcf88}.line{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.major{background:#9fe1d1;color:#10222b;font-weight:650}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}#ring{display:block;width:100%;max-width:350px;margin:auto}#ring g{cursor:pointer}#ring g:focus circle{stroke:white;stroke-width:4px}.box{border:1px solid #3a5966;border-radius:12px;padding:16px}strong{color:#ffcf88}#number{font:normal 36px Georgia;color:#a6eadb}#script{font:18px monospace;overflow-wrap:anywhere;color:#ffcf88;margin:10px 0}section{border-top:1px solid #40616b;margin-top:18px;padding-top:17px}footer{font-size:14px;color:#aac6d1;margin-top:20px}#result{color:#ffdc9b}label{display:block;color:#c7dce1}select{margin:8px 0;display:block;width:100%}#actions{font:18px monospace;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #42616d;text-align:right;padding:7px 3px;font-size:14px}th:first-child{text-align:left}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:4px}#ring{max-width:265px}h1{font-size:44px}button{font-size:15px}}
+</style>
+<header>JANUS MIRROR &nbsp; / &nbsp; 030 &nbsp; · &nbsp; SENSOR LAB</header>
+<h1>Unknown³</h1>
+<p>A pulse can change the next move without changing what you see now. Can a single light reveal that memory?</p>
+<div class="line"><button id="blind">Blind sensor</button><button id="move" class="major">Move the light</button><button id="robust">Cover every gate</button></div>
+<div class="grid">
+<div><svg id="ring" viewBox="0 0 300 300" aria-label="Eight sites. Toggle any site to change which positions light the sensor."></svg></div>
+<div class="box" aria-live="polite"><small>PREDICTIVE STATES</small><div id="number"></div><p id="why"></p><small>SHORTEST TEST AGAINST NO MEMORY</small><div id="script"></div><button id="test">Run test</button></div></div>
+<p>Tap any site to switch its light on or off. The orange diamond marks the gate. Each experiment starts at site 0.</p>
+<label>Gate position<select id="gate"><option value="0">Site 0</option><option value="1">Site 1</option><option value="2">Site 2</option><option value="3">Site 3</option><option value="4" selected>Site 4</option><option value="5">Site 5</option><option value="6">Site 6</option><option value="7">Site 7</option></select></label>
+<section><small>TRY AN EXPERIMENT</small><p><strong>X</strong> takes one step. <strong>M</strong> advances the hidden cycle at the gate. The cycle gives three forward settings, then one reverse setting. <strong>S</strong> clears only the reader’s phase.</p>
+<div class="line"><button id="x">X · Step</button><button id="m">M · Pulse</button><button id="s">S · Clear</button><button id="clear">Start over</button></div>
+<div class="line"><button id="ordinary">Ordinary test</button><button id="swap">Insert S before step</button></div>
+<div id="actions"></div>
+<table><thead><tr><th>World</th><th>Body site</th><th>Display</th><th>Light</th></tr></thead><tbody id="readings"></tbody></table><p id="result"></p></section>
+<footer>The table shows evaluator access. The one-bit observer gets only the light column in its own world. State counts use X and M. The selective S experiment assumes a trusted reset that leaves the body alone. This deterministic toy does not model a physical instrument.</footer>
+<script>
+const at=id=>document.getElementById(id);
+let mask='10000000',word='',probe=null;
+function analyze(g,f){
+ const obs=[],X=[],M=[];
+ for(let q=0;q<8;q++)for(let h=0;h<4;h++){
+   obs.push(+f[q]);X.push(((q+(h===3?7:1))%8)*4+h);M.push(4*q+(h+(q===g?1:0))%4);
+ }
+ let labels=obs.slice(),size;
+ while(true){
+   const part=new Map();
+   const next=labels.map((a,i)=>{
+    const key=[a,labels[X[i]],labels[M[i]]].join(',');
+    if(!part.has(key))part.set(key,part.size);
+    return part.get(key);
+   });
+   size=part.size;if(size===new Set(labels).size)break;labels=next;
+ }
+ const queue=[[0,0,'']],seen=new Set(['0,0']);
+ for(const [a,b,w] of queue){
+    if(obs[a]!==obs[b])return [size,w];
+    for(const [i,j,t] of [[X[a],X[b],'X'],[M[a],b,'M']]){
+       const k=i+','+j;if(!seen.has(k)){seen.add(k);queue.push([i,j,w+t]);}
+    }
+ }
+ return [size,null];
+}
+function read(g,f,w,kind){
+ let q=0,b=0,h=0;
+ for(const key of w){
+    if(key==='X'){
+       const delta=h===3?2:0;
+       q=(q+9-(kind==='body'?delta:0))%8;
+       if(kind==='reader')b=(b+8-delta)%8;
+    }
+    if(key==='M'&&kind!=='passive'&&(q+b)%8===g)h=(h+1)%4;
+    if(key==='S'&&kind==='reader')h=0;
+ }
+ const y=(q+b)%8;return [q,y,+f[y]];
+}
+function output(){
+ const g=+at('gate').value;
+ const rows=['passive','body','reader'].map(k=>read(g,mask,word,k));
+ at('actions').textContent=word||'At reset';
+ at('readings').innerHTML=rows.map(([q,y,l],i)=>'<tr><th>'+['No memory','Body memory','Reader memory'][i]+'</th><td>'+q+'</td><td>'+y+'</td><td>'+(l?'ON':'off')+'</td></tr>').join('');
+ at('result').textContent=rows[1][2]!==rows[2][2]?'The light separates the two memory locations under the reset assumption.':rows[0][2]!==rows[1][2]?'The light detects memory. Its location is still unresolved.':'These light readings agree. The body and display can still differ.';
+}
+function render(){
+ const g=+at('gate').value,[size,w]=analyze(g,mask);
+ probe=w;word='';
+ let html='<circle cx="150" cy="150" r="108" fill="none" stroke="#547281" stroke-width="2"/>';
+ for(let i=0;i<8;i++){
+    const a=i*Math.PI/4,x=150+108*Math.sin(a),y=150-108*Math.cos(a),on=mask[i]==='1';
+    html+='<g tabindex="0" role="button" aria-label="Toggle site '+i+'" aria-pressed="'+on+'" data-site="'+i+'" transform="translate('+x+','+y+')">'+(i===g?'<path d="M0 -36L36 0L0 36L-36 0Z" fill="#ffbf6f"/>':'')+'<circle r="23" stroke="#7db3be" fill="'+(on?'#a1ebcf':'#1b3342')+'"/><text text-anchor="middle" y="6" fill="'+(on?'#12362b':'#f0f1ee')+'" font-size="18">'+i+'</text></g>';
+ }
+ at('ring').innerHTML=html+'<text x="150" y="145" text-anchor="middle" fill="#a3e1d7" font-size="14">SENSOR</text><text x="150" y="168" font-size="17" text-anchor="middle" font-family="monospace" fill="#fff5df">'+mask+'</text>';
+ for(const node of at('ring').querySelectorAll('g')){
+    const flip=()=>{const i=+node.dataset.site;mask=mask.slice(0,i)+(mask[i]==='0'?'1':'0')+mask.slice(i+1);render();at('ring').querySelectorAll('g')[i].focus();};
+    node.onclick=flip;node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
+ }
+ at('number').textContent=size+' of 32';
+ at('why').textContent=w?'This sensor distinguishes every predictive state with a suitable future test.':'Reflection about the gate preserves this sensor. Every ordinary experiment fits a ring with no pulse effect.';
+ at('script').textContent=w||'No separating sequence';at('test').disabled=!w;output();
+}
+at('gate').onchange=render;
+at('blind').onclick=()=>{mask='00000000'.split('').map((_,i)=>i===(+at('gate').value+4)%8?'1':'0').join('');render();};
+at('move').onclick=()=>{mask='00000000'.split('').map((_,i)=>i===(+at('gate').value+7)%8?'1':'0').join('');render();};
+at('robust').onclick=()=>{mask='00110011';render();};
+at('test').onclick=()=>{word=probe||'';output();};
+at('clear').onclick=()=>{word='';output();};
+for(const k of 'XMS')at(k.toLowerCase()).onclick=()=>{word+=k;output();};
+function loadExample(s){
+ at('move').onclick();word='X'.repeat(+at('gate').value)+'MMM'+s+'X';output();
+}
+at('ordinary').onclick=()=>loadExample('');
+at('swap').onclick=()=>loadExample('S');
+render();
+</script></html>

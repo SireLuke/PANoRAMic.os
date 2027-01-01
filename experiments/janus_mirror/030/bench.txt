@@ -1,0 +1,22 @@
+grid cases 165 nontrivial 132 initial alignments 129 rescued 36
+distinct reset words per call summed, history / future / relocation 1347819 1224795 347964
+029 cases 16 nontrivial 15 initial alignments 16 rescued 0
+distinct reset words per call summed, history / future / relocation 1480884 1691600 0
+total cases 181 nontrivial 147 initial alignments 145 rescued 36
+distinct reset words per call summed, history / future / relocation 2828703 2916395 347964
+10C 00010100 period 8 states 56 56
+10D 010011110111 period 12 states 84 84
+100C 00101011 period 8 states 56 56
+100D 010000101010 period 12 states 84 84
+1000C 00111111 period 8 states 56 56
+1000D 010011110111 period 12 states 84 84
+10000C 01001110 period 8 states 56 56
+10000D 010000010110 period 12 states 84 84
+10060C 01110111 period 4 states 28 28
+10060D 001110100011 period 12 states 84 84
+10120C 0000100 period 7 states 49 49
+10120D 011110101011 period 12 states 84 84
+10180C 01011001 period 8 states 56 56
+10180D 000100011111 period 12 states 84 84
+10240C 00000000 period 1 states 7 7
+10240D 010001111010 period 12 states 84 84

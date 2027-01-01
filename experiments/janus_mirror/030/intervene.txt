@@ -1,0 +1,13 @@
+first contradiction XXXX XXXXMMM X 5 3 states 32 schedule 0001
+relocation length, site and query 8 3 XXXXMMMX
+interior-only ablation 18 states, shortest miss XXXXMXXXXXXXXMMX 5 3
+beacon at 0 never separates, moved to 3 XXXXMMMX
+ordinary XXXXMMMX body and reader (display, physical) (3, 3) (3, 5)
+selective XXXXMMMSX body and reader displays 3 5
+off-target reset of body phase reproduces reader answer 5
+static bijective relabeling 8 states, no hidden cycle
+coarse passive control 2 symbols 8 states, M inert
+history max M used 15 guessed 8 true 272 shortest missed length 38
+future max M used 8 guessed 8 true 272 shortest missed length 38
+extending repeated-action sweep detects at 33 pulses after 4 steps
+shortest selective probes 147 predicted endpoints 294 constant controls 1
