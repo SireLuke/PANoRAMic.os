@@ -1,0 +1,13 @@
+all supports through 12 bins 8190 classes 558
+start 10 count 17 labeled maps 1536 labeled sign paths 3072
+start 100 count 29 labeled maps 1536 labeled sign paths 3072
+start 1000 count 48 labeled maps 1536 labeled sign paths 3072
+start 10000 count 72 labeled maps 1536 labeled sign paths 3072
+start 10060 count 69 labeled maps 1536 labeled sign paths 3072
+start 10120 count 72 labeled maps 1536 labeled sign paths 3072
+start 10180 count 70 labeled maps 1536 labeled sign paths 3072
+start 10240 count 71 labeled maps 1536 labeled sign paths 3072
+symmetric 4-point control orbit 192
+labeled namespace bits 341 relative envelope bits 336
+relative rank limit 115157659891233459791214418710695360237793385779395405253579177051815010865420190697547613775977208469
+slot lower bounds for 16 survivors with one error: labeled 25, relative 24

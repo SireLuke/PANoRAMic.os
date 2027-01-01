@@ -1,0 +1,35 @@
+registered tags 10857 range 16597267 16777213
+10 batch 24 steps 256 finished at 15 / 16 4869 1275
+10 batch 8 steps 96 finished at 15 / 16 583 185
+10 batch 3 steps 96 finished at 15 / 16 225 63
+10 batch 1 steps 96 finished at 15 / 16 77 19
+100 batch 24 steps 256 finished at 15 / 16 4854 1290
+100 batch 8 steps 96 finished at 15 / 16 611 157
+100 batch 3 steps 96 finished at 15 / 16 231 57
+100 batch 1 steps 96 finished at 15 / 16 77 19
+1000 batch 24 steps 256 finished at 15 / 16 4889 1255
+1000 batch 8 steps 96 finished at 15 / 16 609 159
+1000 batch 3 steps 96 finished at 15 / 16 228 60
+1000 batch 1 steps 96 finished at 15 / 16 75 21
+10000 batch 24 steps 256 finished at 15 / 16 4808 1336
+10000 batch 8 steps 96 finished at 15 / 16 595 173
+10000 batch 3 steps 96 finished at 15 / 16 224 64
+10000 batch 1 steps 96 finished at 15 / 16 80 16
+10060 batch 24 steps 256 finished at 15 / 16 4822 1322
+10060 batch 8 steps 96 finished at 15 / 16 579 189
+10060 batch 3 steps 96 finished at 15 / 16 221 67
+10060 batch 1 steps 96 finished at 15 / 16 75 21
+10120 batch 24 steps 256 finished at 15 / 16 4785 1359
+10120 batch 8 steps 96 finished at 15 / 16 597 171
+10120 batch 3 steps 96 finished at 15 / 16 229 59
+10120 batch 1 steps 96 finished at 15 / 16 77 19
+10180 batch 24 steps 256 finished at 15 / 16 4871 1273
+10180 batch 8 steps 96 finished at 15 / 16 614 154
+10180 batch 3 steps 96 finished at 15 / 16 221 67
+10180 batch 1 steps 96 finished at 15 / 16 76 20
+10240 batch 24 steps 256 finished at 15 / 16 4898 1246
+10240 batch 8 steps 96 finished at 15 / 16 586 182
+10240 batch 3 steps 96 finished at 15 / 16 217 71
+10240 batch 1 steps 96 finished at 15 / 16 76 20
+total 58368 at 15 45979 at 16 12389
+words requested 887909 full baseline 933888

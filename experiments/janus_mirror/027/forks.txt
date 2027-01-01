@@ -1,0 +1,9 @@
+10 counts 17 67 joint candidates 2 -> 1, both continuations pass
+100 counts 29 67 joint candidates 2 -> 1, both continuations pass
+1000 counts 48 67 joint candidates 2 -> 1, both continuations pass
+10000 counts 72 72 joint candidates 2 -> 1, both continuations pass
+10060 counts 69 69 joint candidates 2 -> 1, both continuations pass
+10120 counts 72 72 joint candidates 2 -> 1, both continuations pass
+10180 counts 70 70 joint candidates 2 -> 1, both continuations pass
+10240 counts 71 71 joint candidates 2 -> 1, both continuations pass
+eight disputes, five equal-count pairs, sixteen branch continuations
