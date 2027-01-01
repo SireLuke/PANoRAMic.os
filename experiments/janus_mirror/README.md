@@ -30,6 +30,7 @@
 | [027](027/README.md) | What survives when the last original witness disappears? | [The witness without an origin](027/Janus-027.html) |
 | [028](028/README.md) | Can descendants correct a mistake everyone inherited? | [The inheritance of error](028/Janus-028.html) |
 | [029](029/README.md) | Can an observer discover an omitted answer? | [Unknown²](029/Janus-029.html) |
+| [030](030/README.md) | Can an observer learn a missing variable and redesign its sensor? | [Unknown³](030/Janus-030.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -62,6 +63,7 @@ python -B 026/replay.py
 python -B 027/replay.py
 python -B 028/replay.py
 python -B 029/replay.py
+python -B 030/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.

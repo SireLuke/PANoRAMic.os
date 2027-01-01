@@ -1,0 +1,20 @@
+size 3 best inf optimal masks 8 example none
+size 4 best 1 optimal masks 4 example 0011
+size 5 best inf optimal masks 32 example none
+size 6 best 2 optimal masks 24 example 000011
+size 7 best 3 optimal masks 28 example 0001011
+size 8 best 1 optimal masks 4 example 00110011
+size 9 best 3 optimal masks 108 example 000101111
+size 10 best 2 optimal masks 80 example 0000110011
+size 11 best 3 optimal masks 352 example 00010110011
+size 12 best 1 optimal masks 4 example 001100110011
+size 13 best 3 optimal masks 1092 example 0001011110011
+size 14 best 2 optimal masks 448 example 00001100110011
+exhaustive masks 32760 design rule checked n=3..257
+ring 3 graphs 744
+ring 4 graphs 1984
+ring 5 graphs 4960
+ring 6 graphs 11904
+ring 7 graphs 27776
+ring 8 graphs 63488
+all graphs 110856 constant schedule 17880 hidden 14248 visible 78728

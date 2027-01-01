@@ -1,0 +1,10 @@
+grid 1023 cases, moved for 234 nonconstant cases, null 165 reads 42761
+029 16 cases, moved for 0 nonconstant cases, null 1 reads 1366
+cap 3 distinct primitive schedules 5 all separated at 3 effective pulses, shorter collisions
+cap 4 distinct primitive schedules 11 all separated at 5 effective pulses, shorter collisions
+cap 5 distinct primitive schedules 26 all separated at 7 effective pulses, shorter collisions
+cap 6 distinct primitive schedules 53 all separated at 9 effective pulses, shorter collisions
+cap 7 distinct primitive schedules 116 all separated at 11 effective pulses, shorter collisions
+cap 8 distinct primitive schedules 236 all separated at 13 effective pulses, shorter collisions
+cap 9 distinct primitive schedules 488 all separated at 15 effective pulses, shorter collisions
+sharp pair for caps 3..257 PASS
