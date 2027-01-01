@@ -1,0 +1,12 @@
+reference a=.25 gap=.01, sharp vertical tolerance on z 0.000417394246
+chord residuals 0.000594876764 0.000834788492 0.000567579243 0.000293585498
+two-world ambiguity at half radius 0.000208697123
+known a tolerance, gap interval 0.000000000000 0.010000000000 0.010000000000
+known a tolerance, gap interval 0.000200000000 0.005208367104 0.014791632896
+known a tolerance, gap interval 0.000417394246 0.000000000000 0.020000000000
+known a tolerance, gap interval 0.000834788492 -0.010000000000 0.030000000000
+arbitrary perturbations, LP vs exact radius within 1e-10 729
+third shared fit, held-out model error, held-out identity error 0 0 0.000000000000
+third independent fit, held-out model error, held-out identity error 1/3 0 0.078513995317
+held-out errors under quartic contamination 0.002905247394 0.004310616520
+invisible warp at 1/2 0.000035095717

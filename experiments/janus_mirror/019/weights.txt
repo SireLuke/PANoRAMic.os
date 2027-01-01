@@ -1,0 +1,6 @@
+reference exact ratio 1513998648488565/1761757330503034
+reference optimum coefficients -0.859368440 1.000000000 0.859368440 -1.000000000
+reference response per unit signal 0.132254818
+success at +/-1 radian multiplier, no local noise 0.565934801
+rounded .01 weights, residual offset and slope coefficients 0.000000000 0.000282551
+adjustable coupling, exact vertices vs LP 172 schedules

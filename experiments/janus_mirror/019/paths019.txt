@@ -1,0 +1,5 @@
+9 schedules, exact triple identities 12996 recovered within 1e-11 3078 ties 171
+reference fractions 0.144956076 0.360727771 0.620241482 0.736109345
+three-point fit a b offset drift 0.00000000 0.20000000 -0.00000000 0.00000000
+three-point fit a b offset drift 0.40000000 0.63596911 -0.02155015 0.02949156
+quadratic nuisance twin: gap .2 and gap 0 give identical reports
