@@ -1,0 +1,11 @@
+list lower bound bit length 340 at least 25 payload bits per observer
+360-bit transcript bound True 26-bit slot sufficient
+10 32 replacements, both histories retained, either late observation resolves
+100 32 replacements, both histories retained, either late observation resolves
+1000 32 replacements, both histories retained, either late observation resolves
+10000 32 replacements, both histories retained, either late observation resolves
+10060 32 replacements, both histories retained, either late observation resolves
+10120 32 replacements, both histories retained, either late observation resolves
+10180 32 replacements, both histories retained, either late observation resolves
+10240 32 replacements, both histories retained, either late observation resolves
+successor transfers 6144 late resolutions tested 16
