@@ -1,0 +1,20 @@
+endpoint 10 index 0 boxes 1 depth 0
+endpoint 70 index 17 boxes 1 depth 0
+endpoint 100 index 29 boxes 1 depth 0
+endpoint 160 index 58 boxes 1 depth 0
+endpoint 1000 index 649 boxes 1 depth 0
+endpoint 1060 index 697 boxes 1 depth 0
+endpoint 10000 index 10142 boxes 2 depth 1
+endpoint 10060 index 10214 boxes 2 depth 1
+endpoint 10120 index 10283 boxes 2 depth 1
+endpoint 10180 index 10355 boxes 2 depth 1
+endpoint 10240 index 10425 boxes 1 depth 0
+endpoint 10300 index 10496 boxes 1 depth 0
+window 10 changes / count 17 17 width upper in 1e-12 146 min |Z| lower in 1e-8 381272
+window 100 changes / count 29 29 width upper in 1e-12 1 min |Z| lower in 1e-8 46404
+window 1000 changes / count 48 48 width upper in 1e-12 3 min |Z| lower in 1e-8 188415
+window 10000 changes / count 72 72 width upper in 1e-12 26 min |Z| lower in 1e-8 53322
+window 10060 changes / count 69 69 width upper in 1e-12 26 min |Z| lower in 1e-8 21935
+window 10120 changes / count 72 72 width upper in 1e-12 26 min |Z| lower in 1e-8 19906
+window 10180 changes / count 70 70 width upper in 1e-12 26 min |Z| lower in 1e-8 210358
+window 10240 changes / count 71 71 width upper in 1e-12 26 min |Z| lower in 1e-8 914488

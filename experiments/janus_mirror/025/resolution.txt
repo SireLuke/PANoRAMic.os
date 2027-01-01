@@ -1,0 +1,15 @@
+10 minimum cell widths 8 4 2 1 17 17 17 17
+100 minimum cell widths 8 4 2 1 29 29 29 29
+1000 minimum cell widths 8 4 2 1 48 48 48 48
+10000 minimum cell widths 8 4 2 1 64 70 72 70
+ width 2 odd indices [] hidden []
+ width 1 odd indices [201, 203, 205, 207, 321, 323] hidden [(0, 16, 3)]
+ three crossing indices [0, 8, 11]
+10060 minimum cell widths 8 4 2 1 51 65 65 65
+10120 minimum cell widths 8 4 2 1 56 68 66 66
+10180 minimum cell widths 8 4 2 1 66 70 70 70
+10240 minimum cell widths 8 4 2 1 63 67 69 69
+1000 intervals 96 multiple bins []
+1000 intervals 98 multiple bins [(697, 705)]
+1000 intervals 147 multiple bins [(700, 705)]
+1000 intervals 195 multiple bins [(701, 705)]

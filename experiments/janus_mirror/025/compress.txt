@@ -1,0 +1,10 @@
+small subset inversions 32766
+start 10 count 17 index bits 115 per observer 8 payload 192
+start 100 count 29 index bits 175 per observer 11 payload 264
+start 1000 count 48 index bits 255 per observer 16 payload 384
+start 10000 count 72 index bits 341 per observer 22 payload 528
+start 10060 count 69 index bits 331 per observer 21 payload 504
+start 10120 count 72 index bits 341 per observer 22 payload 528
+start 10180 count 70 index bits 334 per observer 21 payload 504
+start 10240 count 71 index bits 338 per observer 22 payload 528
+all eight-window recovery scripts 52488
