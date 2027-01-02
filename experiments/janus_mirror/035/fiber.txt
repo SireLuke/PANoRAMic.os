@@ -1,0 +1,10 @@
+positive 6x6 minors 7, null moments 0..5, sixth moment 720
+square corners mapped to (-1/36,-1/12) (-1/120,-7/120) (1/20,3/20) (-1/120,1/120)
+equal image, positivity, projective inverse, sixth-moment recovery 1089 points, 961 strict with form pullback
+pentagon for every 0 < delta < 1, Bernstein triples checked 110
+delta -1/100 vertices 5
+delta 0 vertices 4
+delta 1/100000000 vertices 5
+delta 1/100 vertices 5
+delta 1/2 vertices 5
+delta 99/100 vertices 5

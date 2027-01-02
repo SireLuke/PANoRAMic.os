@@ -1,0 +1,12 @@
+panel (1, 2, 3, 4) interval squared 1/16 record at (2,2) 2
+panel (1, 3, 2, 4) interval squared -1/16 record at (2,2) 1
+return time identity 1024 sites PASS
+square positive minors 4, weights 1805, two triangulations 324 points PASS
+n 2 panels recovered 2 essential thresholds 1
+n 3 panels recovered 6 essential thresholds 4
+n 4 panels recovered 24 essential thresholds 9
+n 5 panels recovered 120 essential thresholds 16
+n 6 panels recovered 720 essential thresholds 25
+n 7 panels recovered 5040 essential thresholds 36
+n 3 binary event predicates by earliest deadline in ticks {0: 14, 1: 18, 2: 480}
+n 4 binary event predicates by earliest deadline in ticks {0: 30, 1: 34, 2: 704, 3: 64768}

@@ -1,0 +1,21 @@
+n 3 panels 6 bag classes 5 max 2 batched by arrival classes 5 max 2 calibrations 2
+affine response dimension 4 retained margin dimension 0
+nameless grid 3 by 3 decoded up to axis exchange, intersections rebuilt 4
+n 4 panels 24 bag classes 16 max 3 batched by arrival classes 17 max 2 calibrations 4
+affine response dimension 9 retained margin dimension 0
+bags ambiguous about (2,2) 1
+recovered channel names [(2, 1), (1, 3), (2, 3), (1, 1), (2, 2), (3, 1), (3, 2), (1, 2), (3, 3)]
+nameless grid 4 by 4 decoded up to axis exchange, intersections rebuilt 9
+n 5 panels 120 bag classes 59 max 6 batched by arrival classes 73 max 2 calibrations 6
+affine response dimension 16 retained margin dimension 0
+nameless grid 5 by 5 decoded up to axis exchange, intersections rebuilt 16
+n 6 panels 720 bag classes 262 max 12 batched by arrival classes 391 max 4 calibrations 8
+nameless grid 6 by 6 decoded up to axis exchange, intersections rebuilt 25
+n 7 panels 5040 bag classes 1345 max 24 batched by arrival classes 2530 max 6 calibrations 10
+nameless grid 7 by 7 decoded up to axis exchange, intersections rebuilt 36
+single-event calibration sets of size 0 working 0
+single-event calibration sets of size 1 working 0
+single-event calibration sets of size 2 working 0
+single-event calibration sets of size 3 working 0
+single-event calibration sets of size 4 working 1
+off-family impostor PASS

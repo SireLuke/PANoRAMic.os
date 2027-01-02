@@ -1,0 +1,5 @@
+n 2 live immediate 1 positive lag 1
+n 3 live immediate 3 positive lag 4
+n 4 live immediate 6 positive lag 9
+n 5 live immediate 12 positive lag 16
+n 6 live immediate 18 positive lag 25
