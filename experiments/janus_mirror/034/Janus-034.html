@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANUS 034 · The observer’s blind spot</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:54rem;background:#faf7ef;color:#10313d;font:17px/1.52 system-ui;padding:clamp(1rem,4vw,2.8rem)}
+header{font-size:.83rem;letter-spacing:.16em;font-weight:bold;color:#026657}
+h1,h2{font:clamp(2.2rem,6vw,3.7rem)/1.1 Georgia,serif;margin:.5em 0}h2{font-size:1.75rem}
+button{font:inherit;padding:.46rem .68rem;border:1px solid #266958;background:white;color:#10313d;border-radius:.43rem;margin:.15rem .12rem .3rem 0;cursor:pointer}
+button:hover{background:#e1eee8}button:focus-visible{outline:3px solid #c05a27}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(.15rem,.8vw,.45rem);margin:.35rem 0 1.1rem;text-align:center}
+.grid span,.grid button{background:#dbeae3;margin:0;padding:.55rem 0;border-radius:.4rem;font:700 1.15rem monospace}
+.grid button:hover{background:#a9daca}section{background:#11323e;color:white;border-radius:1rem;padding:clamp(.6rem,2.5vw,1.35rem);margin:1.3rem 0}
+section .grid span{color:#0e3540;background:#a8ecdc}section span.quiet{color:#ffdc9d;background:#394c50}
+section b{color:#b3f2e2}small{font-size:.86rem}.row{display:flex;justify-content:space-between;gap:.6rem;border-bottom:1px solid #b5c7bf;padding:.55rem 0}
+.row b{font-variant-numeric:tabular-nums;color:#005d53}aside{border-left:4px solid #ac4823;padding:.6rem 1rem;margin:1rem 0}
+</style>
+<header>JANUS / MIRROR 034</header>
+<h1>The observer’s blind spot</h1>
+<p>A council votes on eight questions. Once two members agree, the third vote goes unheard. If the first two split, the dissenter swaps places with the last voter for the next question.</p>
+<h2>Set the hidden votes</h2>
+<p>Each majority is zero. Tap a cell to choose who votes one, or choose a dash for unanimity. The council sees only the reports below.</p>
+<button id="constant">A always dissents</button><button id="ends">A only at the ends</button><button id="all">Everyone agrees</button><button id="rotate">Always split</button>
+<div id="panel" class="grid"></div>
+<section>
+<small>First run · opening order ABC</small><div class="grid" id="first"></div>
+<small id="next"></small><div class="grid" id="second"></div>
+<p id="status" aria-live="polite"></p>
+<small>A question mark means the first two agreed. It says nothing about the last vote.</small>
+</section>
+<h2>How many panels still fit?</h2>
+<div class="row">Majorities alone <b>65,536</b></div>
+<div class="row">Majorities and final order <b id="stored"></b></div>
+<div class="row">Full first transcript <b id="raw"></b></div>
+<div class="row">Two opening orders, forward <b id="forward"></b></div>
+<div class="row">Both orders, both directions <b id="both"></b></div>
+<div class="row">Targeted questions first <b id="repair"></b></div>
+<p id="audit"></p>
+<aside>Compare “A always dissents” and “A only at the ends.” Even the forward and reverse reports match. Then compare “Everyone agrees” and “Always split.” Those leave the same final order.</aside>
+<small>Exact counts over static binary panels. Each audit starts afresh. Full transcripts are retained during repair. No noise in this demo.</small>
+<script>
+const el=id=>document.getElementById(id);
+let marks='AAAAAAAA';
+function sit(w,order){
+ let report='',options=[];
+ for(const d of w){
+  let last=order[2];
+  if(d==='-'||d===last){
+   report+='?';options.push('-'+last);
+  }else{
+   report+=d;options.push(d);
+   order=d===order[0]?last+order[1]+d:order[0]+last+d;
+  }
+ }
+ return {report,options,order};
+}
+function masses(){
+ let m={ABC:1};
+ for(let i=0;i<8;i++){
+  const next={};
+  for(const [start,n] of Object.entries(m))for(const d of '-ABC'){
+   let end=sit(d,start).order;
+   next[end]=(next[end]||0)+n;
+  }
+  m=next;
+ }
+ return m;
+}
+const totals=masses();
+function compute(w){
+ const first=sit(w,'ABC'),second=sit(w,first.order);
+ const k=first.report.split('?').length-1;
+ const seen=first.options.map(s=>[...s]);
+ function add(s,reverse){
+  for(let i=0;i<8;i++){
+   let j=reverse?7-i:i;
+   seen[j]=seen[j].filter(t=>s.options[i].includes(t));
+  }
+ }
+ const size=()=>seen.reduce((a,v)=>a*v.length,1);
+ add(sit(w,'ACB'),false);
+ const forward=size();
+ const rev=[...w].reverse().join('');
+ add(sit(rev,'ABC'),true);add(sit(rev,'ACB'),true);
+ const both=size();
+ const targets=[];
+ for(let i=0;i<8;i++)if(seen[i].length>1){
+  targets.push(i+1);
+  const start=seen[i][1]==='C'?'ACB':'ABC';
+  const reply=sit(w[i]+w.slice(0,i)+w.slice(i+1),start);
+  seen[i]=seen[i].filter(t=>reply.options[0].includes(t));
+ }
+ return {first,second,k,forward,both,targets,remaining:size(),decoded:seen.flat().join('')};
+}
+function draw(){
+ const {first,second,k,forward,both,targets,remaining}=compute(marks);
+ el('panel').innerHTML=[...marks].map((d,i)=>'<button aria-label="Question '+(i+1)+', '+(d==='-'?'unanimous':d+' dissents')+'" onclick="cycle('+i+')">'+d+'</button>').join('');
+ for(const [name,r] of [['first',first],['second',second]])
+  el(name).innerHTML=[...r.report].map(t=>'<span class="'+(t==='?'?'quiet':'')+'">'+t+'</span>').join('');
+ el('next').textContent='Same votes again · learned order '+first.order;
+ el('status').textContent='The first run skipped '+k+' votes. Its full record leaves '+2**k+' possible panels.';
+ for(const [name,value] of Object.entries({stored:totals[first.order],raw:2**k,forward,both,repair:remaining}))
+  el(name).textContent=value.toLocaleString('en-US');
+ el('audit').textContent=targets.length?'After four passes, move each remaining uncertain question to the front once, with its hidden voter in the first pair. Audit questions '+targets.join(', ')+'.':'The four recorded passes already determine every vote.';
+}
+function cycle(i){
+ const j=('-ABC'.indexOf(marks[i])+1)%4;
+ marks=marks.slice(0,i)+'-ABC'[j]+marks.slice(i+1);
+ draw();el('panel').children[i].focus();
+}
+for(const [id,w] of Object.entries({constant:'AAAAAAAA',ends:'A------A',all:'--------',rotate:'ACACACAC'}))
+ el(id).onclick=()=>{marks=w;draw();};
+draw();
+</script></html>

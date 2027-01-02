@@ -1,0 +1,31 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('Janus-034.html','utf8');
+const cells=Object.fromEntries(Array.from(html.matchAll(/id="(\w+)"/g),m=>[m[1],{}]));
+const document={getElementById:id=>cells[id]};
+cells.panel.children=Array.from({length:8},()=>({focus(){}}));
+const {compute,totals,cycle}=vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+';({compute,totals,cycle})',{document});
+assert.equal(totals.ABC,13110);
+let unique=0,f=0,ambiguous=0;
+for(let i=0;i<65536;i++){
+ const w=Array.from({length:8},(_,j)=>'-ABC'[(i>>(2*j))&3]).join('');
+ const d=compute(w);
+ assert.equal(d.remaining,1);
+ assert.equal(d.decoded,w);
+ assert.equal(2**d.targets.length,d.both);
+ assert(d.both<=d.forward&&d.forward<=2**d.k);
+ unique+=d.both===1;
+ f+=d.forward===1;
+ ambiguous+=d.both===64;
+}
+assert.deepEqual([f,unique,ambiguous],[766,33544,192]);
+cells.constant.onclick();
+assert.equal(cells.both.textContent,'64');
+cells.ends.onclick();
+assert.equal(cells.both.textContent,'64');
+cells.rotate.onclick();
+assert.equal(cells.raw.textContent,'1');
+cells.all.onclick();
+assert.equal(cells.raw.textContent,'256');
+for(let i=0;i<8;i++)cycle(i);
+assert.equal(cells.both.textContent,'64');
+console.log('65536 panel decodes, four presets and eight cell changes PASS (Node stand-ins)');
