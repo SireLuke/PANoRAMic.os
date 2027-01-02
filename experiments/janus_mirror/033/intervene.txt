@@ -1,0 +1,8 @@
+broadcast diagonal transitions 72 PASS
+cross-talk mimic transitions 90 PASS
+fixed r 3 e 1, scheduled masks by stop length {9: 60}
+adaptive r 3 e 1, scheduled masks by stop length {2: 6, 3: 2, 4: 6, 5: 2, 6: 12, 7: 20}
+r=1..6, e=0..3, two protocols, scheduled cases 353276 PASS
+exact adaptive decision tree minima r=1..4 e 0 [1, 2, 3, 4]
+exact adaptive decision tree minima r=1..4 e 1 [3, 5, 7, 9]
+exact adaptive decision tree minima r=1..4 e 2 [5, 8, 11, 14]

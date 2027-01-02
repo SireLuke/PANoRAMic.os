@@ -1,0 +1,14 @@
+trained key sets abcd klmn
+states 12 queries 1159 comparisons 9
+states 18 queries 2053 comparisons 10
+renaming exact ['nmkl'] sizes {1: 17, 2: 6, 12: 1}
+different exact [] sizes {1: 22, 2: 1, 6: 1}
+partial exact [] sizes {1: 22, 2: 2}
+coprime exact [] sizes {1: 24}
+shortest universal witnesses 30 length 5 example abcdd
+best nmkl states 6 pair states 36
+lamps after dd versus ll 1 0
+maps 1 robust common states 6
+maps 2 robust common states 2
+maps 24 robust common states 1
+all words through depth eight 87381 PASS
