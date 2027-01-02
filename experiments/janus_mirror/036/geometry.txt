@@ -1,0 +1,16 @@
+pentagon for every 0 < delta < 1, Bernstein triples checked 110
+delta -1/100 vertices 5
+delta 0 vertices 4
+delta 1/100000000 vertices 5
+delta 1/100 vertices 5
+delta 1/2 vertices 5
+delta 99/100 vertices 5
+delta vertices left normal right width
+0 4 19/20 1 21/20 0
+1/100000000 5 1085714288/1142857145 1 12600000014/12000000015 40000000/548571430285714287
+1/4 5 64/67 1 518/495 56/33165
+1/2 5 24/25 1 266/255 4/1275
+99/100 5 1312/1355 1 4662/4495 1320/243629
+128 rational slices, strict monotonicity sampled
+local 63 exact threshold pairs, target (5,5), distance 10 critical error 1/6375 at 1/5000 ambiguous
+nested 63 exact threshold pairs, target (5,5), distance 6 critical error 1/3825 at 1/5000 separated

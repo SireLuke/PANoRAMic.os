@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>036 · The fractured diamond</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c2331;color:#f7f4e9;font:17px/1.48 system-ui}
+main{max-width:900px;margin:auto;padding:4vw 5vw 64px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(36px,6vw,61px);margin:12px 0}
+h2{font-size:29px}small,output{color:#80e8d0}small{letter-spacing:.14em}
+section{border-top:1px solid #486372;margin:28px 0;padding-top:8px}button,select{font:inherit;background:#123747;color:inherit;padding:8px 11px;border-radius:7px;border:1px solid #799ead}
+button{cursor:pointer;background:#ffca81;color:#152f3b}input{accent-color:#80e8d0;vertical-align:middle}
+label{display:block;margin:15px 0}select{max-width:100%}svg{width:100%;max-height:350px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center}
+output{display:block;font-variant-numeric:tabular-nums;margin:12px 0;font-weight:600}p{color:#c7d8df}
+@media(max-width:640px){.grid{grid-template-columns:1fr}svg{max-height:290px}}
+</style>
+<main>
+<small>JANUS MIRROR &nbsp; / &nbsp; 036</small>
+<h1>The fractured diamond</h1>
+<p>Flip every light in the diamond. The observer keeps only sums of two neighboring lights. Every sum is still one.</p>
+<section>
+<h2>Which world is on the wall?</h2>
+<div class="grid">
+<div><svg id="board" viewBox="0 0 320 320" role="img" aria-label="Hidden lights in the causal diamond, with a gold ring at the questioned site"></svg>
+<p>Hidden truth · lit sites in mint, time upward. The gold ring marks site (5,5).</p></div>
+<div>
+<button id="flip">Flip the world</button>
+<label>Observers <select id="team"><option>A · tiled</option><option>A + B · strips</option><option selected>A + B + C · connected</option></select></label>
+<label><input type="checkbox" id="anchor"> Read the bottom site directly</label>
+<output id="status" aria-live="polite"></output>
+<p id="answer"></p>
+<p>Each added group shifts the small diamonds by one site along a different axis.</p>
+</div></div>
+</section>
+<section><h2>Same budget, different errors</h2>
+<p>Now the bottom site is calibrated. Switch from lights to real levels. The radius below is the largest unavoidable error anywhere, in units of ε.</p>
+<label>Sites per side <input type="range" id="scale" min="1" max="10" value="6"></label>
+<label><input type="checkbox" id="span"> Error grows with distance in grid steps</label>
+<output id="cost"></output>
+<p id="why"></p></section>
+<section><h2>Can you see the fifth edge?</h2>
+<p>The normal probe returns 1 throughout. The width below uses two tilted probes. Compare two possible widths at (5,5) in the 8 × 8 network, zero and the one selected here. Each pair sum has error at most 1/5000.</p>
+<label>Shape δ <input type="range" id="delta" min="0" max="99" value="50"></label>
+<output id="shape"></output>
+<p id="detect"></p>
+<p>“Unresolved” means some allowed readings can fit both worlds. Tilted probes are idealized operations on a mathematical polygon.</p>
+</section>
+<small>PROPOSED · OFFLINE EXPERIMENT</small>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let world=0
+function draw(){
+  const team=el('team').selectedIndex, anchor=el('anchor').checked
+  const count=2**([16,4,1][team]-Number(anchor))
+  let svg=''
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+    const x=160+20*(i-j),y=300-20*(i+j)
+    const on=(i+j+world)%2
+    const group=team===0?Math.floor(i/2)+Math.floor(j/2):team===1?Math.floor(i/2):0
+    const color=group%2?'#2e5366':'#1b3e50'
+    svg+='<path d="M'+x+' '+(y-19)+'l19 19 -19 19 -19 -19Z" fill="'+color+'"/>'
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(on?'#80e8d0':'#081c29')+'"/>'
+    if((i===5&&j===5)||(anchor&&!i&&!j))svg+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="'+(i?'#ffca81':'white')+'" stroke-width="2"/>'
+  }
+  el('board').innerHTML=svg
+  el('status').textContent=[64,88,112][team]+' sums of one · '+count+(count===1?' possible world':' possible worlds')+(anchor?' · bottom = '+world:'')
+  el('answer').textContent='Truth at the ring = '+world+'. Observer answer = '+(count===1?world:'unresolved')+'.'
+  const k=+el('scale').value,n=2**k,span=el('span').checked
+  const a=2*(n-1),b=span?2*(2*n-k-2):2*k
+  el('cost').textContent=n+' × '+n+' · '+(2*n*(n-1))+' reports each · local '+a+'ε · nested '+b+'ε'
+  el('why').textContent=b===a?'The bounds tie.':b<a?'Longer steps reduce the number of errors that accumulate.':'Long steps now cost more. The local design wins.'
+  const p=+el('delta').value,d=p/100,w=14*d/(15*(8+d)*(16+3*d))
+  el('shape').textContent='δ = '+d.toFixed(2)+' · '+(p?5:4)+' edges · width '+w.toFixed(7)
+  const decision=r=>14*p*100*5000>2*r*15*(800+p)*(1600+3*p)?'separated':'unresolved'
+  el('detect').textContent=p?'Local · '+decision(10)+' / Nested · '+decision(6):'Both alternatives have zero width.'
+}
+el('flip').onclick=()=>{world=1-world;draw()}
+for(const id of ['team','anchor','scale','span','delta'])el(id).oninput=draw
+draw()
+</script>
+</html>

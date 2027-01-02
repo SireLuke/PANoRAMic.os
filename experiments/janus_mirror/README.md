@@ -36,6 +36,7 @@
 | [033](033/README.md) | What can observers of different systems share? | [The observer’s reality](033/Janus-033.html) |
 | [034](034/README.md) | Can an observer measure its own blind spots? | [The observer’s blind spot](034/Janus-034.html) |
 | [035](035/README.md) | Can observers recover a forgotten question from causal reports? | [The forgotten question](035/Janus-035.html) |
+| [036](036/README.md) | What survives overlap and recursive observation? | [The fractured diamond](036/Janus-036.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -74,6 +75,7 @@ python -B 032/replay.py
 python -B 033/replay.py
 python -B 034/replay.py
 python -B 035/replay.py
+python -B 036/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.

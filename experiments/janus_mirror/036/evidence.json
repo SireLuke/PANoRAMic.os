@@ -1,0 +1,198 @@
+{
+  "model": "8x8 binary, all available local and nested sums equal one",
+  "scope": "sensor values under exact trusted constraints only",
+  "cases": [
+    {
+      "case": "late",
+      "deadline_eighths": 4,
+      "sample_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ]
+      ],
+      "region": [
+        [
+          5,
+          5
+        ]
+      ],
+      "count": 32,
+      "status": "UNRESOLVED",
+      "possible": [
+        0,
+        1
+      ],
+      "witnesses": {
+        "0": [
+          "01011111",
+          "10101111",
+          "01011111",
+          "10101111",
+          "11111111",
+          "11111011",
+          "11111111",
+          "11111111"
+        ],
+        "1": [
+          "01011111",
+          "10101111",
+          "01011111",
+          "10101111",
+          "11111111",
+          "11111111",
+          "11111111",
+          "11111111"
+        ]
+      }
+    },
+    {
+      "case": "blind",
+      "deadline_eighths": 8,
+      "sample_constraints": [],
+      "region": [
+        [
+          5,
+          5
+        ]
+      ],
+      "count": 160,
+      "status": "UNRESOLVED",
+      "possible": [
+        0,
+        1
+      ],
+      "witnesses": {
+        "0": [
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010"
+        ],
+        "1": [
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101"
+        ]
+      }
+    },
+    {
+      "case": "balanced",
+      "deadline_eighths": 8,
+      "sample_constraints": [],
+      "region": [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "count": 160,
+      "status": "DETERMINED",
+      "possible": [
+        2
+      ],
+      "witnesses": {
+        "2": [
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101"
+        ]
+      }
+    },
+    {
+      "case": "anchored",
+      "deadline_eighths": 8,
+      "sample_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ]
+      ],
+      "region": [
+        [
+          5,
+          5
+        ]
+      ],
+      "count": 160,
+      "status": "DETERMINED",
+      "possible": [
+        0
+      ],
+      "witnesses": {
+        "0": [
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010",
+          "01010101",
+          "10101010"
+        ]
+      }
+    },
+    {
+      "case": "conflict",
+      "deadline_eighths": 8,
+      "sample_constraints": [
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          0
+        ]
+      ],
+      "region": [
+        [
+          5,
+          5
+        ]
+      ],
+      "count": 160,
+      "status": "INCONSISTENT",
+      "possible": [],
+      "witnesses": {}
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+2x2 exhaustive comparisons 12288
+late UNRESOLVED [0, 1]
+blind UNRESOLVED [0, 1]
+balanced DETERMINED [2]
+anchored DETERMINED [0]
+conflict INCONSISTENT []
