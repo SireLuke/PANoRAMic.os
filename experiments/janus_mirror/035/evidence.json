@@ -1,0 +1,802 @@
+{
+  "time0": {
+    "deadline_tick": 0,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 24,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(1, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(1, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      }
+    }
+  },
+  "time1": {
+    "deadline_tick": 1,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 6,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(1, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      }
+    }
+  },
+  "time2": {
+    "deadline_tick": 2,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "TRUE",
+    "feasible": 2,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(2, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      }
+    }
+  },
+  "time3": {
+    "deadline_tick": 3,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "TRUE",
+    "feasible": 1,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(2, 3)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(3, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 3)": {
+        "status": "observed",
+        "value": 3
+      }
+    }
+  },
+  "time_erased": {
+    "deadline_tick": 4,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 2,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "erased",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(3, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 3)": {
+        "status": "observed",
+        "value": 3
+      }
+    }
+  },
+  "space0": {
+    "deadline_tick": 0,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 24,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(1, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(1, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      }
+    }
+  },
+  "space1": {
+    "deadline_tick": 1,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 6,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(1, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      }
+    }
+  },
+  "space2": {
+    "deadline_tick": 2,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "FALSE",
+    "feasible": 4,
+    "witnesses": {
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_yet_reachable",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_yet_reachable",
+        "value": null
+      }
+    }
+  },
+  "space3": {
+    "deadline_tick": 3,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "FALSE",
+    "feasible": 1,
+    "witnesses": {
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 3)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(3, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 3)": {
+        "status": "observed",
+        "value": 3
+      }
+    }
+  },
+  "space_erased": {
+    "deadline_tick": 4,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 2,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "erased",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(3, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 3)": {
+        "status": "observed",
+        "value": 3
+      }
+    }
+  },
+  "majority_only": {
+    "deadline_tick": 4,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "UNRESOLVED",
+    "feasible": 24,
+    "witnesses": {
+      "True": {
+        "panel": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer": 2
+      },
+      "False": {
+        "panel": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(1, 2)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(1, 3)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(2, 2)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "not_consulted",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "not_consulted",
+        "value": null
+      }
+    }
+  },
+  "lost_names": {
+    "deadline_tick": 4,
+    "anonymous_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2
+    ],
+    "target": "C(2,2) >= 1",
+    "verdict": "UNRESOLVED",
+    "feasible": 3,
+    "witnesses": {
+      "False": {
+        "panel": [
+          3,
+          4,
+          2,
+          1
+        ],
+        "answer": 0
+      },
+      "True": {
+        "panel": [
+          4,
+          2,
+          3,
+          1
+        ],
+        "answer": 1
+      }
+    },
+    "log": {
+      "(1, 1)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(1, 2)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(1, 3)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(2, 1)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(2, 2)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(2, 3)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(3, 1)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(3, 2)": {
+        "status": "unlabeled",
+        "value": null
+      },
+      "(3, 3)": {
+        "status": "unlabeled",
+        "value": null
+      }
+    }
+  },
+  "invalid": {
+    "deadline_tick": 4,
+    "anonymous_counts": null,
+    "target": "C(2,2) >= 2",
+    "verdict": "INCONSISTENT",
+    "feasible": 0,
+    "witnesses": {},
+    "log": {
+      "(1, 1)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(1, 2)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(1, 3)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(2, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(2, 3)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 1)": {
+        "status": "observed",
+        "value": 1
+      },
+      "(3, 2)": {
+        "status": "observed",
+        "value": 2
+      },
+      "(3, 3)": {
+        "status": "observed",
+        "value": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+n 2 fixed 1 adaptive retrievals 1 classes/max by tick {0: (1, 2), 1: (2, 1)}
+n 3 fixed 4 adaptive retrievals 3 classes/max by tick {0: (1, 6), 1: (2, 4), 2: (6, 1)}
+n 4 fixed 9 adaptive retrievals 5 classes/max by tick {0: (1, 24), 1: (2, 18), 2: (7, 4), 3: (24, 1)}
+n 5 fixed 16 adaptive retrievals 8 classes/max by tick {0: (1, 120), 1: (2, 96), 2: (7, 36), 3: (33, 4), 4: (120, 1)}
+n 6 fixed 25 adaptive retrievals 10 classes/max by tick {0: (1, 720), 1: (2, 600), 2: (7, 288), 3: (34, 36), 4: (192, 4), 5: (720, 1)}
+time0 UNRESOLVED 24
+time1 UNRESOLVED 6
+time2 TRUE 2
+time3 TRUE 1
+time_erased UNRESOLVED 2
+space0 UNRESOLVED 24
+space1 UNRESOLVED 6
+space2 FALSE 4
+space3 FALSE 1
+space_erased UNRESOLVED 2
+majority_only UNRESOLVED 24
+lost_names UNRESOLVED 3
+invalid INCONSISTENT 0
