@@ -1,0 +1,20 @@
+two split UNRESOLVED [8,8] or [12,12] forced exclusions []
+three recover DETERMINED [12,12] forced exclusions [2]
+all agree DETERMINED [12,12] forced exclusions []
+contradiction INCONSISTENT  forced exclusions n/a
+noise gap UNRESOLVED [10,11] or [12,12] forced exclusions []
+five raw UNRESOLVED [10,10] or [12,12] forced exclusions []
+six raw DETERMINED [12,12] forced exclusions [4]
+oriented UNRESOLVED [0,20] forced exclusions []
+new channel DETERMINED [12,12] forced exclusions []
+fixed records 27 inconsistent / unique / ambiguous 6 21 0
+raw records 729 inconsistent / unique / ambiguous 612 117 0
+binary records with budgets 4096
+copy depth 0 ballots 3 naive 1 source vote 1
+copy depth 1 ballots 5 naive 0 source vote 1
+copy depth 2 ballots 11 naive 0 source vote 1
+copy depth 3 ballots 29 naive 0 source vote 1
+copy depth 4 ballots 83 naive 0 source vote 1
+copy depth 5 ballots 245 naive 0 source vote 1
+copy depth 6 ballots 731 naive 0 source vote 1
+orientation-linked twins, cycle sizes 4 8 64, new sum separates

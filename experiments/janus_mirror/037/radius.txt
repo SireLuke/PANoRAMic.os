@@ -1,0 +1,22 @@
+doubled graph vs formulas 2430 sharp common records 36
+local fixed, one fault, 41664 distinct triplets, best worst radius 8 attained by 4 example ((3, 3), (3, 4), (4, 3))
+local raw offset, six anchors, one fault, eps 1 eta 0, corner 15/2 worst 15/2
+nested fixed, one fault, 41664 distinct triplets, best worst radius 6 attained by 4 example ((0, 0), (0, 7), (7, 0))
+nested raw offset, six anchors, one fault, eps 1 eta 0, corner 5/2 worst 13/2
+remote calibration, no faults, eps 1 eta 0, nearest pair only 13/2, all three 1/2
+local 2 axis centers 0 1 optimal grid radius 2
+nested 2 axis centers 0 1 optimal grid radius 2
+local 4 axis centers 1 2 optimal grid radius 4
+nested 4 axis centers 0 3 optimal grid radius 4
+local 8 axis centers 3 4 optimal grid radius 8
+nested 8 axis centers 0 7 optimal grid radius 6
+local 16 axis centers 7 8 optimal grid radius 16
+nested 16 axis centers 0 15 optimal grid radius 8
+local 32 axis centers 15 16 optimal grid radius 32
+nested 32 axis centers 0 31 optimal grid radius 10
+local 64 axis centers 31 32 optimal grid radius 64
+nested 64 axis centers 0 63 optimal grid radius 12
+local 128 axis centers 63 64 optimal grid radius 128
+nested 128 axis centers 0 127 optimal grid radius 14
+local 256 axis centers 127 128 optimal grid radius 256
+nested 256 axis centers 0 255 optimal grid radius 16
