@@ -34,6 +34,7 @@
 | [031](031/README.md) | Can an observer measure the disturbance it causes? | [The untrustworthy mirror](031/Janus-031.html) |
 | [032](032/README.md) | Can observers translate models learned in different languages? | [Two languages, one experiment](032/Janus-032.html) |
 | [033](033/README.md) | What can observers of different systems share? | [The observer’s reality](033/Janus-033.html) |
+| [034](034/README.md) | Can an observer measure its own blind spots? | [The observer’s blind spot](034/Janus-034.html) |
 
 [Conditional Certainty 001](006/CERTAINTY-001.md) records the agreed designation. Its identification criterion depends on the model, error bounds and question being asked.
 
@@ -70,6 +71,7 @@ python -B 030/replay.py
 python -B 031/replay.py
 python -B 032/replay.py
 python -B 033/replay.py
+python -B 034/replay.py
 ```
 
 The archived study files are unpacked unchanged. Each subdirectory includes its original SHA256SUMS. Stand-in JavaScript controls test logic only. No independent Commons review of these extensions, physical validation or certification is implied.

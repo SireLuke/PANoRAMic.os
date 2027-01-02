@@ -1,0 +1,9 @@
+raw binary panels 32768 x six starts 196608 PASS
+direct dissent census through length nine 349524
+minimal tag census n=1..64 PASS
+ABC possible panels 13110 by skipped count {0: 86, 2: 2464, 4: 6720, 6: 3584, 8: 256}
+ACB possible panels 12016 by skipped count {1: 688, 3: 4928, 5: 5376, 7: 1024}
+BAC possible panels 8736 by skipped count {1: 672, 3: 4480, 5: 3584}
+BCA possible panels 9829 by skipped count {0: 85, 2: 2352, 4: 5600, 6: 1792}
+CAB possible panels 9829 by skipped count {0: 85, 2: 2352, 4: 5600, 6: 1792}
+CBA possible panels 12016 by skipped count {1: 688, 3: 4928, 5: 5376, 7: 1024}

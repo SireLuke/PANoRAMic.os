@@ -1,0 +1,17 @@
+n 1 worlds 4 forward classes 4 both classes 4 max sizes 1 1
+n 2 worlds 16 forward classes 13 both classes 16 max sizes 2 1
+n 3 worlds 64 forward classes 40 both classes 61 max sizes 4 2
+n 4 worlds 256 forward classes 121 both classes 229 max sizes 8 4
+n 5 worlds 1024 forward classes 364 both classes 856 max sizes 16 8
+n 6 worlds 4096 forward classes 1093 both classes 3196 max sizes 32 16
+n 7 worlds 16384 forward classes 3280 both classes 11929 max sizes 64 32
+n 8 worlds 65536 forward classes 9841 both classes 44521 max sizes 128 64
+n=8 forward histogram class size:count {1: 766, 2: 2307, 4: 3069, 8: 2307, 16: 1053, 32: 291, 64: 45, 128: 3}
+n=8 both histogram class size:count {1: 33544, 2: 8046, 4: 2259, 8: 540, 16: 111, 32: 18, 64: 3}
+forward and reverse records AAA ('A??', 'A??') ('A??', 'A??')
+forward and reverse records A-A ('A??', 'A??') ('A??', 'A??')
+1 of three cyclic reports [4, 4, 4] possible worlds
+2 of three cyclic reports [2, 2, 2] possible worlds
+3 of three cyclic reports [1] possible worlds
+unchanged truth, learned order ('00000000', 'A???????', 'CBA') ('00000000', '????????', 'CBA')
+no dissenter, same second transcript ('00000000', '????????', 'CBA')

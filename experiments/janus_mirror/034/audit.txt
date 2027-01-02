@@ -1,0 +1,17 @@
+bad runs 0 fixed per question 2 minimum distance 1
+bad runs 1 fixed per question 5 minimum distance 3
+bad runs 2 fixed per question 8 minimum distance 5
+bad runs 3 fixed per question 11 minimum distance 7
+bad runs 4 fixed per question 14 minimum distance 9
+clean n 1 worst 2
+clean n 2 worst 3
+clean n 3 worst 4
+clean n 4 worst 5
+clean n 5 worst 6
+clean n 6 worst 7
+clean n 7 worst 8
+clean n 8 worst 9
+one replacement n 1 cases 36 lengths {2: 2, 3: 12, 4: 22}
+one replacement n 2 cases 558 lengths {2: 4, 3: 50, 4: 160, 5: 204, 6: 140}
+one replacement n 3 cases 8532 lengths {2: 8, 3: 214, 4: 974, 5: 1984, 6: 2334, 7: 1662, 8: 1356}
+one replacement n 4 cases 123930 lengths {2: 16, 3: 976, 4: 5678, 5: 15598, 6: 24280, 7: 26898, 8: 26406, 9: 12482, 10: 11596}
