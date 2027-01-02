@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>033 · The observer’s reality</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(1rem,4vw,2.8rem);max-width:51rem;background:#fbf8ef;color:#10323e;font:17px/1.48 system-ui}
+h1,h2{font:clamp(2.2rem,6vw,3.7rem)/1.1 Georgia,serif;margin:.5em 0}h2{font-size:1.8rem}header{color:#086656;font-size:.82em;letter-spacing:.14em;font-weight:bold}
+section{background:#10323e;color:white;border-radius:16px;padding:1.15rem;margin:1rem 0}section strong{color:#a7f8e1}
+button,select{font:inherit;color:#10323e;background:white;border:1px solid #6b8483;border-radius:7px;padding:.45rem .65rem;margin:0 .2rem .5rem 0}
+button{cursor:pointer;background:#076458;color:white}label{display:inline-block;margin-right:.45rem}
+.strip{display:flex;gap:.45rem;flex-wrap:wrap;margin:.55rem 0 1rem}.strip span{display:grid;place-content:center;width:2rem;height:2rem;background:#2d515d;border-radius:50%;font-weight:bold}
+span.lit{color:#162d30;background:#ffda70}.strip span.wrong{outline:2px solid #ff9b83}
+aside{border-left:.25rem solid #b04d22;padding-left:.9rem;margin-bottom:2rem}code{overflow-wrap:anywhere;color:#b2eadc}small{font-size:.86rem}
+</style>
+<header>JANUS / MIRROR 033</header>
+<h1>The observer’s reality</h1>
+<p>Two observers see one light each. Do they have to agree about the light to share a clock?</p>
+<button id="a">Tick</button><button id="b">Reflect</button><button id="c">Home dial</button><button id="d">Private step</button><button id="reset">Restart</button>
+<section>
+<small>Command history on A and B</small><br><code id="history"></code>
+<p id="lamps"></p>
+<strong>Inferred dial</strong><div class="strip" id="dial"></div>
+<small id="phase"></small>
+</section>
+<p>The two lights turn on only when both local counters are at zero. The dial has six positions. The private counters wrap after two and three steps. The display above reveals the simulator state for comparison.</p>
+<h2>One driver or synchronized copies?</h2>
+<p>A third observer homes the dial, then sends one tick to A alone. With a shared driver, B moves too. With isolated copies, B stays home. Its private phase hides which reading will light up.</p>
+<label>Hardware<br><select id="world"><option value="shared">Shared driver</option><option value="copies">Isolated copies</option><option value="leak">Copies with cross-talk</option></select></label>
+<label>B phase<br><select id="p"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Flip report<br><select id="err"><option value="0">None</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+<section>
+<strong>Fixed schedule</strong><div class="strip" id="fixed"></div><div id="ftext"></div>
+<p><strong>Adaptive schedule</strong></p><div class="strip" id="adapt"></div><div id="atext"></div>
+<p><small>A ring marks a flipped report. A later scheduled error has no effect if the run already stopped.</small></p>
+</section>
+<aside id="verdict"></aside>
+<p>The adaptive observer waits for two dark reports at a phase before advancing. Two lit reports anywhere rule out a shared driver under the one-error model. Reflecting the dial repeats a test because it preserves the zero position and never maps a nonzero position to zero.</p>
+<small>Constructed finite systems. The inference assumes a trusted home command, a private pulse and at most one reporting error.</small>
+<script>
+const el=id=>document.getElementById(id);
+let h='';
+function show(){
+ let q=0,p=0;
+ for(const k of h){
+  if(k==='a')q=(q+1)%6;
+  if(k==='b')q=(6-q)%6;
+  if(k==='c')q=0;
+  if(k==='d')p++;
+ }
+ el('history').textContent=h?h+' / '+[...h].map(k=>'nmkl'['abcd'.indexOf(k)]).join(''):'Start';
+ el('lamps').textContent='A is '+(q===0&&p%2===0?'on':'off')+' · B is '+(q===0&&p%3===0?'on':'off');
+ el('phase').textContent='A private phase '+p%2+' · B private phase '+p%3;
+ el('dial').innerHTML=Array.from({length:6},(_,i)=>'<span class="'+(i===q?'lit':'')+'">'+i+'</span>').join('');
+}
+function run(world,p,error,adaptive){
+ let hits=0,zero=0,cycles=0,data=[];
+ for(let i=1;i<=9;i++){
+   let y=Number(world==='copies'&&p===0)^Number(error===i);
+   data.push(y);
+   hits+=y;
+   zero+=1-y;
+   if(adaptive&&hits>=2)break;
+   if(!adaptive||zero===2){
+     p=(p+1)%3;cycles++;zero=0;
+     if(adaptive&&cycles===3)break;
+   }
+ }
+ return {data,choice:hits>=2?'isolated copies':'shared driver'};
+}
+function redraw(){
+ let hardware=el('world').value,e=+el('err').value;
+ for(const [strip,label,mode] of [['fixed','ftext',false],['adapt','atext',true]]){
+   const r=run(hardware,+el('p').value,e,mode);
+   el(strip).innerHTML=r.data.map((v,j)=>'<span class="'+(v?'lit ':'')+(j+1===e?'wrong':'')+'">'+v+'</span>').join('');
+   el(label).textContent=r.data.length+' readings suggest '+r.choice+'.';
+ }
+ el('verdict').textContent=hardware==='leak'?'Both decisions are wrong. The private pulse leaked to the other device. No broadcast sequence can expose this imitation.':'Both decisions match the selected apparatus. Try copies with cross-talk to test the private pulse assumption.';
+}
+for(const k of 'abcd')el(k).onclick=()=>{h+=k;show();};
+el('reset').onclick=()=>{h='';show();};
+for(const id of ['world','p','err'])el(id).onchange=redraw;
+h='abcdd';show();redraw();
+</script></html>

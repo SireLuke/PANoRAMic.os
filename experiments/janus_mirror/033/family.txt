@@ -1,0 +1,3 @@
+all dictionaries 29400 for 1225 ordered pairs PASS
+explicit transition checks 1944 PASS
+common state census {1: 26837, 2: 1428, 3: 330, 4: 363, 5: 292, 6: 39, 7: 19, 8: 39, 9: 3, 10: 14, 12: 9, 14: 3, 15: 4, 16: 6, 18: 1, 20: 4, 21: 1, 24: 2, 25: 1, 28: 1, 30: 1, 32: 1, 35: 1, 40: 1}

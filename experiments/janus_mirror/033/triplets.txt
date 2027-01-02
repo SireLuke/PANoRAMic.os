@@ -1,0 +1,16 @@
+2 switches 2 maps. Snapshot 3 predictive 2
+3 switches 6 maps. Snapshot 4 predictive 2
+4 switches 24 maps. Snapshot 5 predictive 2
+5 switches 120 maps. Snapshot 6 predictive 2
+6 switches 720 maps. Snapshot 7 predictive 2
+pair 0 1 common states 2
+pair 0 2 common states 2
+pair 1 2 common states 2
+all three common states 1 pooled states 8
+trusted role matches 0 {'none': 1}
+trusted role matches 1 {'a': 1, 'b': 1, 'c': 1, 'd': 1}
+trusted role matches 2 {'ab': 1, 'ac': 2, 'ad': 1, 'bc': 1, 'bd': 1, 'cd': 1}
+trusted role matches 3 {'abc': 6, 'abd': 6, 'acd': 6, 'bcd': 6}
+trusted role matches 4 {'abcd': 6}
+fixed physical names ab, proposed ab states 1 mismatch aa
+fixed physical names ab, proposed ba states 6 mismatch None

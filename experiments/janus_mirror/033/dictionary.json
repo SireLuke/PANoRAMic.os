@@ -1,0 +1,864 @@
+{
+  "A": [
+    "abcd",
+    [
+      [
+        1,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        4,
+        0,
+        5
+      ],
+      [
+        5,
+        2,
+        2,
+        0
+      ],
+      [
+        6,
+        7,
+        0,
+        9
+      ],
+      [
+        0,
+        1,
+        0,
+        8
+      ],
+      [
+        9,
+        8,
+        2,
+        1
+      ],
+      [
+        7,
+        6,
+        0,
+        11
+      ],
+      [
+        4,
+        3,
+        0,
+        10
+      ],
+      [
+        2,
+        5,
+        2,
+        4
+      ],
+      [
+        11,
+        10,
+        2,
+        3
+      ],
+      [
+        8,
+        9,
+        2,
+        7
+      ],
+      [
+        10,
+        11,
+        2,
+        6
+      ]
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "B": [
+    "klmn",
+    [
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        1,
+        4
+      ],
+      [
+        0,
+        4,
+        5,
+        6
+      ],
+      [
+        3,
+        0,
+        3,
+        7
+      ],
+      [
+        1,
+        7,
+        12,
+        13
+      ],
+      [
+        0,
+        12,
+        2,
+        0
+      ],
+      [
+        0,
+        13,
+        8,
+        9
+      ],
+      [
+        3,
+        2,
+        10,
+        11
+      ],
+      [
+        0,
+        16,
+        6,
+        5
+      ],
+      [
+        0,
+        17,
+        9,
+        8
+      ],
+      [
+        3,
+        5,
+        7,
+        3
+      ],
+      [
+        3,
+        6,
+        14,
+        15
+      ],
+      [
+        1,
+        10,
+        4,
+        1
+      ],
+      [
+        1,
+        11,
+        16,
+        17
+      ],
+      [
+        3,
+        8,
+        11,
+        10
+      ],
+      [
+        3,
+        9,
+        15,
+        14
+      ],
+      [
+        1,
+        14,
+        13,
+        12
+      ],
+      [
+        1,
+        15,
+        17,
+        16
+      ]
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "training": [
+    {
+      "queries": 1159,
+      "comparisons": 9,
+      "failures": [
+        "dc",
+        "aba",
+        "add",
+        "aabaa",
+        "abdad",
+        "aadbad",
+        "aabdaad",
+        "aaadaaad"
+      ],
+      "reps": [
+        "",
+        "a",
+        "d",
+        "aa",
+        "ab",
+        "ad",
+        "aaa",
+        "aab",
+        "abd",
+        "aad",
+        "aabd",
+        "aaad"
+      ],
+      "tests": [
+        "",
+        "dc",
+        "c",
+        "aba",
+        "ba",
+        "a",
+        "add",
+        "dd",
+        "d",
+        "aabaa",
+        "abaa",
+        "baa",
+        "aa",
+        "abdad",
+        "bdad",
+        "dad",
+        "ad",
+        "aadbad",
+        "adbad",
+        "dbad",
+        "bad",
+        "aabdaad",
+        "abdaad",
+        "bdaad",
+        "daad",
+        "aad",
+        "aaadaaad",
+        "aadaaad",
+        "adaaad",
+        "daaad",
+        "aaad"
+      ]
+    },
+    {
+      "queries": 2053,
+      "comparisons": 10,
+      "failures": [
+        "nk",
+        "lll",
+        "nmn",
+        "llnkl",
+        "nnmnn",
+        "llnmln",
+        "lnmlln",
+        "llnnmlnn",
+        "lnnmllnn"
+      ],
+      "reps": [
+        "",
+        "l",
+        "n",
+        "ll",
+        "ln",
+        "nm",
+        "nn",
+        "lln",
+        "nnm",
+        "nnn",
+        "llnm",
+        "llnn",
+        "lnm",
+        "lnn",
+        "llnnm",
+        "llnnn",
+        "nnml",
+        "nnnl"
+      ],
+      "tests": [
+        "",
+        "nk",
+        "k",
+        "lll",
+        "ll",
+        "l",
+        "nmn",
+        "mn",
+        "n",
+        "llnkl",
+        "lnkl",
+        "nkl",
+        "kl",
+        "nnmnn",
+        "nmnn",
+        "mnn",
+        "nn",
+        "llnmln",
+        "lnmln",
+        "nmln",
+        "mln",
+        "ln",
+        "lnmlln",
+        "nmlln",
+        "mlln",
+        "lln",
+        "llnnmlnn",
+        "lnnmlnn",
+        "nnmlnn",
+        "nmlnn",
+        "mlnn",
+        "lnn",
+        "lnnmllnn",
+        "nnmllnn",
+        "nmllnn",
+        "mllnn",
+        "llnn"
+      ]
+    }
+  ],
+  "catalog": {
+    "renaming": {
+      "klmn": {
+        "witness": "a",
+        "common": 1
+      },
+      "klnm": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmln": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmnl": {
+        "witness": "a",
+        "common": 2
+      },
+      "knlm": {
+        "witness": "a",
+        "common": 1
+      },
+      "knml": {
+        "witness": "a",
+        "common": 2
+      },
+      "lkmn": {
+        "witness": "aa",
+        "common": 1
+      },
+      "lknm": {
+        "witness": "c",
+        "common": 1
+      },
+      "lmkn": {
+        "witness": "aa",
+        "common": 1
+      },
+      "lmnk": {
+        "witness": "c",
+        "common": 1
+      },
+      "lnkm": {
+        "witness": "b",
+        "common": 1
+      },
+      "lnmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "mkln": {
+        "witness": "a",
+        "common": 1
+      },
+      "mknl": {
+        "witness": "a",
+        "common": 2
+      },
+      "mlkn": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlnk": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnkl": {
+        "witness": "a",
+        "common": 2
+      },
+      "mnlk": {
+        "witness": "a",
+        "common": 1
+      },
+      "nklm": {
+        "witness": "c",
+        "common": 1
+      },
+      "nkml": {
+        "witness": "ab",
+        "common": 2
+      },
+      "nlkm": {
+        "witness": "b",
+        "common": 2
+      },
+      "nlmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "nmkl": {
+        "witness": null,
+        "common": 12
+      },
+      "nmlk": {
+        "witness": "c",
+        "common": 1
+      }
+    },
+    "different": {
+      "klmn": {
+        "witness": "a",
+        "common": 1
+      },
+      "klnm": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmln": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmnl": {
+        "witness": "a",
+        "common": 1
+      },
+      "knlm": {
+        "witness": "a",
+        "common": 1
+      },
+      "knml": {
+        "witness": "a",
+        "common": 1
+      },
+      "lkmn": {
+        "witness": "ac",
+        "common": 1
+      },
+      "lknm": {
+        "witness": "c",
+        "common": 1
+      },
+      "lmkn": {
+        "witness": "ac",
+        "common": 1
+      },
+      "lmnk": {
+        "witness": "c",
+        "common": 1
+      },
+      "lnkm": {
+        "witness": "b",
+        "common": 1
+      },
+      "lnmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "mkln": {
+        "witness": "a",
+        "common": 1
+      },
+      "mknl": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlkn": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlnk": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnkl": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnlk": {
+        "witness": "a",
+        "common": 1
+      },
+      "nklm": {
+        "witness": "c",
+        "common": 1
+      },
+      "nkml": {
+        "witness": "ab",
+        "common": 1
+      },
+      "nlkm": {
+        "witness": "b",
+        "common": 2
+      },
+      "nlmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "nmkl": {
+        "witness": "dd",
+        "common": 6
+      },
+      "nmlk": {
+        "witness": "c",
+        "common": 1
+      }
+    },
+    "partial": {
+      "klmn": {
+        "witness": "a",
+        "common": 1
+      },
+      "klnm": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmln": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmnl": {
+        "witness": "a",
+        "common": 1
+      },
+      "knlm": {
+        "witness": "a",
+        "common": 1
+      },
+      "knml": {
+        "witness": "a",
+        "common": 1
+      },
+      "lkmn": {
+        "witness": "ac",
+        "common": 1
+      },
+      "lknm": {
+        "witness": "c",
+        "common": 1
+      },
+      "lmkn": {
+        "witness": "ac",
+        "common": 1
+      },
+      "lmnk": {
+        "witness": "c",
+        "common": 1
+      },
+      "lnkm": {
+        "witness": "b",
+        "common": 1
+      },
+      "lnmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "mkln": {
+        "witness": "a",
+        "common": 1
+      },
+      "mknl": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlkn": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlnk": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnkl": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnlk": {
+        "witness": "a",
+        "common": 1
+      },
+      "nklm": {
+        "witness": "c",
+        "common": 1
+      },
+      "nkml": {
+        "witness": "ab",
+        "common": 1
+      },
+      "nlkm": {
+        "witness": "b",
+        "common": 2
+      },
+      "nlmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "nmkl": {
+        "witness": "dd",
+        "common": 2
+      },
+      "nmlk": {
+        "witness": "c",
+        "common": 1
+      }
+    },
+    "coprime": {
+      "klmn": {
+        "witness": "a",
+        "common": 1
+      },
+      "klnm": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmln": {
+        "witness": "a",
+        "common": 1
+      },
+      "kmnl": {
+        "witness": "a",
+        "common": 1
+      },
+      "knlm": {
+        "witness": "a",
+        "common": 1
+      },
+      "knml": {
+        "witness": "a",
+        "common": 1
+      },
+      "lkmn": {
+        "witness": "ac",
+        "common": 1
+      },
+      "lknm": {
+        "witness": "c",
+        "common": 1
+      },
+      "lmkn": {
+        "witness": "ac",
+        "common": 1
+      },
+      "lmnk": {
+        "witness": "c",
+        "common": 1
+      },
+      "lnkm": {
+        "witness": "b",
+        "common": 1
+      },
+      "lnmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "mkln": {
+        "witness": "a",
+        "common": 1
+      },
+      "mknl": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlkn": {
+        "witness": "a",
+        "common": 1
+      },
+      "mlnk": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnkl": {
+        "witness": "a",
+        "common": 1
+      },
+      "mnlk": {
+        "witness": "a",
+        "common": 1
+      },
+      "nklm": {
+        "witness": "c",
+        "common": 1
+      },
+      "nkml": {
+        "witness": "ab",
+        "common": 1
+      },
+      "nlkm": {
+        "witness": "b",
+        "common": 1
+      },
+      "nlmk": {
+        "witness": "b",
+        "common": 1
+      },
+      "nmkl": {
+        "witness": "dd",
+        "common": 1
+      },
+      "nmlk": {
+        "witness": "c",
+        "common": 1
+      }
+    }
+  },
+  "universal": [
+    "abcdd",
+    "abdcd",
+    "abddc",
+    "acbdd",
+    "acdbd",
+    "acddb",
+    "adbcd",
+    "adbdc",
+    "adcbd",
+    "adcdb",
+    "addbc",
+    "addcb",
+    "bacdd",
+    "badcd",
+    "baddc",
+    "bdacd",
+    "bdadc",
+    "bddac",
+    "dabcd",
+    "dabdc",
+    "dacbd",
+    "dacdb",
+    "dadbc",
+    "dadcb",
+    "dbacd",
+    "dbadc",
+    "dbdac",
+    "ddabc",
+    "ddacb",
+    "ddbac"
+  ],
+  "shared": {
+    "map": "nmkl",
+    "from_A": [
+      0,
+      1,
+      0,
+      2,
+      3,
+      1,
+      4,
+      5,
+      3,
+      2,
+      5,
+      4
+    ],
+    "from_B": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      3,
+      2,
+      1,
+      5,
+      4,
+      3,
+      2,
+      3,
+      2,
+      5,
+      4,
+      5,
+      4
+    ],
+    "actions": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        5,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        3
+      ],
+      [
+        5,
+        4,
+        0,
+        4
+      ],
+      [
+        3,
+        2,
+        0,
+        5
+      ]
+    ]
+  }
+}
