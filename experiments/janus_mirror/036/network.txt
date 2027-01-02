@@ -1,0 +1,25 @@
+A reports 64 components 16 all-one worlds 65536
+AB reports 88 components 4 all-one worlds 16
+AC reports 88 components 4 all-one worlds 16
+BC reports 96 components 5 all-one worlds 32
+ABC reports 112 components 1 all-one worlds 2
+enumerated 65536 tile flips, AB AC ABC anchored 16 16 2 1
+deadline 0 / 8, free and anchored 64 64
+deadline 1 / 8, free and anchored 64 63
+deadline 2 / 8, free and anchored 61 60
+deadline 3 / 8, free and anchored 56 55
+deadline 4 / 8, free and anchored 49 48
+deadline 5 / 8, free and anchored 40 39
+deadline 6 / 8, free and anchored 29 28
+deadline 7 / 8, free and anchored 16 15
+deadline 8 / 8, free and anchored 1 0
+rectangles determined / ambiguous 896 400
+mask twins equal, downstream pulse equal, upstream pulse separates
+n edges_each local nested combined span_cost_nested depth_components
+2 4 2 2 2 2 4 1
+4 24 6 4 4 8 16 4 1
+8 112 14 6 6 22 64 16 4 1
+16 480 30 8 8 52 256 64 16 4 1
+32 1984 62 10 10 114 1024 256 64 16 4 1
+64 8064 126 12 12 240 4096 1024 256 64 16 4 1
+128 32512 254 14 14 494 16384 4096 1024 256 64 16 4 1
