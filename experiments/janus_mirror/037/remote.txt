@@ -1,0 +1,3 @@
+anchors 2 all 112 reports 20, all anchors 10, X00 endpoints 7/2 33/2
+anchors 3 all 112 reports 20, all anchors 10, X00 endpoints 19/2 21/2
+sharp reduction factor 13

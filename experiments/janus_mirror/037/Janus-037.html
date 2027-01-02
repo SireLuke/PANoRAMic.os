@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>037 · The lying anchor</title>
+<style>
+*{box-sizing:border-box}body{background:#0c2230;color:#fffaee;margin:0;font:17px/1.5 system-ui}
+main{max-width:810px;margin:auto;padding:36px 5vw 60px}
+h1,h2{font:normal 2em/1.12 Georgia,serif;margin:.5em 0}h1{font-size:clamp(40px,7vw,66px)}
+small{color:#86e1d1;letter-spacing:.12em}p{color:#c9dae1}section{border-top:1px solid #456170;margin-top:26px;padding-top:16px}
+button,select{background:#15394a;color:inherit;font:inherit;padding:9px;border:1px solid #7898a7;border-radius:6px;max-width:100%}
+button{cursor:pointer;background:#ffd392;color:#102f3d}label{display:block;margin:13px 0}
+input{accent-color:#83dfce;vertical-align:middle}output{color:#83dfce;display:block;font-weight:600;font-variant-numeric:tabular-nums}
+#readings{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+#readings span{display:block;padding:12px 16px;background:#15394a;text-align:center;border-radius:8px}
+b{display:block;font-size:1.45em}#readings .forced{outline:2px solid #ffb186}
+svg{display:block;width:100%;height:auto;margin:20px 0}a{color:#83dfce}
+</style>
+<main>
+<small>JANUS MIRROR &nbsp; / &nbsp; 037</small>
+<h1>The lying anchor</h1>
+<p>Four lights form a loop. Every neighboring pair sums to 20. If the first light is X, they alternate between X and 20 − X. Which readings can we trust?</p>
+<section>
+<label>Experiment<br><select id="preset">
+<option>Two disagree</option><option selected>Three recover</option><option>Unanimous</option><option>Contradiction</option><option>Noise leaves a gap</option><option>Five with shared bias</option><option>Six with shared bias</option><option>Shared orientation error</option><option>Add a trusted diagonal</option>
+</select></label>
+<p id="rule"></p>
+<div id="readings"></div>
+<label>Move the last reading <input id="level" type="range" min="0" max="20" value="8"></label>
+<label><input id="fault" type="checkbox" checked> Allow one arbitrary anchor</label>
+<button id="reset">Restore example</button>
+<svg viewBox="0 0 540 84" id="plot" role="img" aria-label="Feasible values of the first light"></svg>
+<output id="answer" aria-live="polite"></output>
+<p id="who"></p>
+</section>
+<section><h2>More voices, same source</h2>
+<p>Two instruments vote one. One votes zero. At each step, each copy of the zero vote produces three copies to replace itself.</p>
+<label>Copy depth <input type="range" min="0" max="6" value="1" id="depth"></label>
+<output id="copies"></output>
+<p>Copies carry no fresh observation. Counting the three original sources gives one at every depth.</p></section>
+<section><h2>The distant calibrator</h2>
+<p>In an 8 × 8 local grid each pair reports 20 with error at most one. All anchors read 10 with the same unknown additive bias and no other error. No faults here.</p>
+<label><input type="checkbox" id="remote"> Add a third anchor beside the far one</label>
+<output id="bound"></output>
+<p>Two neighboring anchors can compare their combined reading with a single local sum. That measures the shared offset even far from home.</p></section>
+<small>OFFLINE LAB &nbsp; / &nbsp; EXACT SUM MODEL IN FIRST PANEL</small>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const presets=[
+ ['fixed','01',[12,12]],['fixed','012',[12,8,8]],['fixed','012',[12,8,12]],
+ ['fixed','012',[12,10,8]],['fixed','012',[10,9,13]],
+ ['raw','02013',[15,15,15,11,15]],['raw','020131',[15,15,15,11,15,11]],
+ ['oriented','020131',[12,12,12,8,8,8]],['oriented','020131',[12,12,12,8,8,8]]]
+function calc(k,y,f){
+ const [mode,sites]=presets[k],e=k===4?1:0
+ const sets=[]
+ for(let omit=f?0:-1;omit<(f?y.length:0);omit++){
+   let l=0,h=20
+   const groups=[new Set(),new Set()]
+   for(let i=0;i<y.length;i++)if(i!==omit){
+     const parity=Number(sites[i])%2,a=parity?20-y[i]:y[i]
+     if(mode==='fixed'){l=Math.max(l,a-e);h=Math.min(h,a+e)}
+     else groups[mode==='raw'?parity:0].add(a)
+   }
+   if(groups.some(g=>g.size>1))continue
+   if(groups.every(g=>g.size)){
+     const a=([...groups[0]][0]+[...groups[1]][0])/2
+     l=Math.max(l,a);h=Math.min(h,a)
+   }
+   if(k===8){l=Math.max(l,12);h=Math.min(h,12)}
+   if(l<=h)sets.push([l,h,omit])
+ }
+ const U=[]
+ for(const [l,h] of sets.sort((a,b)=>a[0]-b[0])){
+   const last=U[U.length-1]
+   if(last&&last[1]>=l)last[1]=Math.max(last[1],h)
+   else U.push([l,h])
+ }
+ return [U,sets.length===1?sets[0][2]:-1]
+}
+function draw(){
+ const k=el('preset').selectedIndex,[mode,sites,vals]=presets[k],y=vals.slice()
+ y[y.length-1]=+el('level').value
+ const [U,bad]=calc(k,y,el('fault').checked)
+ el('rule').textContent=({fixed:k===4?'Honest anchors have error at most one.':'Honest anchors read exactly.',raw:'All honest readings include the same unknown additive offset.',oriented:'A shared offset adds on even sites and subtracts on odd sites.'})[mode]+(k===8?' The trusted sum of sites 0 and 2 is 24.':'')
+ el('readings').innerHTML=y.map((v,i)=>'<span class="'+(bad===i?'forced':'')+'">'+String.fromCharCode(65+i)+' · site '+sites[i]+'<b>'+v+'</b></span>').join('')
+ let svg='<path d="M20 32H520" stroke="#829eae" stroke-width="2"/>'
+ for(let t=0;t<=20;t+=2)svg+='<text text-anchor="middle" fill="#c8dce6" x="'+(20+t*25)+'" y="65" font-size="16">'+t+'</text>'
+ for(const [l,h] of U)svg+='<path d="M'+(20+25*l)+' 32H'+(20+25*h)+'" stroke="#83dfce" stroke-width="10" stroke-linecap="round"/><circle cx="'+(20+25*l)+'" cy="32" r="6" fill="#83dfce"/>'
+ el('plot').innerHTML=svg
+ el('answer').textContent=U.length?'Possible X = '+U.map(([l,h])=>l===h?l:'['+l+', '+h+']').join(' or '):'Inconsistent record'
+ el('who').textContent=!U.length?'No field fits the allowed errors.':bad<0?'No specific anchor must be excluded.':'Every fit excludes anchor '+String.fromCharCode(65+bad)+'. The readings alone give no evidence of intent.'
+ const d=+el('depth').value
+ el('copies').textContent='Depth '+d+' · '+(2+3**d)+' ballots · naive majority '+(d?0:1)+' · source majority 1'
+ el('bound').textContent=el('remote').checked?'X lies in [9.5, 10.5] · radius 0.5':'X lies in [3.5, 16.5] · radius 6.5'
+}
+function reset(){
+ el('level').value=presets[el('preset').selectedIndex][2].slice(-1)[0]
+ el('fault').checked=true;draw()
+}
+el('preset').onchange=el('reset').onclick=reset
+for(const id of ['level','fault','depth','remote'])el(id).oninput=draw
+reset()
+</script>
+</html>
